@@ -1,0 +1,260 @@
+"""
+publish_report.py
+=================
+빌드된 리포트 HTML을 public 발행 저장소(yunseo326/breakout-report)로 복사하고
+커밋·푸시한다. Claude Artifact의 용량/개수 한도를 대체하는 발행 경로.
+
+구조
+    2trading (private)          : 코드 + 원천 데이터 + 리포트 빌드
+    breakout-report (public)    : 빌드된 HTML만. GitHub Pages로 서빙
+                                  https://yunseo326.github.io/breakout-report/
+
+발행 저장소 레이아웃
+    index.html          ← reports.json에서 매번 새로 생성 (직접 수정하지 말 것)
+    reports.json        ← 발행 목록 매니페스트
+    reports/<slug>.html ← 실제 리포트
+    .nojekyll           ← Jekyll 처리 비활성화
+
+사용법
+    python publish_report.py --html artifact/sp500_screener.html \
+        --slug sp500-screener \
+        --title "SP500 추세 채널 스크리너" \
+        --description "RANSAC 로그채널 스크리닝 + 차트 + 이탈 순위" \
+        --smoke-test tests/artifact_smoke_test.js
+
+    # 커밋/푸시 없이 로컬에서 결과만 확인
+    python publish_report.py ... --dry-run
+
+주의: public 저장소다. 여기 올라가는 HTML과 그 안에 박힌 데이터는 전부 공개된다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from datetime import date
+from html import escape
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).parent
+PUBLIC_REPO = Path.home() / "breakout-report"
+
+SITE_TITLE = "추세 이탈 이벤트 분석"
+SITE_SUBTITLE = "SP500 추세 채널 이탈 이벤트와 선행 지표에 대한 연구 리포트"
+
+# GitHub의 개별 파일 하드 리밋은 100MB지만, 브라우저에서 실제로 열리는지가
+# 더 현실적인 제약이라 훨씬 낮게 잡는다.
+MAX_HTML_MB = 25.0
+
+
+# ─────────────────────────────────────────────────────────────
+# 검증
+# ─────────────────────────────────────────────────────────────
+def run_smoke_test(smoke_test: Path, html_path: Path) -> None:
+    """jsdom 회귀 테스트를 발행 게이트로 돌린다. 실패하면 발행하지 않는다."""
+    print(f"[gate] 스모크 테스트 실행: {smoke_test.name} ← {html_path.name}")
+    proc = subprocess.run(
+        ["node", smoke_test.name, str(html_path.resolve())],
+        cwd=smoke_test.parent,
+        capture_output=True,
+        text=True,
+    )
+    sys.stdout.write(proc.stdout)
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stderr)
+        raise SystemExit(
+            f"스모크 테스트 실패(exit={proc.returncode}). 발행을 중단합니다."
+        )
+    print("[gate] 통과")
+
+
+def validate_html(html_path: Path) -> None:
+    if not html_path.is_file():
+        raise SystemExit(f"HTML을 찾을 수 없습니다: {html_path}")
+    size_mb = html_path.stat().st_size / 1024 / 1024
+    if size_mb > MAX_HTML_MB:
+        raise SystemExit(
+            f"HTML이 {size_mb:.1f}MB로 상한({MAX_HTML_MB}MB)을 넘습니다. "
+            f"데이터를 별도 JSON으로 분리하거나 종목 수를 줄이세요."
+        )
+    print(f"[check] {html_path.name} {size_mb:.2f}MB")
+
+
+# ─────────────────────────────────────────────────────────────
+# 매니페스트 + 랜딩 페이지
+# ─────────────────────────────────────────────────────────────
+def load_manifest(public_repo: Path) -> list[dict]:
+    path = public_repo / "reports.json"
+    if not path.is_file():
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def upsert_manifest(
+    entries: list[dict], slug: str, title: str, description: str
+) -> list[dict]:
+    """같은 slug면 갱신, 없으면 추가. 최신 갱신순으로 정렬해서 돌려준다."""
+    today = date.today().isoformat()
+    entries = [e for e in entries if e["slug"] != slug]
+    entries.append(
+        {
+            "slug": slug,
+            "title": title,
+            "description": description,
+            "updated": today,
+        }
+    )
+    return sorted(entries, key=lambda e: (e["updated"], e["slug"]), reverse=True)
+
+
+def render_index(entries: list[dict]) -> str:
+    cards = "\n".join(
+        f"""      <li class="card">
+        <a href="reports/{escape(e['slug'])}.html">
+          <h2>{escape(e['title'])}</h2>
+          <p>{escape(e['description'])}</p>
+          <span class="meta">갱신 {escape(e['updated'])}</span>
+        </a>
+      </li>"""
+        for e in entries
+    )
+    if not cards:
+        cards = '      <li class="empty">아직 발행된 리포트가 없습니다.</li>'
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(SITE_TITLE)}</title>
+<style>
+  :root {{
+    --bg: #ffffff; --surface: #f6f7f9; --border: #d8dce2;
+    --text: #16191d; --muted: #5b636e; --accent: #1f6feb;
+  }}
+  @media (prefers-color-scheme: dark) {{
+    :root {{
+      --bg: #0f1216; --surface: #171b21; --border: #2b3138;
+      --text: #e6e9ee; --muted: #9aa4b1; --accent: #58a6ff;
+    }}
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; padding: 3rem 1.25rem 5rem;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
+                 Roboto, sans-serif;
+    line-height: 1.6;
+  }}
+  .wrap {{ max-width: 780px; margin: 0 auto; }}
+  header h1 {{ margin: 0 0 .35rem; font-size: 1.75rem; letter-spacing: -.01em; }}
+  header p {{ margin: 0 0 2.5rem; color: var(--muted); }}
+  ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }}
+  .card a {{
+    display: block; padding: 1.15rem 1.3rem; text-decoration: none;
+    color: inherit; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px;
+    transition: border-color .15s ease, transform .15s ease;
+  }}
+  .card a:hover {{ border-color: var(--accent); transform: translateY(-1px); }}
+  .card h2 {{ margin: 0 0 .3rem; font-size: 1.05rem; color: var(--accent); }}
+  .card p {{ margin: 0 0 .5rem; color: var(--text); font-size: .93rem; }}
+  .meta {{ font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }}
+  .empty {{ color: var(--muted); padding: 2rem 0; }}
+  footer {{ margin-top: 3rem; font-size: .82rem; color: var(--muted); }}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>{escape(SITE_TITLE)}</h1>
+      <p>{escape(SITE_SUBTITLE)}</p>
+    </header>
+    <ul>
+{cards}
+    </ul>
+    <footer>
+      연구용 자료입니다. 투자 조언이 아닙니다. 과거 성과가 미래 수익을 보장하지 않습니다.
+    </footer>
+  </div>
+</body>
+</html>
+"""
+
+
+# ─────────────────────────────────────────────────────────────
+# 발행
+# ─────────────────────────────────────────────────────────────
+def git(public_repo: Path, *args: str) -> str:
+    proc = subprocess.run(
+        ["git", *args], cwd=public_repo, capture_output=True, text=True
+    )
+    if proc.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)} 실패:\n{proc.stderr}")
+    return proc.stdout
+
+
+def publish(
+    html_path: Path,
+    slug: str,
+    title: str,
+    description: str,
+    public_repo: Path,
+    dry_run: bool,
+) -> None:
+    reports_dir = public_repo / "reports"
+    reports_dir.mkdir(exist_ok=True)
+
+    dest = reports_dir / f"{slug}.html"
+    shutil.copy2(html_path, dest)
+    print(f"[copy] {html_path} → {dest}")
+
+    entries = upsert_manifest(load_manifest(public_repo), slug, title, description)
+    (public_repo / "reports.json").write_text(
+        json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (public_repo / "index.html").write_text(render_index(entries), encoding="utf-8")
+    print(f"[index] 리포트 {len(entries)}개로 랜딩 페이지 재생성")
+
+    if dry_run:
+        print("[dry-run] 커밋/푸시 생략. 로컬 파일만 갱신했습니다.")
+        return
+
+    git(public_repo, "add", "-A")
+    if not git(public_repo, "status", "--porcelain").strip():
+        print("[git] 변경 없음 — 커밋 생략")
+        return
+
+    git(public_repo, "commit", "-m", f"발행: {title} ({slug})")
+    git(public_repo, "push", "origin", "main")
+    print(f"[git] 푸시 완료 → https://yunseo326.github.io/breakout-report/reports/{slug}.html")
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--html", required=True, help="발행할 HTML 경로 (2trading 기준 상대경로 가능)")
+    p.add_argument("--slug", required=True, help="URL에 쓰일 짧은 식별자 (예: sp500-screener)")
+    p.add_argument("--title", required=True, help="랜딩 페이지에 표시될 제목")
+    p.add_argument("--description", default="", help="한 줄 설명")
+    p.add_argument("--smoke-test", default=None, help="발행 전에 돌릴 jsdom 테스트 경로")
+    p.add_argument("--public-repo", default=str(PUBLIC_REPO), help="public 저장소 워킹카피 경로")
+    p.add_argument("--dry-run", action="store_true", help="커밋/푸시 없이 파일만 갱신")
+    args = p.parse_args()
+
+    html_path = (REPO_ROOT / args.html).resolve()
+    public_repo = Path(args.public_repo).expanduser().resolve()
+    if not (public_repo / ".git").is_dir():
+        raise SystemExit(f"public 저장소 워킹카피가 아닙니다: {public_repo}")
+
+    validate_html(html_path)
+    if args.smoke_test:
+        run_smoke_test((REPO_ROOT / args.smoke_test).resolve(), html_path)
+
+    publish(html_path, args.slug, args.title, args.description, public_repo, args.dry_run)
+
+
+if __name__ == "__main__":
+    main()

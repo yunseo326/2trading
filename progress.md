@@ -173,3 +173,42 @@
   - NVDA 역추세: 0.95배(CAGR -1.1%, 승률 58.3%)
   두 종목 모두 Buy&Hold보다 낮은 성과 — 신호 자체보다 손절/청산 타이밍이 상승 구간의
   수익을 일부 반납시키는 구조로 보임. 사용자에게 결과 전달 후 다음 방향 논의 예정.
+
+## 2026-08-25 (이탈 이벤트 심층 분석 프로젝트 — P0: GitHub 이전)
+
+- [ask] 사용자 방향 전환: 앞으로 이탈 이벤트 분석에 집중. Artifact 한도 때문에 산출물을
+  GitHub로 옮기기로 함. 앞으로 할 일 2가지를 계획으로 정리 요청 (한 번에 실행 X):
+  (1) 이탈 이벤트에 대해 수평 지지/저항·RSI·피보나치·더블바텀·일목균형표·실적발표·
+  계절성·시가총액 등 **선행 지표** 분석, (2) `~/trading`의 **상위 5개 전략**과 결합 효과 검증.
+- [plan] Explore 에이전트 2개로 `~/trading`(상위5 전략)과 `2trading`(이탈 이벤트) 조사.
+  계획을 `.claude/plans/adaptive-plotting-grove.md`에 P0~P4로 저장 후 승인받음.
+  사용자 선택: 저장소는 "private 코드 + 별도 public 발행", 타임프레임은 "일봉 중심 + 월봉 병행",
+  '계정성'은 **계절성(seasonality)**의 오타로 확인.
+- [check] 계획 수립 중 확인한 중요 사실 2가지:
+  1. **이벤트 생성 로직이 Python에 없다.** `EVENT_CONFIGS`/`scanEventsForSeries`/`atrCore`가
+     전부 `artifact/sp500_screener.html`의 JS에만 존재. Python은 마지막 봉의
+     `position_vs_channel` 문자열 하나뿐 → P1의 본체는 JS→Python 포팅.
+  2. **현재 이벤트 정의에 룩어헤드가 있다.** `fit_ransac_trend`가 `use_full_range=True`로
+     84개월 전체를 한 번에 적합하므로, 중간 시점의 이탈을 미래 데이터로 그린 선으로 판정하는
+     구조. 관찰용은 무방하나 "선행 예측 가능했나" 분석에는 치명적 → P1에서 롤링 재적합 추가.
+  부수 확인: `pandas_ta`/`talib`/`xgboost` 미설치. 단 `trading/indicators.py`에 RSI/ADX/MACD 등이
+  이미 있어 신규 구현은 일목균형표·피보나치·수평 S/R·더블바텀 4개뿐. yfinance
+  `get_earnings_dates`는 AAPL 기준 2014년까지 `Surprise(%)` 포함 조회됨(실측 확인).
+- [build] `2trading`을 git 저장소로 초기화(`.gitignore`: cache/, __pycache__, node_modules, *.log).
+  33개 파일 9.7MB 초기 커밋 → **private repo `yunseo326/2trading`** 생성 후 push 완료.
+- [build] **public repo `yunseo326/breakout-report`** 생성. `.nojekyll` + Actions 기반 Pages
+  워크플로(`.github/workflows/pages.yml`) 추가.
+- [build] `publish_report.py` 신규 — 빌드된 HTML을 public 저장소로 복사 → `reports.json`
+  매니페스트 갱신 → `index.html` 랜딩 페이지 재생성 → 커밋·푸시. **발행 게이트로
+  `tests/artifact_smoke_test.js`(jsdom)를 먼저 통과시켜야 하고**, 25MB 크기 상한도 검사한다.
+  `--dry-run`으로 커밋 없이 확인 가능.
+- [run] 첫 발행 실행: 스모크 테스트 **31건 전부 통과** 후 `artifact/sp500_screener.html`을
+  `reports/sp500-screener.html`로 발행, 랜딩 페이지 생성, push 완료.
+  (스모크 테스트 로그에서 P1에 쓸 기준선도 확인됨 — 전체기간 기준 이벤트 20,698건,
+  결과 분류 회귀 81.5% / 지속 11.5% / 횡보 7.0%, CSV 21개 컬럼)
+- [fix] Pages 워크플로 1차 실행 **실패**. `actions/configure-pages@v5`의 `enablement: true`가
+  `Resource not accessible by integration`으로 거부됨 — 워크플로의 GITHUB_TOKEN으로는
+  Pages 사이트를 새로 **생성**할 수 없다. `enablement` 제거하고 checkout@v5로 올려 재푸시.
+  → **저장소 Settings → Pages → Source를 "GitHub Actions"로 1회 수동 설정 필요.**
+  (로컬에 gh CLI도 PAT도 없어 API로 대신 켤 수 없음)
+- [next] Pages 활성화 확인 후 P1(이탈 이벤트 데이터셋: JS→Python 포팅 + 롤링 재적합) 착수 예정.
