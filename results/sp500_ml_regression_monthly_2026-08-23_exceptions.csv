@@ -1,0 +1,4 @@
+ticker,reason,detail
+FDXF,insufficient_inliers,적합한 모델을 찾지 못했습니다 (inlier 3개 < min_inliers 10개). max_iter를 늘리거나 min_error를 키워보세요.
+HONA,insufficient_inliers,적합한 모델을 찾지 못했습니다 (inlier 2개 < min_inliers 10개). max_iter를 늘리거나 min_error를 키워보세요.
+Q,insufficient_inliers,적합한 모델을 찾지 못했습니다 (inlier 8개 < min_inliers 10개). max_iter를 늘리거나 min_error를 키워보세요.

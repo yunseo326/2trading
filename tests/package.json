@@ -1,0 +1,16 @@
+{
+  "name": "tests",
+  "version": "1.0.0",
+  "description": "SP500 추세 스크리너 Artifact의 jsdom 헤드리스 회귀 테스트",
+  "main": "artifact_smoke_test.js",
+  "scripts": {
+    "test": "node artifact_smoke_test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

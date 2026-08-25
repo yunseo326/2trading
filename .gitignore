@@ -1,0 +1,16 @@
+# 가격/시총/유니버스 캐시 — data_fetch.py, market_cap.py, universe.py로 재생성 가능
+cache/
+
+# 파이썬 캐시
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node
+tests/node_modules/
+
+# 실행 로그 (요약은 progress.md에 기록됨)
+*.log
+
+# WSL/Windows 다운로드 메타데이터
+*Zone.Identifier
