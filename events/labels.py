@@ -36,6 +36,7 @@ EVENT_COLUMNS = [
     # ── 결과 라벨 (미래 정보) ──
     "outcome",
     "bars_to_reversion",
+    "bars_outside",
     "mfe_pct",
     "mae_pct",
 ]
@@ -90,9 +91,18 @@ def label_events(
         move = (close[end] / entry - 1.0) * side
         outcome = "continuation" if move >= ext_pct / 100.0 else "stall"
 
+    # 관찰기간 중 채널 **밖에** 머문 총 봉수.
+    # `bars_to_reversion`(처음 복귀까지)만으로는 "잠깐 발을 들였다 다시 나간" 경우와
+    # "완전히 되돌아온" 경우가 구분되지 않는다. 일봉에서는 31%가 1봉 만에 복귀로
+    # 찍히기 때문에 3분류 라벨이 사실상 무의미해지는데, 이 값은 그 사이를 메운다.
+    # 사후에 유도할 수 없으므로 여기서 같이 기록한다.
+    span = outside[idx : end + 1]
+    bars_outside = int(np.count_nonzero(span != 0))
+
     out = {
         "outcome": outcome,
         "bars_to_reversion": bars_to_reversion,
+        "bars_outside": bars_outside,
         "mfe_pct": mfe * 100.0,
         "mae_pct": mae * 100.0,
     }
