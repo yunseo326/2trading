@@ -60,7 +60,7 @@ def run_smoke_test(smoke_test: Path, html_path: Path) -> None:
         ["node", smoke_test.name, str(html_path.resolve())],
         cwd=smoke_test.parent,
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8", errors="replace",
     )
     sys.stdout.write(proc.stdout)
     if proc.returncode != 0:
@@ -190,7 +190,8 @@ def render_index(entries: list[dict]) -> str:
 # ─────────────────────────────────────────────────────────────
 def git(public_repo: Path, *args: str) -> str:
     proc = subprocess.run(
-        ["git", *args], cwd=public_repo, capture_output=True, text=True
+        ["git", *args], cwd=public_repo, capture_output=True,
+        text=True, encoding="utf-8", errors="replace",
     )
     if proc.returncode != 0:
         raise SystemExit(f"git {' '.join(args)} 실패:\n{proc.stderr}")
