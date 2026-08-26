@@ -5,6 +5,13 @@
 """
 
 from features.calendar import add_calendar_features
+from features.fundamentals import days_since_earnings, fetch_earnings_dates, load_earnings_dates
+from features.patterns import (
+    double_pattern_features,
+    fibonacci_features,
+    realtime_pivots,
+    support_resistance_features,
+)
 from features.technical import (
     compute_ichimoku_raw,
     compute_rsi,
@@ -15,5 +22,12 @@ __all__ = [
     "add_calendar_features",
     "compute_ichimoku_raw",
     "compute_rsi",
+    "days_since_earnings",
+    "double_pattern_features",
+    "fetch_earnings_dates",
+    "fibonacci_features",
     "ichimoku_features",
+    "load_earnings_dates",
+    "realtime_pivots",
+    "support_resistance_features",
 ]

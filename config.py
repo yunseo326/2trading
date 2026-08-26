@@ -161,9 +161,49 @@ class IchimokuConfig:
     cloud_pos_clip: tuple[float, float] = (-50.0, 150.0)
 
 
+# ─────────────────────────────────────────────────────────────
+# 7. 수평 지지/저항 파라미터
+# ─────────────────────────────────────────────────────────────
+@dataclass
+class SRConfig:
+    length: int = 14          # 피벗 탐지 좌우 봉수 (find_pivots와 동일 의미)
+    lookback: int = 120       # 이보다 오래된 피벗은 낡은 지지/저항으로 보고 무시
+
+
+# ─────────────────────────────────────────────────────────────
+# 8. 피보나치 되돌림 파라미터
+# ─────────────────────────────────────────────────────────────
+@dataclass
+class FibonacciConfig:
+    lookback: int = 120       # 스윙 고점/저점을 찾을 trailing 구간(봉수)
+
+
+# ─────────────────────────────────────────────────────────────
+# 9. 더블바텀/더블탑 파라미터
+# ─────────────────────────────────────────────────────────────
+@dataclass
+class DoublePatternConfig:
+    tolerance_pct: float = 1.5    # 두 저점(고점) 가격이 이 % 이내면 "비슷하다"로 판정
+    min_rebound_pct: float = 3.0  # 두 피벗 사이 반등/눌림이 이 % 이상이어야 패턴 인정
+    confirm_window: int = 10      # 패턴 확정 후 이 봉수만큼 "최근 패턴"으로 표시
+
+
+# ─────────────────────────────────────────────────────────────
+# 10. 실적발표 근접도 파라미터
+# ─────────────────────────────────────────────────────────────
+@dataclass
+class EarningsConfig:
+    limit: int = 40           # yfinance get_earnings_dates 조회 개수
+    max_age_days: int = 7     # 캐시 유효기간 — 실적은 분기 단위라 가격보다 길게
+
+
 # 기본 설정 인스턴스 (import해서 바로 사용 가능)
 ML_REGRESSION_CONFIG = MLRegressionConfig()
 TRENDLINES_CONFIG = TrendlinesConfig()
 DATA_CONFIG = DataConfig()
 RSI_CONFIG = RSIConfig()
 ICHIMOKU_CONFIG = IchimokuConfig()
+SR_CONFIG = SRConfig()
+FIBONACCI_CONFIG = FibonacciConfig()
+DOUBLE_PATTERN_CONFIG = DoublePatternConfig()
+EARNINGS_CONFIG = EarningsConfig()
