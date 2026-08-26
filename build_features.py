@@ -145,7 +145,7 @@ def main() -> None:
         rest_every=args.earnings_rest_every, rest_seconds=args.earnings_rest_seconds,
     )
 
-    print("\n[2/3] 시가총액 조회 (참고용 — 현재 시점 기준)")
+    print("\n[2/3] 시가총액 조회 (참고용, 현재 시점 기준)")
     mcap_map = load_market_caps(
         tickers, rest_every=args.mcap_rest_every, rest_seconds=args.mcap_rest_seconds,
     )
