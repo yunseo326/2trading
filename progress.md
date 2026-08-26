@@ -310,7 +310,17 @@
     유의하게 벌어지는 경우가 실제로 존재함 — 특히 "하단 이탈 + RSI 과매도 + 구름 아래(약세
     컨텍스트) + 3~5월"처럼 조건을 겹치면 더 강한 반등 신호가 될 가능성. (조합 검증은 아직
     안 함 — 지금은 각 지표를 개별로만 본 것.)
-- [next] `progress.md`/코드 전부 커밋·푸시 예정. 이어서 P1+P2 해석 리포트를 breakout-report
-  GitHub Pages에 반영. 그 다음 P3(수평 S/R·피보나치·더블바텀/탑·실적발표·시가총액, 사용자
-  확정) 착수 예정. P4(~/trading 상위 5개 전략 결합)는 그 저장소가 이 환경에 없어 보류,
-  P5는 미정.
+- [run] `progress.md`/코드 전부 커밋·푸시 완료(2trading, 커밋 `3eb7def`).
+- [build] `reports/p1_p2_leading_indicators.html` 작성 — P1 방법론·기준선 결과,
+  P2 RSI/일목균형표/계절성 조건부 결과(막대그래프 포함), "어떻게 더 분석할 수 있나"
+  섹션(조건 결합·나머지 지표·표본 밖 검증·거래 규칙 전환 필요성 명시, 계절성 다중비교
+  주의 콜아웃 포함). 로컬 http.server + 브라우저로 렌더링 확인(표/스탯타일/막대그래프
+  정상, 다크모드 CSS 변수 재사용).
+- [run] `breakout-report`를 `C:\Users\SAMSUNG\breakout-report`에 새로 clone(이 세션엔
+  없었음) 후 `publish_report.py --html reports/p1_p2_leading_indicators.html --slug
+  p1-p2-leading-indicators`로 발행(이 리포트는 스모크테스트 대상인 인터랙티브
+  스크리너와 무관해 `--smoke-test` 생략). 커밋/푸시 성공(원격 `41ffc72`), GitHub Pages
+  배포 확인 완료 → https://yunseo326.github.io/breakout-report/reports/p1-p2-leading-indicators.html
+  랜딩 페이지에 카드 2개(스크리너 + 이번 리포트) 정상 표시.
+- [next] P3(수평 S/R·피보나치·더블바텀/탑·실적발표·시가총액, 사용자 확정) 착수 예정.
+  P4(~/trading 상위 5개 전략 결합)는 그 저장소가 이 환경에 없어 보류, P5는 미정.
