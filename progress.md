@@ -404,8 +404,21 @@
   조합 전체 예상 **약 15시간**(6개월×3창≈1.8h + 3개월×3창≈3.7h + 1개월×3창≈9.9h).
   사용자에게 보고 후 "9개 다, 15시간 감수"로 확인받음 — 조합 수/종목 수 축소
   안 하고 그대로 진행하기로 확정.
-- [run] `run_window_grid.py` 실행 시작 (백그라운드, 완료까지 다음 세션/새벽
-  예약으로 넘어갈 가능성 높음). **재개 방법: `python run_window_grid.py`를
-  그냥 다시 실행하면 됨** — 이미 만들어진 `results/events_1d_w*_r*.parquet`는
-  자동으로 건너뛰고 안 끝난 조합부터 이어감. 진행 상황만 보려면 `--status`.
-  로그는 `results/grid_logs/w{X}_r{Y}.log`에 조합별로 남음.
+- [run] `run_window_grid.py` 첫 실행 시도 — 같은 em-dash cp949 버그가 이 신규
+  스크립트에서도 재발(캘리브레이션 때 고친 건 build_features.py 한 곳뿐이었음).
+  이번엔 문자 하나씩 고치는 대신 **모든 스크립트 시작부에 `sys.stdout/stderr
+  .reconfigure(encoding="utf-8")`를 넣는 근본 수정**으로 전환(build_events.py,
+  build_features.py, run_window_grid.py, analyze_features_p2/p3.py,
+  analyze_events_baseline.py 전부 적용) — 이 클래스의 버그는 이제 재발 안 할 것.
+  수정 후 재실행 성공, 정상적으로 조합 진행 시작.
+- [질문 사항 없음] question.md에 남길 만한 막힌 이슈 없음 — 계속 정상 진행.
+
+## 2026-08-27 (새벽 3시 예약 자동 재개 — 체크포인트)
+
+- [check] 예약이 정상 발동. **백그라운드 `run_window_grid.py` 프로세스가 세션
+  경계를 넘어 그대로 살아서 돌고 있었음**(같은 PID로 확인) — 재시작 불필요,
+  그냥 상태만 확인.
+- [status] 3/9 조합 완료(3/5/7년×6개월 재적합 전부 끝남), 4번째(3년×3개월)
+  진행 중(400/503, ETA ~15분), 에러 없음, 7분 휴식 페이싱도 로그에서 정상
+  확인됨. 재개 방법: `python run_window_grid.py`(멱등, 완료된 조합은 건너뜀).
+  다음 체크포인트는 08:00 예약.
