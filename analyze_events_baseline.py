@@ -25,26 +25,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from analysis_common import boot_ci, signed
+
 RESULTS_DIR = Path(__file__).parent / "results"
-
-# 부트스트랩 반복. 표본이 수만 건이라 2000이면 충분히 안정적이다.
-N_BOOT = 2000
-RNG = np.random.default_rng(42)
-
-
-def boot_ci(x: np.ndarray, stat=np.mean, alpha: float = 0.05) -> tuple[float, float]:
-    """평균의 부트스트랩 신뢰구간. 표본이 적으면 (nan, nan)."""
-    x = x[~np.isnan(x)]
-    if len(x) < 30:
-        return (np.nan, np.nan)
-    idx = RNG.integers(0, len(x), size=(N_BOOT, len(x)))
-    stats = stat(x[idx], axis=1)
-    return (float(np.quantile(stats, alpha / 2)), float(np.quantile(stats, 1 - alpha / 2)))
-
-
-def signed(df: pd.DataFrame, col: str) -> pd.Series:
-    """전방수익률을 '이탈 방향이 맞았으면 +'가 되도록 부호를 맞춘다."""
-    return np.where(df["side"] == "above", df[col], -df[col])
 
 
 def section(title: str) -> None:

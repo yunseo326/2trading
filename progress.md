@@ -212,3 +212,105 @@
   → **저장소 Settings → Pages → Source를 "GitHub Actions"로 1회 수동 설정 필요.**
   (로컬에 gh CLI도 PAT도 없어 API로 대신 켤 수 없음)
 - [next] Pages 활성화 확인 후 P1(이탈 이벤트 데이터셋: JS→Python 포팅 + 롤링 재적합) 착수 예정.
+
+## 2026-08-26 (환경 마이그레이션: WSL2 → Windows, P1 기준선 분석 확인)
+
+- [ask] 사용자가 최근 WSL2에서 Windows로 작업 환경을 옮김. 새 세션이 `C:\Users\SAMSUNG\2trading`
+  기준으로 시작됐는데, git 히스토리/`cache/`/`question.md`/`.github`가 전혀 없고 Python·conda도
+  설치돼 있지 않은 상태(추적 대상 소스 파일만 옮겨진 것으로 보임)였음. "상태 파악해봐"
+  요청에 따라 점검한 결과, `events/` 패키지·`build_events.py`·`analyze_events_baseline.py`
+  등 P1(이벤트 데이터셋+기준선 분석) 코드가 **이미 구현·GitHub에 커밋까지 완료**된 상태였는데
+  이 progress.md에는 전혀 기록되지 않았던 것으로 확인됨 (로그가 실제 코드 상태보다 뒤처져 있었음).
+- [check] GitHub Pages 활성화 여부를 WebFetch로 확인 — `https://yunseo326.github.io/breakout-report/`
+  정상 작동 (SP500 스크리너 리포트, 2026-08-25 갱신). 지난 세션에서 막혔던 Pages Source
+  수동 설정 이슈는 사용자가 이미 해결함.
+- [build] Python 환경 복구: Miniconda 설치(`%USERPROFILE%\miniconda3`, JustMe/silent),
+  기본 Anaconda 채널(`pkgs/main` 등)은 ToS 동의가 필요해서 **conda-forge 채널만
+  override-channels로 사용**해 우회. `trading` 환경(python 3.11) 생성 후
+  pandas/pyarrow/scikit-learn/matplotlib(conda-forge)+yfinance(pip) 설치, 5개 전부
+  import 성공 확인. 환경 경로: `%USERPROFILE%\miniconda3\envs\trading`.
+- [build] Git 재연결: 이 폴더에서 `git init` → `origin`을
+  `https://github.com/yunseo326/2trading.git`으로 추가 → fetch. `git add -A` 후
+  `origin/main`과 diff한 결과 **content 완전 일치**(마지막 커밋 `369f1fb Extend event
+  builder and add baseline analysis script`까지 전부 반영돼 있었음, 유실 없음) 확인 후
+  `git checkout -b main origin/main`으로 로컬 브랜치를 원격에 정확히 맞춰 연결.
+  (breakout-report public 저장소는 이번 범위에서는 재연결하지 않음 — 재발행 필요해질 때 처리.)
+- [run] `python analyze_events_baseline.py --timeframe 1d` 최초 실행 (기존
+  `results/events_1d.parquet`, 261,187건/503종목, 2016-08-26~2026-08-24 기준).
+  **핵심 결과: static(룩어헤드) 모드에서만 강한 평균회귀 착시가 나타남.**
+  - 적합모드별 방향맞춤 fwd_ret_60 평균: realtime(trendline) −0.13%(CI −0.30~0.03, **0 포함
+    → 통계적으로 유의한 엣지 없음**) / rolling(channel) −1.32%(CI −1.41~−1.23, 약하지만
+    유의) / static(channel) −3.99%(CI −4.10~−3.87, 가장 강함). reversion% 자체는 세
+    모드 모두 91%대로 비슷 — 즉 "반전이 일어나는 빈도"가 아니라 "반전의 크기"가 룩어헤드로
+    부풀려짐.
+  - 설정별(채널 ATR/RMSE × mult 1.5/2.0)도 전부 승률 44~48%로 50% 미만, 평균 −0.76~
+    −2.20% — 채널 이탈을 "돌파 방향으로 따라가는" 전략은 기대값이 음수.
+  - 방향별 원가격 기준(비정규화) 전방수익률은 above/below 모두 양수, below가 above보다
+    오히려 큼 — 표본기간이 전반적 상승장이었던 영향이 커서 3번 표를 그대로 "눌림목 매수가
+    통한다"는 근거로 쓰면 안 됨(그래서 1번의 부호조정 지표가 주 지표).
+  - 연도별로는 2018/2022처럼 약세/횡보 구간에서 above 쪽 수익률이 낮아지는 정도, 큰 이상치
+    연도는 없음. 이탈 강도(dev_pct) 5분위는 강할수록 수익평균도 커지는 단조 증가 패턴.
+  - **해석**: 애초에 P1을 만든 이유(룩어헤드가 만든 착시 규모 확인)가 실제로 검증됨.
+    실시간으로 쓸 수 있는 trendline 신호 자체는 유의한 엣지가 없고, 채널 롤링 재적합도
+    엣지는 있지만 작음 → P2(선행지표: RSI/S·R/피보나치/일목균형표/실적/계절성/시총 등)를
+    "이 약한 기준선 대비 어떤 조합이 유의하게 개선되는지" 검증하는 방향으로 진행할 근거가
+    뚜렷해짐.
+- [next] 사용자에게 위 기준선 결과 전달, P2(선행지표 분석) 착수 여부/우선순위 논의 예정.
+  progress.md 갱신분은 커밋하지 않고 대기 중(사용자가 명시적으로 커밋 요청 시 진행).
+
+## 2026-08-26 (계속) — P2 1차: 선행지표 3종(계절성/RSI/일목균형표)
+
+- [ask] 사용자 "p2가자". 8개 선행지표 중 새 데이터 수집 없이(기존 캐시된 OHLCV+날짜만)
+  계산 가능하고 룩어헤드 위험이 구조적으로 낮은 **계절성/RSI/일목균형표** 3개를 1차로,
+  평가는 `analyze_events_baseline.py` 스타일 구간별(quantile) 비교 + 부트스트랩 CI로
+  확정(모델 기반 스크리닝은 이번 범위 밖). Explore/Plan 에이전트로 이벤트 스키마(`bar_idx`가
+  종목별 OHLCV로 되돌아가는 조인 키)와 재사용 가능한 코드(`strategy/trendlines_with_breaks.py`의
+  `find_pivots`/`compute_atr` 등)를 조사 후 계획 확정.
+- [build] `features/` 패키지 신규: `features/technical.py`(`compute_rsi` — Wilder
+  `ewm(alpha=1/period, adjust=False)`, 재귀적이라 구조적으로 인과적; `compute_ichimoku_raw`/
+  `ichimoku_features` — 표준 trailing rolling, **차트처럼 26봉 순방향 시프트하지 않고** 그
+  시점까지의 데이터로만 계산한 구름값을 그대로 씀), `features/calendar.py`(month/quarter/
+  day_of_week, 가격 데이터 불필요). `config.py`에 `RSIConfig`/`IchimokuConfig` append.
+  `analysis_common.py` 신규 — `analyze_events_baseline.py`의 `boot_ci`/`signed`를 이쪽으로
+  옮기고 원본은 import로 교체(순수 리팩터링, 재실행해서 출력 동일함 확인).
+- [build] `build_features.py`(`build_events.py` 구조 미러링) + `analyze_features_p2.py`
+  (이벤트⋈피처 on (ticker, bar_idx), `validate="many_to_one"` + date 교차검증 assert) +
+  `tests/test_features_lookahead.py`(접두사 일관성 + RSI 독립 for-loop 재구현 대조 + 일목
+  수기 슬라이싱 대조, 15개 전부 통과).
+- [fix] **캐시 정렬 위험 발견**: 이 Windows 세션엔 `cache/`가 없어서 `build_features.py`가
+  오늘 날짜 기준으로 새로 캐시를 만들면 `events_1d.parquet`(며칠 전 캐시 기준)과 `bar_idx`가
+  어긋날 수 있음. → `build_events.py`를 이 세션에서 새로 실행해 캐시+이벤트를 동시에
+  맞추기로 결정.
+- [fix] **conda-forge OpenBLAS가 이 머신에서 깨짐**: `RANSACRegressor`/`LinearRegression`
+  `.fit()`이 프로세스를 통째로 크래시(`WinError 0xc06d007f`, threadpoolctl이 BLAS 스레드풀
+  조회 중 발생). `KMP_DUPLICATE_LIB_OK`/스레드수 강제 등으로도 안 고쳐짐 → numpy/scipy/
+  scikit-learn을 conda-forge에서 pip(PyPI wheel)로 교체해서 해결 확인.
+- [run] `build_events.py --timeframe 1d --workers 3 --rest-every 170 --rest-seconds 420`
+  (사용자 요청대로 20분 작업/7분 휴식 페이싱, 20종목 캘리브레이션으로 청크 크기 산정) 전체
+  503종목 백그라운드 실행 → 62.1분, 261,361건, 실패 0건. 결과 분포(반전 91%대 등)가 이전
+  커밋 값과 거의 동일해 재현성 확인. → 이 캐시 위에서 바로 `build_features.py` 실행
+  (캐시 히트라 네트워크 호출 없이 13초, 1,225,694행) → `analyze_features_p2.py` 실행.
+- [run] **P2 1차 결과** (조인 100% 매칭, date 불일치 0건, NaN율 1% 미만):
+  - 기준선(무조건부, rolling/realtime): above(상단 이탈) 신호맞음평균 +3.06%(승률 58.3%),
+    below(하단 이탈) −4.61%(승률 38.4%) — below가 더 강한 반전(반등) 성향.
+  - **RSI**: below 쪽에서 뚜렷한 단조 패턴 확인 — RSI<30(과매도) 상태에서 하단 이탈이 나면
+    반등이 −5.45%(기준선보다 강함, CI가 기준선과 안 겹침 → 통계적으로 구별됨), RSI 50-70이면
+    −3.74%(기준선보다 약함)로 약해짐. above 쪽은 RSI별 차이가 크지 않음(과매수여도 +2.62%로
+    기준선과 큰 차이 없음).
+  - **일목균형표**: below 이탈 시 가격이 이미 구름 **아래**(약세 컨텍스트)에 있으면 반등이
+    −4.96%(더 강함), 구름 **위**(강세 컨텍스트)에 있으면 −3.63%(더 약함) — 추세 컨텍스트가
+    반전 강도에 영향을 줌. 전환선<기준선(약세, bear) 상태에서 하단 이탈 시 반등도 가장 강함
+    (−5.18%).
+  - **계절성**: 매우 뚜렷한 월별 차이 발견. above 이탈 지속성은 4~6월/9~11월에 강하고
+    (+4.5~+6.4%) 1·2·7·12월엔 사실상 없음(CI가 0을 포함). below 이탈 반등은 3~5월/9~10월에
+    특히 강하고(−6.7~−7.1%) **1월은 거의 없고(−0.10%, CI가 0 포함) 2월은 오히려 부호가
+    반대(+1.87%, 반등이 아니라 지속)** — 뚜렷하지만 12개월×2방향 다중비교라 과최적화 위험을
+    리포트에 명시할 것.
+  - **종합**: P1 기준선(약한 엣지)보다 RSI·일목(컨텍스트)·계절성 조건을 걸면 하위 구간에서
+    유의하게 벌어지는 경우가 실제로 존재함 — 특히 "하단 이탈 + RSI 과매도 + 구름 아래(약세
+    컨텍스트) + 3~5월"처럼 조건을 겹치면 더 강한 반등 신호가 될 가능성. (조합 검증은 아직
+    안 함 — 지금은 각 지표를 개별로만 본 것.)
+- [next] `progress.md`/코드 전부 커밋·푸시 예정. 이어서 P1+P2 해석 리포트를 breakout-report
+  GitHub Pages에 반영. 그 다음 P3(수평 S/R·피보나치·더블바텀/탑·실적발표·시가총액, 사용자
+  확정) 착수 예정. P4(~/trading 상위 5개 전략 결합)는 그 저장소가 이 환경에 없어 보류,
+  P5는 미정.

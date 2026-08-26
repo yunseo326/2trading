@@ -139,7 +139,31 @@ TIMEFRAME_PERIOD_MAP: dict[str, str] = {
 MULTI_TIMEFRAME_INTERVALS: list[str] = ["1d", "1wk", "1mo"]
 
 
+# ─────────────────────────────────────────────────────────────
+# 5. RSI 파라미터
+# ─────────────────────────────────────────────────────────────
+@dataclass
+class RSIConfig:
+    period: int = 14          # Wilder 표준 기본값
+    source_col: str = "Close"
+
+
+# ─────────────────────────────────────────────────────────────
+# 6. 일목균형표(Ichimoku) 파라미터
+# ─────────────────────────────────────────────────────────────
+@dataclass
+class IchimokuConfig:
+    tenkan: int = 9
+    kijun: int = 26
+    senkou_b: int = 52
+    # cloud_pos_clip : cloud_pos_pct의 상하한(%). 구름이 얇을 때(senkou_a≈senkou_b)
+    #                  분모가 0에 가까워지며 값이 발산하는 것을 막는다.
+    cloud_pos_clip: tuple[float, float] = (-50.0, 150.0)
+
+
 # 기본 설정 인스턴스 (import해서 바로 사용 가능)
 ML_REGRESSION_CONFIG = MLRegressionConfig()
 TRENDLINES_CONFIG = TrendlinesConfig()
 DATA_CONFIG = DataConfig()
+RSI_CONFIG = RSIConfig()
+ICHIMOKU_CONFIG = IchimokuConfig()
