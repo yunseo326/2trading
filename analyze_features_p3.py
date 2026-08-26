@@ -17,9 +17,13 @@ P3: 수평 지지/저항·피보나치·더블바텀/탑·실적발표 근접도
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from analysis_common import boot_ci, signed
 from config import RSI_CONFIG

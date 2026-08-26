@@ -15,9 +15,13 @@ P2 1차: 선행지표(RSI/일목균형표/계절성) 조건부 이탈 이벤트 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from analysis_common import boot_ci, signed
 from config import RSI_CONFIG

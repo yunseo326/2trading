@@ -20,10 +20,16 @@ build_events.py
 from __future__ import annotations
 
 import argparse
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
+
+# Windows 콘솔 기본 코드페이지(cp949)는 em-dash(—) 같은 문자를 인코딩 못 해서
+# 출력이 파일로 리다이렉트될 때 UnicodeEncodeError로 크래시한다. UTF-8을 강제.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 import pandas as pd
 

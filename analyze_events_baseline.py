@@ -20,12 +20,16 @@ analyze_events_baseline.py
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from analysis_common import boot_ci, signed
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 RESULTS_DIR = Path(__file__).parent / "results"
 

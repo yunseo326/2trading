@@ -30,6 +30,11 @@ import sys
 import time
 from pathlib import Path
 
+# Windows 콘솔 기본 코드페이지(cp949)는 em-dash(—) 같은 문자를 인코딩 못 해서
+# 출력이 파일로 리다이렉트될 때 UnicodeEncodeError로 크래시한다. UTF-8을 강제.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 RESULTS_DIR = Path(__file__).parent / "results"
 LOG_DIR = Path(__file__).parent / "results" / "grid_logs"
 PYTHON = sys.executable
