@@ -50,7 +50,10 @@ TF_SETTINGS = {
         "with_trendline": True,
     },
     "1mo": {
-        "period": "20y",
+        # 이미 받아둔 `*_1mo_max.parquet`(최대 776개월)를 그대로 쓴다.
+        # 20y로 두면 캐시가 없어 503종목을 다시 받아야 하는데, max 쪽이
+        # 히스토리도 더 길고 네트워크 호출도 0이다.
+        "period": "max",
         "window": 60,
         "refit_every": 3,       # 분기마다 재적합
         "horizon": 12,          # 12개월 — 아티팩트 기본값과 동일
@@ -105,7 +108,16 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--timeframe", default="1d", choices=list(TF_SETTINGS))
     p.add_argument("--limit", type=int, default=None)
-    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--workers", type=int, default=3,
+                   help="병렬 워커 수. 이 WSL 환경은 RAM이 3.8GB뿐이고 워커 하나가 "
+                        "pandas+sklearn 적재로 최대 ~225MB를 쓴다(실측). 8워커로 돌렸다가 "
+                        "메모리 고갈로 WSL이 20분새 6번 재부팅된 적이 있다 "
+                        "(커널이 panic=-1이라 패닉 시 무한 재부팅됨). 기본을 3으로 낮춰서 "
+                        "워커만으로 최대 ~700MB, OS·다른 프로세스 몫을 남겨둔다.")
+    p.add_argument("--rest-every", type=int, default=0,
+                   help="N종목 처리할 때마다 쉰다 (0이면 쉬지 않음)")
+    p.add_argument("--rest-seconds", type=float, default=20.0,
+                   help="--rest-every에 걸렸을 때 쉬는 시간(초)")
     p.add_argument("--fit-modes", default="rolling,static",
                    help="쉼표 구분. 기본은 둘 다 (static은 룩어헤드 있음, 비교용)")
     args = p.parse_args()
@@ -128,18 +140,33 @@ def main() -> None:
     failures: list[tuple[str, str]] = []
     payload = [(t, args.timeframe, fit_modes) for t in tickers]
 
+    # 휴식을 실제로 효과 있게 하려면 작업을 한 번에 다 제출하면 안 된다.
+    # 전부 제출해두고 소비 루프만 재우면 워커는 계속 큐를 비우며 돌아간다.
+    # 배치 단위로 제출 → 그 배치가 끝날 때까지 대기 → 쉬는 동안 큐가 비어
+    # CPU가 실제로 논다.
+    chunk = args.rest_every if args.rest_every > 0 else len(payload)
+    done = 0
+
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futures = {ex.submit(build_one, a): a[0] for a in payload}
-        for i, fut in enumerate(as_completed(futures), 1):
-            ticker, rows, err = fut.result()
-            all_rows.extend(rows)
-            if err:
-                failures.append((ticker, err))
-            if i % 50 == 0 or i == len(tickers):
-                el = time.time() - t0
-                eta = (len(tickers) - i) / (i / el) if i else 0
-                print(f"  [{i}/{len(tickers)}] 이벤트 {len(all_rows):,}건  "
-                      f"경과 {el/60:.1f}분  ETA {eta/60:.1f}분", flush=True)
+        for start in range(0, len(payload), chunk):
+            batch = payload[start : start + chunk]
+            futures = [ex.submit(build_one, a) for a in batch]
+
+            for fut in as_completed(futures):
+                ticker, rows, err = fut.result()
+                all_rows.extend(rows)
+                if err:
+                    failures.append((ticker, err))
+                done += 1
+                if done % 50 == 0 or done == len(tickers):
+                    el = time.time() - t0
+                    eta = (len(tickers) - done) / (done / el) if done else 0
+                    print(f"  [{done}/{len(tickers)}] 이벤트 {len(all_rows):,}건  "
+                          f"경과 {el/60:.1f}분  ETA {eta/60:.1f}분", flush=True)
+
+            if args.rest_every > 0 and start + chunk < len(payload):
+                print(f"  … {args.rest_seconds:.0f}초 휴식", flush=True)
+                time.sleep(args.rest_seconds)
 
     if not all_rows:
         print("이벤트가 하나도 없습니다. 설정을 확인하세요.")
