@@ -66,8 +66,9 @@ TF_SETTINGS = {
 
 def build_one(args: tuple) -> tuple[str, list[dict], str | None]:
     """종목 하나의 이벤트를 만든다. ProcessPoolExecutor에 넘기려고 최상위 함수로 둠."""
-    ticker, timeframe, fit_modes = args
-    cfg = TF_SETTINGS[timeframe]
+    ticker, timeframe, fit_modes, overrides = args
+    cfg = dict(TF_SETTINGS[timeframe])
+    cfg.update(overrides)
     rows: list[dict] = []
 
     try:
@@ -120,10 +121,36 @@ def main() -> None:
                    help="--rest-every에 걸렸을 때 쉬는 시간(초)")
     p.add_argument("--fit-modes", default="rolling,static",
                    help="쉼표 구분. 기본은 둘 다 (static은 룩어헤드 있음, 비교용)")
+    p.add_argument("--window-years", type=float, default=None,
+                   help="롤링 채널 창 길이(년). 지정하면 TF_SETTINGS 기본 window를 덮어씀 "
+                        "(250봉/년 환산, 창×재적합주기 강건성 실험용)")
+    p.add_argument("--refit-months", type=float, default=None,
+                   help="재적합 주기(개월). 지정하면 TF_SETTINGS 기본 refit_every를 덮어씀 "
+                        "(21봉/개월 환산)")
+    p.add_argument("--price-period", default=None,
+                   help="가격 데이터 조회 기간(yfinance period). 지정하면 TF_SETTINGS 기본을 "
+                        "덮어씀 — 창이 길면(예: 7년) 그만큼 더 긴 기간이 필요")
+    p.add_argument("--out-suffix", default="",
+                   help="결과 파일명에 붙일 접미사 (예: 'w750_r63' → events_1d_w750_r63.parquet). "
+                        "그리드 실험처럼 기본 events_1d.parquet을 덮어쓰면 안 될 때 지정")
+    p.add_argument("--skip-trendline", action="store_true",
+                   help="추세선 이벤트는 window/refit_every와 무관하게 항상 같은 결과라 "
+                        "그리드 실험에서 중복 계산을 피하려면 켠다")
     args = p.parse_args()
 
     fit_modes = tuple(m.strip() for m in args.fit_modes.split(",") if m.strip())
-    cfg = TF_SETTINGS[args.timeframe]
+    cfg = dict(TF_SETTINGS[args.timeframe])
+
+    overrides: dict = {}
+    if args.window_years is not None:
+        overrides["window"] = round(args.window_years * 250)
+    if args.refit_months is not None:
+        overrides["refit_every"] = round(args.refit_months * 21)
+    if args.price_period is not None:
+        overrides["period"] = args.price_period
+    if args.skip_trendline:
+        overrides["with_trendline"] = False
+    cfg.update(overrides)
 
     uni = load_sp500_universe(prefer_cache=True)
     meta = uni.set_index("ticker")[["name", "sector"]].to_dict("index")
@@ -133,12 +160,12 @@ def main() -> None:
 
     print(f"{len(tickers)}종목 × {args.timeframe} "
           f"(창 {cfg['window']}봉 / {cfg['refit_every']}봉마다 재적합 / "
-          f"관찰 {cfg['horizon']}봉), 적합모드={fit_modes}")
+          f"가격기간 {cfg['period']} / 관찰 {cfg['horizon']}봉), 적합모드={fit_modes}")
 
     t0 = time.time()
     all_rows: list[dict] = []
     failures: list[tuple[str, str]] = []
-    payload = [(t, args.timeframe, fit_modes) for t in tickers]
+    payload = [(t, args.timeframe, fit_modes, overrides) for t in tickers]
 
     # 휴식을 실제로 효과 있게 하려면 작업을 한 번에 다 제출하면 안 된다.
     # 전부 제출해두고 소비 루프만 재우면 워커는 계속 큐를 비우며 돌아간다.
@@ -180,7 +207,8 @@ def main() -> None:
     df = df.sort_values(["ticker", "date", "channel", "mult"]).reset_index(drop=True)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out = RESULTS_DIR / f"events_{args.timeframe}.parquet"
+    suffix = f"_{args.out_suffix}" if args.out_suffix else ""
+    out = RESULTS_DIR / f"events_{args.timeframe}{suffix}.parquet"
     df.to_parquet(out, index=False)
 
     print(f"\n완료 ({(time.time()-t0)/60:.1f}분): {len(df):,}건 → {out}")
