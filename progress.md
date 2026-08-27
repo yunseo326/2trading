@@ -486,3 +486,29 @@
   기준 240/503종목 진행 중, 감시 루프가 살아서 자동 재개 중.
 - [run] 3/5/7년 창 그리드 진행분(7번째 조합 결과 + supervisor.sh)을 GitHub에
   커밋·푸시. 9번째 조합(7년×1개월)까지 남은 상태로, 완료되는 대로 다시 갱신 예정.
+- [ask] 사용자 요청: "보고서 파일을 만들어서 github 페이지에 올려줘". 그리드가
+  아직 7/9(8번째 5년×1개월 진행 중, 9번째 7년×1개월 미착수)라 지금 부분 데이터로
+  작성할지 9/9 완료까지(약 5~6시간) 기다릴지 질문 → **"지금 7/9로 작성"** 선택.
+- [build] `analyze_window_grid.py` 신규 — `analysis_common.signed`/`boot_ci` 재사용,
+  `events_1d.parquet`(fit_mode=rolling & source=channel로 필터, 이게 곧 1년창×1개월
+  재적합 기준선과 정의가 같음)와 그리드 7개 parquet를 창(년)×재적합(개월)로 비교.
+  결합효과/방향별(above·below)/채널×배수별 3개 표 출력 + `results/window_grid_summary.csv`
+  저장. 완료 안 된 조합은 파일 없으면 자동으로 건너뛰어 "진행중"으로 표시(멱등,
+  나머지 2개 끝난 뒤 재실행만 하면 갱신됨).
+- [run] 결과: 결합효과(방향맞춤 fwd_ret_60)가 7개 조합 전부 **−0.90%~−1.31%**
+  범위에서만 움직이고 CI가 전부 0을 배제 — 부호·유의성 모두 창 길이/재적합 주기에
+  걸쳐 안 바뀜(1년 기준선이 그중 가장 강한 값이라 창을 길게 잡을수록 아주 완만하게
+  약해지는 경향은 있음). above(+2.8~+3.8%, 승률 57~63%) / below(−4.6~−5.2%, 승률
+  34~38%) 비대칭도 창 길이와 무관하게 유지. ATR 채널(−0.4~−0.67%)보다 RMSE
+  채널(−1.46~−2.68%)이 일관되게 강한 순서도 3/5/7년 전부 동일. → P2/P3의 조건부
+  개선 결과들이 "1년 창을 우연히 골라서 나온 착시"는 아니라는 근거 확보.
+- [build] `reports/window_grid_robustness.html` 작성 — 기존 P1/P2/P3 리포트와
+  같은 CSS 변수·톤(라이트/다크) 재사용, 진행 중 콜아웃 + 상태 pill(완료 7/진행중·예정 2)
+  로 부분 데이터임을 명시. 표는 정적 JS 배열로 렌더링(무거운 원본 데이터 미포함,
+  0.02MB). 로컬 http.server(8791) + claude-in-chrome으로 렌더링·콘솔에러 없음·
+  표 행 개수(10/16/12) 확인, 좁은 화면 대비 테이블에 `overflow-x:auto` 래퍼 추가.
+- [run] `publish_report.py --html reports/window_grid_robustness.html --slug
+  window-grid-robustness ...`로 발행 완료 → 랜딩 페이지 카드 3개(스크리너 +
+  P1/P2/P3 + 이번 리포트). URL:
+  https://yunseo326.github.io/breakout-report/reports/window-grid-robustness.html
+  남은 2개 조합(5년×1개월, 7년×1개월) 완료되면 표 데이터 갱신 후 재발행 예정.
