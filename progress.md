@@ -512,3 +512,17 @@
   P1/P2/P3 + 이번 리포트). URL:
   https://yunseo326.github.io/breakout-report/reports/window-grid-robustness.html
   남은 2개 조합(5년×1개월, 7년×1개월) 완료되면 표 데이터 갱신 후 재발행 예정.
+
+## 2026-08-27 (계속) — 리포트에 예시 부록 추가
+
+- [ask] 사용자가 리포트 내용이 이해가 안 간다고 함 → below·1년×1개월 행(n=77,654,
+  평균−4.59%, 승률38.4%)을 예로 숫자의 실제 의미(부호규칙·CI·승률)를 채팅으로 설명,
+  같은 예시를 7년×6개월과 비교해 창 길이를 바꿔도 결론이 유지됨을 보임. 사용자가
+  이 설명을 리포트에 올려서 발행해달라고 요청.
+- [build] `reports/window_grid_robustness.html`에 "부록. 숫자 하나 뜯어보기" 섹션
+  추가(2번 표와 3번 표 사이) — 채팅에서 한 설명을 stat-tiles + 비교표 형태로 옮김.
+  기존 데이터/구조는 그대로, 신규 섹션만 추가(그리드 진행 상황은 여전히 7/9, 8번째
+  조합인 5년×1개월이 체크포인트 기준 300/503 진행 중).
+- [run] `publish_report.py --html reports/window_grid_robustness.html --slug
+  window-grid-robustness ...`로 재발행 완료(0.02MB, dry-run으로 먼저 확인 후 실행).
+  URL 동일: https://yunseo326.github.io/breakout-report/reports/window-grid-robustness.html
