@@ -17,3 +17,7 @@ tests/node_modules/
 
 # Claude Code 로컬 상태
 .claude/
+
+# build_events.py 중간 체크포인트 (완료되면 자동 삭제됨, 진행 중에만 존재)
+results/*.ckpt_rows.parquet
+results/*.ckpt_meta.json

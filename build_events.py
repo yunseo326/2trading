@@ -31,6 +31,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
+import json
+
 import pandas as pd
 
 from config import DATA_CONFIG, ML_REGRESSION_CONFIG
@@ -68,6 +70,52 @@ TF_SETTINGS = {
         "with_trendline": False,  # 월봉 피벗은 표본이 너무 적다
     },
 }
+
+
+# ─────────────────────────────────────────────────────────────
+# 체크포인트 — 그리드 실험처럼 조합 하나가 몇 시간씩 걸릴 때, 중간에 프로세스가
+# (절전/재시작 등 외부 요인으로) 죽어도 처리한 종목을 잃지 않게 한다.
+# 원래는 마지막에 딱 한 번만 파일을 썼는데, 실전에서 조합 하나가 끝나기 전에
+# 몇 번이나 죽는 걸 보고 추가함 — 죽으면 그 조합을 처음부터 다시 돌아야 해서
+# 사실상 영영 못 끝날 수 있었다.
+# ─────────────────────────────────────────────────────────────
+def _checkpoint_paths(out: Path) -> tuple[Path, Path]:
+    return (
+        out.with_name(out.stem + ".ckpt_rows.parquet"),
+        out.with_name(out.stem + ".ckpt_meta.json"),
+    )
+
+
+def _load_checkpoint(out: Path) -> tuple[list[dict], list[tuple[str, str]], set[str]]:
+    rows_path, meta_path = _checkpoint_paths(out)
+    if not meta_path.exists():
+        return [], [], set()
+    all_rows = pd.read_parquet(rows_path).to_dict("records") if rows_path.exists() else []
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    failures = [tuple(x) for x in meta.get("failures", [])]
+    done_tickers = set(meta.get("done_tickers", []))
+    return all_rows, failures, done_tickers
+
+
+def _save_checkpoint(
+    out: Path, all_rows: list[dict], failures: list[tuple[str, str]], done_tickers: set[str],
+) -> None:
+    rows_path, meta_path = _checkpoint_paths(out)
+    if all_rows:
+        pd.DataFrame(all_rows).to_parquet(rows_path, index=False)
+    elif rows_path.exists():
+        rows_path.unlink()
+    meta_path.write_text(
+        json.dumps({"failures": list(failures), "done_tickers": sorted(done_tickers)},
+                   ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+
+def _clear_checkpoint(out: Path) -> None:
+    rows_path, meta_path = _checkpoint_paths(out)
+    rows_path.unlink(missing_ok=True)
+    meta_path.unlink(missing_ok=True)
 
 
 def build_one(args: tuple) -> tuple[str, list[dict], str | None]:
@@ -164,42 +212,57 @@ def main() -> None:
     if args.limit:
         tickers = tickers[: args.limit]
 
+    RESULTS_DIR.mkdir(exist_ok=True)
+    suffix = f"_{args.out_suffix}" if args.out_suffix else ""
+    out = RESULTS_DIR / f"events_{args.timeframe}{suffix}.parquet"
+
+    all_rows, failures, done_tickers = _load_checkpoint(out)
+    remaining = [t for t in tickers if t not in done_tickers]
+    if done_tickers:
+        print(f"[체크포인트] 이전 실행에서 {len(done_tickers)}종목 처리됨 — "
+              f"{len(remaining)}종목부터 이어감")
+
     print(f"{len(tickers)}종목 × {args.timeframe} "
           f"(창 {cfg['window']}봉 / {cfg['refit_every']}봉마다 재적합 / "
           f"가격기간 {cfg['period']} / 관찰 {cfg['horizon']}봉), 적합모드={fit_modes}")
 
+    if not remaining:
+        print("모든 종목이 이미 체크포인트에 처리돼 있습니다 — 바로 결과 파일을 씁니다.")
+
     t0 = time.time()
-    all_rows: list[dict] = []
-    failures: list[tuple[str, str]] = []
-    payload = [(t, args.timeframe, fit_modes, overrides) for t in tickers]
+    done = len(done_tickers)
+    payload = [(t, args.timeframe, fit_modes, overrides) for t in remaining]
 
     # 휴식을 실제로 효과 있게 하려면 작업을 한 번에 다 제출하면 안 된다.
     # 전부 제출해두고 소비 루프만 재우면 워커는 계속 큐를 비우며 돌아간다.
     # 배치 단위로 제출 → 그 배치가 끝날 때까지 대기 → 쉬는 동안 큐가 비어
     # CPU가 실제로 논다.
-    chunk = args.rest_every if args.rest_every > 0 else len(payload)
-    done = 0
+    chunk = args.rest_every if args.rest_every > 0 else max(len(payload), 1)
 
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        for start in range(0, len(payload), chunk):
-            batch = payload[start : start + chunk]
-            futures = [ex.submit(build_one, a) for a in batch]
+    if payload:
+        with ProcessPoolExecutor(max_workers=args.workers) as ex:
+            for start in range(0, len(payload), chunk):
+                batch = payload[start : start + chunk]
+                futures = [ex.submit(build_one, a) for a in batch]
 
-            for fut in as_completed(futures):
-                ticker, rows, err = fut.result()
-                all_rows.extend(rows)
-                if err:
-                    failures.append((ticker, err))
-                done += 1
-                if done % 50 == 0 or done == len(tickers):
-                    el = time.time() - t0
-                    eta = (len(tickers) - done) / (done / el) if done else 0
-                    print(f"  [{done}/{len(tickers)}] 이벤트 {len(all_rows):,}건  "
-                          f"경과 {el/60:.1f}분  ETA {eta/60:.1f}분", flush=True)
+                for fut in as_completed(futures):
+                    ticker, rows, err = fut.result()
+                    all_rows.extend(rows)
+                    done_tickers.add(ticker)
+                    if err:
+                        failures.append((ticker, err))
+                    done += 1
+                    if done % 50 == 0 or done == len(tickers):
+                        el = time.time() - t0
+                        eta = (len(tickers) - done) / (done / el) if done else 0
+                        print(f"  [{done}/{len(tickers)}] 이벤트 {len(all_rows):,}건  "
+                              f"경과 {el/60:.1f}분  ETA {eta/60:.1f}분", flush=True)
+                        _save_checkpoint(out, all_rows, failures, done_tickers)
 
-            if args.rest_every > 0 and start + chunk < len(payload):
-                print(f"  … {args.rest_seconds:.0f}초 휴식", flush=True)
-                time.sleep(args.rest_seconds)
+                if args.rest_every > 0 and start + chunk < len(payload):
+                    _save_checkpoint(out, all_rows, failures, done_tickers)
+                    print(f"  … {args.rest_seconds:.0f}초 휴식", flush=True)
+                    time.sleep(args.rest_seconds)
 
     if not all_rows:
         print("이벤트가 하나도 없습니다. 설정을 확인하세요.")
@@ -212,10 +275,8 @@ def main() -> None:
     df = df[EVENT_COLUMNS + fwd_cols + ["name", "sector"]]
     df = df.sort_values(["ticker", "date", "channel", "mult"]).reset_index(drop=True)
 
-    RESULTS_DIR.mkdir(exist_ok=True)
-    suffix = f"_{args.out_suffix}" if args.out_suffix else ""
-    out = RESULTS_DIR / f"events_{args.timeframe}{suffix}.parquet"
     df.to_parquet(out, index=False)
+    _clear_checkpoint(out)
 
     print(f"\n완료 ({(time.time()-t0)/60:.1f}분): {len(df):,}건 → {out}")
     print(f"실패 {len(failures)}건")
