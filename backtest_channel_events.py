@@ -1,0 +1,322 @@
+"""
+backtest_channel_events.py
+=============
+채널(RANSAC 회귀) 이탈 이벤트(above/below)에 대한 실제 트레이드 시뮬레이션.
+
+`events_1d.parquet`의 fwd_ret_60 등은 진입 지연·청산 규칙·손절이 전혀 없는
+순수 기술통계다. 이 스크립트는 그 위에 실제 체결 규칙을 얹는다:
+
+- below(하단 이탈, 반등 베팅): 다음 거래일 시가 진입. 채널 복귀 시(이벤트 테이블의
+  `bars_to_reversion` 컬럼을 그대로 재사용) 그 확정 다음날 시가로 청산, 60봉 안에
+  복귀 없으면 60봉째 종가로 강제청산.
+- above(상단 이탈, 지속 베팅): 다음 거래일 시가 진입. ATR(14)x2.0 트레일링 스톱
+  (종가 신고가 갱신 시에만 다음 봉부터 스톱 상향, 저가가 스톱 아래로 떨어지면
+  그 봉에서 청산 — 시가가 이미 스톱 아래면 시가로 체결), 60봉 백스톱.
+- 거래비용/슬리피지는 0으로 가정(미반영, `backtest.py`와 동일 관례) — 결과는 gross.
+- 범위: 트레이드 단위 통계만. 여러 종목 동시보유 자본배분은 `portfolio_backtest.py`.
+
+`bar_idx`는 캐시가 만료돼 재조회되면 어긋날 수 있어(yfinance period="10y"가
+"오늘 기준" 최근 10년이라 시작일이 밀림) 신뢰하지 않는다. 대신 이벤트의 `date`
+컬럼으로 원본 OHLCV 위치를 다시 찾는다(`locate_event_bar`).
+"""
+
+from __future__ import annotations
+
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from config import DATA_CONFIG, TRENDLINES_CONFIG
+from data_fetch import fetch_price_data_cached
+from strategy.trendlines_with_breaks import compute_atr
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
+RESULTS_DIR = Path(__file__).parent / "results"
+EVENTS_PATH = RESULTS_DIR / "events_1d.parquet"
+
+HORIZON = 60
+ATR_LENGTH = TRENDLINES_CONFIG.length  # 14, backtest.py와 동일 관례
+ATR_TRAIL_MULT = 2.0
+CACHE_MAX_AGE_HOURS = 24 * 365  # build_events.py와 동일 - 캐시 사실상 무기한 재사용
+BACKTEST_DATA_CONFIG = replace(DATA_CONFIG, interval="1d", period="10y")
+
+
+# ─────────────────────────────────────────────────────────────
+# 이벤트 로딩 / 가격 데이터
+# ─────────────────────────────────────────────────────────────
+def load_channel_events(events_path: Path = EVENTS_PATH) -> pd.DataFrame:
+    df = pd.read_parquet(events_path)
+    df = df[(df["fit_mode"] == "rolling") & (df["source"] == "channel")].copy()
+    df["date"] = pd.to_datetime(df["date"])
+    return df
+
+
+def get_price_history(ticker: str) -> pd.DataFrame | None:
+    cfg = replace(BACKTEST_DATA_CONFIG, ticker=ticker)
+    try:
+        return fetch_price_data_cached(cfg, max_age_hours=CACHE_MAX_AGE_HOURS)
+    except Exception:
+        return None
+
+
+def locate_event_bar(
+    df: pd.DataFrame, event_date, event_bar_idx: int, event_close: float
+) -> dict:
+    """date로 원본 OHLCV 위치를 찾는다. bar_idx는 참고용 대조에만 쓴다."""
+    matches = df.index.get_indexer([event_date])
+    pos = int(matches[0]) if matches[0] != -1 else None
+    if pos is None:
+        return {"pos": None, "bar_idx_mismatch": None, "close_mismatch_pct": None}
+
+    ref_close = float(df["Close"].iloc[pos])
+    close_mismatch_pct = (
+        abs(ref_close / event_close - 1.0) * 100.0 if event_close else float("nan")
+    )
+    return {
+        "pos": pos,
+        "bar_idx_mismatch": int(event_bar_idx) != pos,
+        "close_mismatch_pct": close_mismatch_pct,
+    }
+
+
+# ─────────────────────────────────────────────────────────────
+# 트레이드 시뮬레이션
+# ─────────────────────────────────────────────────────────────
+def simulate_below_trade(
+    df: pd.DataFrame, pos: int, bars_to_reversion, horizon: int = HORIZON
+) -> dict:
+    n = len(df)
+    entry_pos = pos + 1
+    if entry_pos >= n:
+        return {"skip_reason": "no_next_bar_for_entry"}
+
+    entry_price = float(df["Open"].iloc[entry_pos])
+    entry_date = df.index[entry_pos]
+
+    if pd.notna(bars_to_reversion):
+        signal_pos = pos + int(bars_to_reversion)
+        exit_pos = signal_pos + 1
+        if exit_pos < n:
+            exit_price = float(df["Open"].iloc[exit_pos])
+            exit_date = df.index[exit_pos]
+            reason = "reversion"
+        else:
+            exit_pos = min(signal_pos, n - 1)
+            exit_price = float(df["Close"].iloc[exit_pos])
+            exit_date = df.index[exit_pos]
+            reason = "reversion_data_end"
+    else:
+        exit_pos = pos + horizon
+        if exit_pos >= n:
+            exit_pos = n - 1
+            reason = "horizon_forced_data_end"
+        else:
+            reason = "horizon_forced"
+        exit_price = float(df["Close"].iloc[exit_pos])
+        exit_date = df.index[exit_pos]
+
+    return_pct = (exit_price / entry_price - 1.0) * 100.0
+    return {
+        "entry_date": entry_date,
+        "entry_price": entry_price,
+        "exit_date": exit_date,
+        "exit_price": exit_price,
+        "exit_reason": reason,
+        "holding_bars": exit_pos - entry_pos,
+        "return_pct": return_pct,
+        "data_truncated": reason.endswith("_data_end"),
+    }
+
+
+def simulate_above_trade(
+    df: pd.DataFrame,
+    atr: np.ndarray,
+    pos: int,
+    horizon: int = HORIZON,
+    trail_mult: float = ATR_TRAIL_MULT,
+) -> dict:
+    n = len(df)
+    entry_pos = pos + 1
+    if entry_pos >= n:
+        return {"skip_reason": "no_next_bar_for_entry"}
+
+    atr_at_signal = atr[pos]
+    if np.isnan(atr_at_signal):
+        return {"skip_reason": "atr_nan_at_signal"}
+
+    open_ = df["Open"].to_numpy(float)
+    low = df["Low"].to_numpy(float)
+    close = df["Close"].to_numpy(float)
+    dates = df.index
+
+    entry_price = float(open_[entry_pos])
+    entry_date = dates[entry_pos]
+    peak_close = entry_price
+    stop_price = entry_price - trail_mult * atr_at_signal
+
+    horizon_pos = min(pos + horizon, n - 1)
+    exit_pos, exit_price = horizon_pos, float(close[horizon_pos])
+    exit_date = dates[horizon_pos]
+    reason = "horizon_forced" if pos + horizon < n else "horizon_forced_data_end"
+    stop_at_exit, peak_at_exit = stop_price, peak_close
+
+    # 룩어헤드 방지: 그 봉이 시작되기 전까지 확정된 스톱으로 저가부터 체크하고,
+    # 통과한 봉에 한해서만 그 봉 종가로 신고가/스톱을 갱신한다(다음 봉부터 적용).
+    for t in range(entry_pos, horizon_pos + 1):
+        if low[t] <= stop_price:
+            fill = stop_price if open_[t] > stop_price else open_[t]
+            exit_pos, exit_price, exit_date, reason = t, float(fill), dates[t], "atr_trail_stop"
+            stop_at_exit, peak_at_exit = stop_price, peak_close
+            break
+        close_t, atr_t = close[t], atr[t]
+        if close_t > peak_close and not np.isnan(atr_t):
+            peak_close = close_t
+            stop_price = peak_close - trail_mult * atr_t
+
+    return_pct = (exit_price / entry_price - 1.0) * 100.0
+    return {
+        "entry_date": entry_date,
+        "entry_price": entry_price,
+        "exit_date": exit_date,
+        "exit_price": exit_price,
+        "exit_reason": reason,
+        "holding_bars": exit_pos - entry_pos,
+        "return_pct": return_pct,
+        "data_truncated": reason.endswith("_data_end"),
+        "exit_stop_price": stop_at_exit,
+        "peak_close_at_exit": peak_at_exit,
+    }
+
+
+# ─────────────────────────────────────────────────────────────
+# 종목 단위 배치 실행
+# ─────────────────────────────────────────────────────────────
+def _skip_row(ev: pd.Series, reason: str) -> dict:
+    return {
+        "ticker": ev["ticker"],
+        "event_date": ev["date"],
+        "side": ev["side"],
+        "channel": ev["channel"],
+        "mult": ev["mult"],
+        "bar_idx": ev["bar_idx"],
+        "reason": reason,
+    }
+
+
+def run_side(events: pd.DataFrame, side: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    sub = events[events["side"] == side]
+    trades: list[dict] = []
+    skipped: list[dict] = []
+
+    for ticker, grp in sub.groupby("ticker", sort=False):
+        df = get_price_history(ticker)
+        if df is None:
+            for _, ev in grp.iterrows():
+                skipped.append(_skip_row(ev, "price_fetch_failed"))
+            continue
+
+        atr = compute_atr(df, ATR_LENGTH).to_numpy(float) if side == "above" else None
+
+        for _, ev in grp.iterrows():
+            loc = locate_event_bar(df, ev["date"], ev["bar_idx"], ev["close"])
+            if loc["pos"] is None:
+                skipped.append(_skip_row(ev, "date_not_in_price_history"))
+                continue
+
+            if side == "below":
+                result = simulate_below_trade(df, loc["pos"], ev["bars_to_reversion"])
+            else:
+                result = simulate_above_trade(df, atr, loc["pos"])
+
+            if "skip_reason" in result:
+                skipped.append(_skip_row(ev, result["skip_reason"]))
+                continue
+
+            row = {
+                "ticker": ticker,
+                "event_date": ev["date"],
+                "side": side,
+                "channel": ev["channel"],
+                "mult": ev["mult"],
+                "dev_pct": ev["dev_pct"],
+                "bar_idx": ev["bar_idx"],
+                "bar_idx_mismatch": loc["bar_idx_mismatch"],
+                "close_mismatch_pct": loc["close_mismatch_pct"],
+                **result,
+            }
+            if side == "below":
+                row["bars_to_reversion"] = ev["bars_to_reversion"]
+                row["reverted"] = bool(pd.notna(ev["bars_to_reversion"]))
+            trades.append(row)
+
+    return pd.DataFrame(trades), pd.DataFrame(skipped)
+
+
+# ─────────────────────────────────────────────────────────────
+# 집계
+# ─────────────────────────────────────────────────────────────
+def _agg_group(g: pd.DataFrame) -> pd.Series:
+    forced = g["exit_reason"].str.startswith("horizon_forced")
+    return pd.Series(
+        {
+            "n_trades": len(g),
+            "win_rate_pct": (g["return_pct"] > 0).mean() * 100.0,
+            "avg_return_pct": g["return_pct"].mean(),
+            "median_return_pct": g["return_pct"].median(),
+            "q1_return_pct": g["return_pct"].quantile(0.25),
+            "q3_return_pct": g["return_pct"].quantile(0.75),
+            "avg_holding_bars": g["holding_bars"].mean(),
+            "median_holding_bars": g["holding_bars"].median(),
+            "pct_forced_exit": forced.mean() * 100.0,
+            "pct_data_truncated": g["data_truncated"].mean() * 100.0,
+        }
+    )
+
+
+def summarize_trades(trades: pd.DataFrame, group_cols: tuple[str, ...] = ("channel", "mult")) -> pd.DataFrame:
+    if trades.empty:
+        return pd.DataFrame()
+
+    by_group = trades.groupby(list(group_cols)).apply(_agg_group, include_groups=False).reset_index()
+    all_row = {**{c: "ALL" for c in group_cols}, **_agg_group(trades).to_dict()}
+    return pd.concat([by_group, pd.DataFrame([all_row])], ignore_index=True)
+
+
+# ─────────────────────────────────────────────────────────────
+# CLI
+# ─────────────────────────────────────────────────────────────
+def main() -> None:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    events = load_channel_events()
+
+    for side in ("below", "above"):
+        n_candidates = int((events["side"] == side).sum())
+        print(f"\n{'=' * 70}")
+        print(f"{side} 트레이드 시뮬레이션 시작 ({n_candidates}건 후보)")
+        print(f"{'=' * 70}")
+
+        trades, skipped = run_side(events, side)
+
+        trades_path = RESULTS_DIR / f"channel_backtest_{side}.csv"
+        skipped_path = RESULTS_DIR / f"channel_backtest_{side}_skipped.csv"
+        trades.to_csv(trades_path, index=False)
+        skipped.to_csv(skipped_path, index=False)
+        print(f"트레이드 {len(trades)}건 저장: {trades_path}")
+        print(f"스킵 {len(skipped)}건 저장: {skipped_path}")
+
+        summary = summarize_trades(trades)
+        summary_path = RESULTS_DIR / f"channel_backtest_{side}_summary.csv"
+        summary.to_csv(summary_path, index=False)
+        if not summary.empty:
+            print(summary.to_string(index=False))
+
+    print("\n※ 거래비용/슬리피지 미반영(0%) - 위 수치는 순수 신호 성과(gross)입니다.")
+
+
+if __name__ == "__main__":
+    main()

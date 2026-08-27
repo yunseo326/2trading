@@ -526,3 +526,46 @@
 - [run] `publish_report.py --html reports/window_grid_robustness.html --slug
   window-grid-robustness ...`로 재발행 완료(0.02MB, dry-run으로 먼저 확인 후 실행).
   URL 동일: https://yunseo326.github.io/breakout-report/reports/window-grid-robustness.html
+
+## 2026-08-27 (계속) — 채널 이벤트 실제 백테스트 착수 (Phase 1~2 코드 작성)
+
+- [ask] 사용자가 "반등/이탈로 베팅했을 때 수익률 계산은 아직 없지?"라고 확인 →
+  지금까지 `events_1d.parquet`의 `fwd_ret_60` 등은 진입 지연·손절·거래비용 없는
+  순수 기술통계뿐이고, 실제 체결 규칙을 반영한 백테스트는 없다고 답변(기존
+  `backtest.py`는 trendlines_with_breaks 신호용이라 별개). "9번째 그리드(7년×1개월,
+  ETA 4~5시간) 끝나면 진행해볼래?"로 확인받아 계획 수립 착수(plan mode).
+- [plan] Explore 에이전트로 `events/` 패키지·`build_events.py`·`backtest.py`·
+  `config.py` 조사(이벤트 스키마, `bar_idx`/`date` 조인 방식, 청산 시점 판정 가능
+  여부 확인) → below(하단 이탈)는 `bars_to_reversion` 컬럼 재사용, above(상단 이탈)는
+  원본 OHLCV 재구성 필요함을 확인. AskUserQuestion으로 설계 확정: below=채널 복귀 시
+  청산, above=ATR 트레일링 스톱(사용자 요청으로 "다른 것 추천" → 트레일링 스톱 제안,
+  승인받음), 범위는 트레이드 단위 통계(MVP, 포트폴리오 제외)로 1차 확정.
+  Plan 에이전트로 상세 설계(함수 시그니처·의사코드·검증계획) 확정 후 plan 파일 작성.
+- [ask] **ExitPlanMode 승인 직전에 사용자가 스코프 확장 요청**: (1) "포트폴리오
+  형식으로 해줄 수 있어?" (2) "볼린저 밴드 지표랑 비교 또는 결합 해줄 수 있나?".
+  볼린저 밴드는 grep으로 코드베이스에 전혀 없음을 확인(신규 구현 필요). 추가
+  AskUserQuestion 2라운드로 확정: 포트폴리오는 "몇 가지 정책을 비교"(최대 동시보유
+  종목 수 / 종목당 금액한도 / 신호강도 우선순위, 사용자가 직접 축을 언급),
+  볼린저는 "비교 + 결합" 둘 다. 계획을 4단계(Phase 1 트레이드 엔진 / Phase 2
+  포트폴리오 / Phase 3 볼린저 제3채널 비교 / Phase 4 볼린저 결합필터)로 재작성해서
+  승인받음(`.claude/plans/9-7-1-playful-kite.md`).
+- [build] `backtest_channel_events.py`(Phase 1) 신규 작성 — below(다음날 시가 진입,
+  `bars_to_reversion` 재사용해 채널복귀시 다음날 시가 청산, 없으면 60봉째 종가
+  강제청산) / above(다음날 시가 진입, ATR(14)×2.0 트레일링 스톱, 종가 신고가
+  갱신시에만 다음봉부터 스톱 상향 — 룩어헤드 방지 순서 준수). `bar_idx` 대신
+  이벤트의 `date`로 원본 OHLCV 위치 재조회(캐시 드리프트 방어), 종목당 가격/ATR
+  1회만 로드(140k 이벤트 순회 성능). 거래비용 0 가정(gross, backtest.py 관례).
+- [verify] 합성 데이터로 손검증 5건: below 복귀청산/horizon강제청산, above
+  트레일링스톱 히트/미히트(끝까지 보유), summarize_trades 스모크 테스트 — 전부
+  통과. pandas 3.0.3에서 `groupby.apply(..., include_groups=False)` 정상 동작 확인.
+- [build] `portfolio_backtest.py`(Phase 2) 신규 작성 — Phase 1 트레이드 테이블을
+  entry_date 순 이벤트 큐로 처리, 같은 날짜는 청산을 진입보다 먼저 반영(현금 회수
+  선행). 정책 3종 비교: A(균등5%·최대20종목·선착순), B(균등5%·최대20종목·신호강도
+  우선=|dev_pct| 큰 순), C(슬롯무제한·종목당2%·자본한도로만 제어). 일별
+  mark-to-market 미반영(청산 시점만 자본 반영)을 한계로 명시.
+- [verify] 합성 데이터로 손검증 5건: 슬롯제한 거절/현금부족 거절/신호강도
+  우선순위/같은날 청산-재진입 허용/복리 계산 단순 검증 — 전부 통과.
+- [next] 코드 작성 완료. **실행은 계획대로 그리드 9/9 완료 확인 후 진행** —
+  아직 실행 안 함(9번째 조합 5년×1개월/7년×1개월 진행 중이었음, 이 세션에서는
+  실측 확인 안 함). Phase 3(볼린저 제3채널)/Phase 4(볼린저 결합필터)는 Phase
+  1~2 실행 결과를 사용자에게 보고한 뒤 착수 예정.
