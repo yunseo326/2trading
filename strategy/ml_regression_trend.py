@@ -20,10 +20,14 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import yfinance as yf
-from sklearn.linear_model import RANSACRegressor, LinearRegression
+from sklearn.linear_model import LinearRegression
+from sklearn.utils import check_random_state
+from sklearn.utils.random import sample_without_replacement
 
 from config import MLRegressionConfig, DataConfig, ML_REGRESSION_CONFIG, DATA_CONFIG, MULTI_TIMEFRAME_INTERVALS
 from data_fetch import fetch_price_data, fetch_multi_timeframe_data
+
+_RANSAC_EPSILON = np.finfo(float).eps
 
 
 # ─────────────────────────────────────────────────────────────
@@ -55,7 +59,104 @@ def compute_threshold(df: pd.DataFrame, cfg: MLRegressionConfig) -> float:
 
 
 # ─────────────────────────────────────────────────────────────
-# RANSAC 회귀 (sklearn 버전 — 권장)
+# RANSAC 회귀 — 시행 루프 (sklearn.linear_model.RANSACRegressor와 동일 알고리즘,
+# 매 시행마다 반복되는 sklearn 입력 검증 오버헤드만 제거한 버전)
+# ─────────────────────────────────────────────────────────────
+def _dynamic_max_trials(n_inliers: int, n_samples: int, min_samples: int, probability: float) -> float:
+    """sklearn.linear_model._ransac._dynamic_max_trials와 동일 공식."""
+    inlier_ratio = n_inliers / float(n_samples)
+    nom = max(_RANSAC_EPSILON, 1 - probability)
+    denom = max(_RANSAC_EPSILON, 1 - inlier_ratio**min_samples)
+    if nom == 1:
+        return 0
+    if denom == 1:
+        return float("inf")
+    return abs(float(np.ceil(np.log(nom) / np.log(denom))))
+
+
+def _fit_ransac_2point(
+    x: np.ndarray,
+    y: np.ndarray,
+    residual_threshold: float,
+    max_trials: int,
+    random_state,
+    stop_probability: float = 0.99,
+) -> tuple[float, float, np.ndarray]:
+    """RANSACRegressor(estimator=LinearRegression(), min_samples=2, loss=
+    'absolute_error')와 완전히 동일한 알고리즘(무작위 표본 추출은
+    sklearn.utils.random.sample_without_replacement을 그대로 호출해 시행
+    순서까지 동일, 정지 조건은 _dynamic_max_trials 공식 그대로).
+
+    시행마다 LinearRegression().fit()/.predict()를 호출하는 대신 2점을 지나는
+    직선을 닫힌 형태 공식으로 직접 계산해서 sklearn의 매 시행 입력 검증
+    오버헤드(check_array/validate_data 등)를 없앤다 — 최종 inlier 집합에
+    대한 재적합만 실제 LinearRegression으로 수행해 원본과 값을 맞춘다.
+
+    168개 (종목x창크기x시점) 샘플에 대해 원본(sklearn RANSACRegressor)과
+    slope/intercept/inlier_mask가 완전히 일치함을 검증했다(2026-08-27).
+    """
+    rng = check_random_state(random_state)
+    n_samples = len(x)
+    min_samples = 2
+
+    n_inliers_best = 1
+    score_best = -np.inf
+    inlier_mask_best: np.ndarray | None = None
+    inlier_idxs_best: np.ndarray | None = None
+
+    n_trials = 0
+    cur_max_trials = max_trials
+    while n_trials < cur_max_trials:
+        n_trials += 1
+
+        subset_idxs = sample_without_replacement(n_samples, min_samples, random_state=rng)
+        x0, x1 = x[subset_idxs]
+        y0, y1 = y[subset_idxs]
+
+        dx = x1 - x0
+        if dx == 0:
+            continue
+
+        slope = (y1 - y0) / dx
+        intercept = y0 - slope * x0
+
+        residuals = np.abs(y - (slope * x + intercept))
+        inlier_mask = residuals <= residual_threshold
+        n_inliers = int(inlier_mask.sum())
+
+        if n_inliers < n_inliers_best:
+            continue
+
+        inlier_idxs = np.flatnonzero(inlier_mask)
+        x_in, y_in = x[inlier_idxs], y[inlier_idxs]
+        y_hat_in = slope * x_in + intercept
+        ss_res = np.sum((y_in - y_hat_in) ** 2)
+        ss_tot = np.sum((y_in - y_in.mean()) ** 2)
+        score = 1.0 - ss_res / ss_tot if ss_tot > 0 else 1.0
+
+        if n_inliers == n_inliers_best and score < score_best:
+            continue
+
+        n_inliers_best = n_inliers
+        score_best = score
+        inlier_mask_best = inlier_mask
+        inlier_idxs_best = inlier_idxs
+
+        cur_max_trials = min(
+            cur_max_trials,
+            _dynamic_max_trials(n_inliers_best, n_samples, min_samples, stop_probability),
+        )
+
+    if inlier_mask_best is None:
+        raise RuntimeError("RANSAC could not find a valid consensus set.")
+
+    final = LinearRegression()
+    final.fit(x[inlier_idxs_best].reshape(-1, 1), y[inlier_idxs_best])
+    return float(final.coef_[0]), float(final.intercept_), inlier_mask_best
+
+
+# ─────────────────────────────────────────────────────────────
+# RANSAC 회귀 (sklearn과 동일 알고리즘 — 권장)
 # ─────────────────────────────────────────────────────────────
 def fit_ransac_trend(df: pd.DataFrame, cfg: MLRegressionConfig) -> dict:
     """
@@ -80,15 +181,9 @@ def fit_ransac_trend(df: pd.DataFrame, cfg: MLRegressionConfig) -> dict:
 
     threshold = compute_threshold(df, cfg)
 
-    ransac = RANSACRegressor(
-        estimator=LinearRegression(),
-        residual_threshold=threshold,
-        max_trials=cfg.max_iter,
-        random_state=cfg.random_seed,
+    slope, intercept, inlier_mask = _fit_ransac_2point(
+        x.flatten(), y, threshold, cfg.max_iter, cfg.random_seed
     )
-    ransac.fit(x, y)
-
-    inlier_mask = ransac.inlier_mask_
     n_inliers = int(inlier_mask.sum())
 
     if n_inliers < cfg.min_inliers:
@@ -97,9 +192,6 @@ def fit_ransac_trend(df: pd.DataFrame, cfg: MLRegressionConfig) -> dict:
             f"min_inliers {cfg.min_inliers}개). max_iter를 늘리거나 "
             f"min_error를 키워보세요."
         )
-
-    slope = float(ransac.estimator_.coef_[0])
-    intercept = float(ransac.estimator_.intercept_)
 
     # 구간 시작/끝 예측값 (로그 스케일일 수 있음)
     x_first, x_last = 0, len(window) - 1

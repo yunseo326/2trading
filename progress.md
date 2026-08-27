@@ -569,3 +569,46 @@
   아직 실행 안 함(9번째 조합 5년×1개월/7년×1개월 진행 중이었음, 이 세션에서는
   실측 확인 안 함). Phase 3(볼린저 제3채널)/Phase 4(볼린저 결합필터)는 Phase
   1~2 실행 결과를 사용자에게 보고한 뒤 착수 예정.
+
+## 2026-08-27 (계속) — 스크리닝(8월 신호) + RANSAC 적합 성능 최적화
+
+- [ask] 사용자 요청: "이번달 기준 신호 오는 종목만 스크리닝". `events_1d.parquet`
+  (fit_mode=rolling & source=channel)에서 8월 이벤트 1104건/365종목을 뽑았으나
+  이미 반등·복귀한 것도 섞여 있어 너무 넓음 → `bars_to_reversion` NaN(8/25 기준
+  아직 채널 밖)만 남겨 259종목으로 좁힘, 다시 채널×배수×방향(8버킷)으로 분해해서
+  버킷당 47~73종목·이탈폭(dev_pct) 상위 목록 제공. `results/screen_august_2026*.csv`
+  3개 저장(미커밋, 일회성 조회 취급).
+- [ask] 사용자가 "지금 연산하는 코드(그리드) 최적화 시도해봤어? 진행 중이니 코드
+  수정은 하지 말고, 확인하려면 복사본에서만" → 조사 결과 지금까지 최적화 시도
+  없었음(워커 3개 병렬화만 있었고, 그리드 9개는 오히려 사용자 지시로 순차 강제,
+  체크포인트도 속도 아닌 복원용)을 답변. 워크트리(`ransac-optimization-probe`)에서
+  cProfile로 `strategy/ml_regression_trend.py::fit_ransac_trend` 프로파일 → 실제
+  병목이 RANSAC 수학 연산이 아니라 **sklearn RANSACRegressor가 시행(trial)마다
+  반복하는 입력검증(`validate_data`/`check_array`/narwhals 리플렉션) 오버헤드**임을
+  확인(5회 호출에 440만 함수콜, 8.5초 중 대부분이 검증 단계).
+- [build] sklearn `_ransac.py` 소스를 직접 읽어 알고리즘을 그대로 복제한
+  `_fit_ransac_2point()`/`_dynamic_max_trials()`를 프로토타입으로 작성 — 무작위
+  표본추출은 `sklearn.utils.random.sample_without_replacement`를 그대로 호출해
+  시행 순서 동일 보장, 시행마다 LinearRegression.fit()/predict() 대신 2점 직선
+  닫힌형태 공식으로 대체, 정지조건 공식·동점 tie-break(R² score)·최종 inlier
+  재적합(실제 LinearRegression 1회)까지 전부 원본과 동일하게 유지.
+- [verify] 15종목×4개 창(1/3/5/7년)×3개 시점(168케이스): slope/intercept 차이
+  0.00e+00, inlier_mask 168/168 완전 일치, **26.9배 속도 향상**. 40종목으로 확장
+  검증을 시도했으나 살아있는 그리드 프로세스와 CPU를 나눠 쓰느라 느려져서(자원
+  절약 취지에 안 맞음 판단) 중단 — 168케이스 결과만으로 충분히 강한 증거로 판단.
+  기존에 이미 있던 `raw_ransac_loop()`(sklearn 미사용 수제 구현)는 무작위추출
+  방식·동점처리·조기종료가 전부 달라 결과 재현이 보장 안 되는 별개 구현이었음을
+  확인(그래서 실제로 어디서도 안 쓰이고 있었음) — 이번 것과는 무관, 안 건드림.
+- [ask] 사용자가 적용 시점(지금 vs 그리드 완료 후) 질문에 "지금 고쳐줘"로 확답.
+  프로토타입 함수를 `strategy/ml_regression_trend.py::fit_ransac_trend` 안에 실제
+  통합(`RANSACRegressor` import 제거, `_fit_ransac_2point`로 교체) — 다른 호출부
+  (`screen_sp500_monthly.py`, `plot_log_channel.py`, `events/channel.py` 등) 시그니처
+  불변, `raw_ransac_loop()`은 그대로 둠.
+- [verify] 통합 후 재검증: 15종목×4창×2시점(112케이스) 기존 sklearn 직접호출 대비
+  **112/112 완전 일치, 23.1배**(전체 함수 기준, DataFrame copy 등 부가비용 포함이라
+  프로토타입 단독 26.9배보다 약간 낮음). 기존 회귀 테스트 3종(`test_events_lookahead`
+  /`test_features_lookahead`/`test_patterns_lookahead`) 46개 전부 통과 확인.
+- [note] 지금 살아있는 9번째 그리드 프로세스(7년×1개월)는 이미 메모리에 구 코드가
+  로드돼 있어 이번 수정이 그 프로세스 자체엔 영향 없음(파이썬은 실행 중 모듈을
+  다시 읽지 않음) — 감시 루프가 재시작할 경우에만 새 코드가 적용되며, 검증상
+  결과는 동일해야 하므로 위험 낮다고 판단하고 진행.
