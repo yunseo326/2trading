@@ -53,7 +53,10 @@ POLICIES: tuple[PortfolioPolicy, ...] = (
 
 
 def load_trades(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path, parse_dates=["event_date", "entry_date", "exit_date"])
+    try:
+        df = pd.read_csv(path, parse_dates=["event_date", "entry_date", "exit_date"])
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame(columns=["event_date", "entry_date", "exit_date", "return_pct"])
     df = df.dropna(subset=["entry_date", "exit_date", "return_pct"]).copy()
     return df
 
@@ -187,6 +190,8 @@ def main() -> None:
     p.add_argument("--prefixes", default="channel,bollinger",
                    help="쉼표 구분. backtest_channel_events.py --out-prefix로 만든 "
                         "{prefix}_backtest_{side}.csv 파일들을 찾아 존재하는 것만 처리")
+    p.add_argument("--summary-name", default="portfolio_backtest_summary.csv",
+                   help="통합 요약 CSV 파일명. 별도 실험은 고유 이름을 지정해 기존 요약 덮어쓰기 방지")
     args = p.parse_args()
     prefixes = [x.strip() for x in args.prefixes.split(",") if x.strip()]
 
@@ -221,7 +226,7 @@ def main() -> None:
                 )
 
     summary_df = pd.DataFrame(summary_rows)
-    summary_path = RESULTS_DIR / "portfolio_backtest_summary.csv"
+    summary_path = RESULTS_DIR / args.summary_name
     summary_df.to_csv(summary_path, index=False)
     print(f"\n요약 저장: {summary_path}")
     print("※ 거래비용/슬리피지 미반영(0%), 일별 mark-to-market 미반영(청산 시점만 반영) - 근사치입니다.")

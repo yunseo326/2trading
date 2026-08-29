@@ -1052,3 +1052,26 @@
 - [publish] public `breakout-report`의 기존 변경사항이 없음을 확인하고 새 보고서,
   `reports.json`, `index.html` 세 파일만 커밋 `6f4b61c`로 push. GitHub Pages에서
   HTTP 200, 제목·통과 4개·ticker-cluster bootstrap 문구 실제 반영 확인.
+
+## 2026-08-29 — 통과한 선행지표 결합의 실제 수익률 백테스트
+
+- [ask] 사용자 요청으로 표본 밖 검증을 통과한 above 4개 조합의 실제 체결 수익률
+  백테스트 진행. 비교 조건은 2023년 이후 RMSE×2.0 rolling above, 다음 거래일 시가
+  진입, ATR(14)×2 트레일링 스톱, ATR×3 고정 익절, 최대 60봉, 비용 0%로 통일.
+  below는 표본 밖 통과 조합이 0개라 제외.
+- [build] `build_combination_backtest_events.py` 신규. 메타데이터에 고정된 원자 조건을
+  다시 적용해 기준선 4,432건과 계절성+실적거리 433건, 전환선/기준선+실적거리 366건,
+  일목구름+수평 S/R 283건, 수평 S/R+실적거리 390건을 별도 parquet로 생성.
+- [result] 트레이드 평균수익률/승률: 기준선 +0.33%/38.8%; 계절성+실적거리
+  +0.80%/43.2%; 전환선/기준선+실적거리 +0.94%/41.5%; 일목구름+수평 S/R
+  +1.53%/45.2%; 수평 S/R+실적거리 +1.20%/44.1%. 네 조합 모두 거래 품질 개선.
+- [result] 포트폴리오 최고 CAGR은 기준선 B정책 8.6%(1.35배, MDD -22.3%).
+  결합별 최고는 계절성+실적거리 4.0%(MDD -5.9%), 전환선/기준선+실적거리 4.8%
+  (MDD -8.1%), 일목구름+수평 S/R 6.0%(MDD -3.8%), 수평 S/R+실적거리 6.4%
+  (MDD -8.1%). 결합은 수익 극대화보다 신호 품질과 낙폭 개선 필터로 해석.
+- [fix] above-only 이벤트의 빈 below CSV를 `portfolio_backtest.py`가 읽을 때
+  `EmptyDataError`가 나지 않도록 빈 스키마 반환 처리. `--summary-name` 옵션을 추가해
+  별도 실험이 기존 `portfolio_backtest_summary.csv`를 덮어쓰지 않게 함.
+- [build] `build_combination_backtest_report.py`와
+  `reports/combination_backtest.html` 생성. 트레이드 5행, 포트폴리오 15행, 체결 규칙,
+  비용/MDD 한계를 명시. HTML 파싱과 실제 브라우저 렌더링(표 2개/20행, 오류 0건) 확인.

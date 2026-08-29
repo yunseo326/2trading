@@ -30,3 +30,7 @@ results/portfolio_backtest_*.csv
 results/events_bollinger_*.parquet
 results/events_channel_bollinger_*.parquet
 results/screen_*.csv
+results/events_combo*.parquet
+results/combo*_backtest_below*.csv
+!results/combination_backtest_manifest.csv
+!results/combination_backtest_summary.csv
