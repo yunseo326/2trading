@@ -1012,3 +1012,8 @@
   예외 종목 보존)과 통합 스크리너 전에 사용자가 정할 5개 항목을 분리해 기록.
 - [build] `.gitignore`에 재생성 가능한 대용량 트레이드/포트폴리오 CSV와 파생 이벤트,
   일회성 스크리닝 결과를 추가. 요약 CSV와 HTML 보고서는 계속 추적하도록 예외 처리.
+- [git] 사용자 승인 후 private `yunseo326/2trading` main에 커밋 `3d241ad` push 완료.
+- [publish] public `yunseo326/breakout-report`에는 기존 워킹트리가 깨끗함을 먼저 확인하고,
+  `index.html`, `reports.json`, `reports/window-grid-robustness.html` 세 파일만 명시적으로
+  스테이징해 커밋 `07b00f7`로 push. GitHub Pages 공개 URL에서 HTTP 200,
+  `9/9 최종 결과` 및 7년×1개월 93,141건 데이터가 실제 반영된 것을 확인함.
