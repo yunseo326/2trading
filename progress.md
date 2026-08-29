@@ -1140,3 +1140,7 @@
   효과는 있으나 CAGR 개선은 없음.
 - [verify] 선택 점수 오름/내림차순과 섹터 라운드로빈 회귀 테스트를 추가해 전체
   53개 통과. 새 종합 HTML에 조합 정의·트레이드 성과·포트폴리오 성과를 통합.
+- [git] 분석 코드·요약 CSV·보고서 원본을 private main 커밋 `ae18f0f`로 push.
+- [publish] 기존 7개 공개 보고서 파일은 그대로 두고 새 `comprehensive-report`와
+  목록 파일만 public 커밋 `d31391d`로 push. GitHub Pages에서 HTTP 200, 새 패턴
+  조합 섹션과 전체 62개 조합 문구가 실제 배포된 것을 확인.
