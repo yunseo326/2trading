@@ -1047,3 +1047,8 @@
   기준선, 검증 상위 조합, cluster CI, 거래비용·중첩기간 한계를 명시.
 - [verify] 신규 단위 테스트 3개 포함 전체 49개 통과. HTML 파싱 및 실제 브라우저
   렌더링 확인(표 2개/18행/강조 4행, 콘솔 오류 0건).
+- [git] 결합 분석 코드·CSV·메타데이터·보고서·테스트를 private 저장소 main에
+  커밋 `86fea45`로 push.
+- [publish] public `breakout-report`의 기존 변경사항이 없음을 확인하고 새 보고서,
+  `reports.json`, `index.html` 세 파일만 커밋 `6f4b61c`로 push. GitHub Pages에서
+  HTTP 200, 제목·통과 4개·ticker-cluster bootstrap 문구 실제 반영 확인.
