@@ -89,8 +89,9 @@ def simulate_portfolio(
     capital = starting_capital
     cash = starting_capital
     open_count = 0
-    open_heap: list[tuple[pd.Timestamp, float, float, int, str]] = []
+    open_heap: list[tuple[pd.Timestamp, float, float, int, str, str]] = []
     active_tickers: set[str] = set()
+    active_sectors: dict[str, int] = {}
 
     equity_points: list[tuple[pd.Timestamp, float]] = [(all_entry_dates[0], capital)]
     position_timeline: list[tuple[pd.Timestamp, int]] = [(all_entry_dates[0], 0)]
@@ -103,12 +104,13 @@ def simulate_portfolio(
     def _settle_exits_up_to(cutoff: pd.Timestamp) -> None:
         nonlocal capital, cash, open_count
         while open_heap and open_heap[0][0] <= cutoff:
-            exit_date, size, ret_pct, _, ticker = heapq.heappop(open_heap)
+            exit_date, size, ret_pct, _, ticker, sector = heapq.heappop(open_heap)
             pnl = size * ret_pct / 100.0
             capital += pnl
             cash += size + pnl
             open_count -= 1
             active_tickers.discard(ticker)
+            active_sectors[sector] = max(0, active_sectors.get(sector, 1) - 1)
             equity_points.append((exit_date, capital))
             position_timeline.append((exit_date, open_count))
 
@@ -119,12 +121,31 @@ def simulate_portfolio(
         if policy.priority == "signal_strength":
             day_candidates["_prio"] = day_candidates["dev_pct"].abs()
             day_candidates = day_candidates.sort_values("_prio", ascending=False)
+        elif policy.priority == "score_asc":
+            day_candidates = day_candidates.sort_values(
+                ["selection_score", "ticker"], ascending=[True, True], na_position="last"
+            )
+        elif policy.priority == "score_desc":
+            day_candidates = day_candidates.sort_values(
+                ["selection_score", "ticker"], ascending=[False, True], na_position="last"
+            )
+        elif policy.priority == "sector_round_robin":
+            day_candidates["_active_sector"] = day_candidates["sector"].fillna("Unknown").map(
+                lambda x: active_sectors.get(str(x), 0)
+            )
+            day_candidates["_sector_rank"] = day_candidates.groupby(
+                "sector", dropna=False
+            ).cumcount()
+            day_candidates = day_candidates.sort_values(
+                ["_active_sector", "_sector_rank", "sector", "ticker"], na_position="last"
+            )
         else:  # fifo: 티커 알파벳 순으로 결정론적 처리
             day_candidates = day_candidates.sort_values("ticker")
 
         for _, tr in day_candidates.iterrows():
             position_size = capital * policy.position_pct
             ticker = str(tr["ticker"])
+            sector = str(tr.get("sector", "Unknown"))
             if unique_ticker and ticker in active_tickers:
                 n_rejected += 1
                 n_rejected_duplicate += 1
@@ -140,8 +161,11 @@ def simulate_portfolio(
             open_count += 1
             max_concurrent = max(max_concurrent, open_count)
             seq += 1
-            heapq.heappush(open_heap, (tr["exit_date"], position_size, tr["return_pct"], seq, ticker))
+            heapq.heappush(
+                open_heap, (tr["exit_date"], position_size, tr["return_pct"], seq, ticker, sector)
+            )
             active_tickers.add(ticker)
+            active_sectors[sector] = active_sectors.get(sector, 0) + 1
             position_timeline.append((tr["entry_date"], open_count))
             n_accepted += 1
 

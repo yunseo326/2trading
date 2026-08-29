@@ -5,6 +5,7 @@ cache/
 __pycache__/
 *.pyc
 .pytest_cache/
+.runtime_pkgs/
 
 # node
 tests/node_modules/
@@ -36,3 +37,6 @@ results/combo*_backtest_below*.csv
 !results/combination_backtest_summary.csv
 !results/combination_backtest_fair_summary.csv
 !results/combo_baseline_backtest_below_summary.csv
+results/below_selection_random_runs.csv
+results/channel_touch_pattern_trades.csv
+results/channel_touch_pattern_skipped.csv
