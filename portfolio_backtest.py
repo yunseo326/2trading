@@ -21,6 +21,7 @@ portfolio_backtest.py
 
 from __future__ import annotations
 
+import argparse
 import heapq
 import sys
 from dataclasses import dataclass
@@ -182,34 +183,42 @@ def _time_weighted_avg(timeline: list[tuple[pd.Timestamp, int]]) -> float:
 
 
 def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--prefixes", default="channel,bollinger",
+                   help="쉼표 구분. backtest_channel_events.py --out-prefix로 만든 "
+                        "{prefix}_backtest_{side}.csv 파일들을 찾아 존재하는 것만 처리")
+    args = p.parse_args()
+    prefixes = [x.strip() for x in args.prefixes.split(",") if x.strip()]
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     summary_rows: list[dict] = []
 
-    for side in ("below", "above"):
-        trades_path = RESULTS_DIR / f"channel_backtest_{side}.csv"
-        if not trades_path.exists():
-            print(f"[건너뜀] {trades_path} 없음 - 먼저 backtest_channel_events.py를 실행하세요.")
-            continue
+    for prefix in prefixes:
+        for side in ("below", "above"):
+            trades_path = RESULTS_DIR / f"{prefix}_backtest_{side}.csv"
+            if not trades_path.exists():
+                print(f"[건너뜀] {trades_path} 없음 - 먼저 backtest_channel_events.py --out-prefix {prefix}를 실행하세요.")
+                continue
 
-        trades = load_trades(trades_path)
-        print(f"\n{'=' * 70}")
-        print(f"{side} 포트폴리오 시뮬레이션 (트레이드 후보 {len(trades)}건)")
-        print(f"{'=' * 70}")
+            trades = load_trades(trades_path)
+            print(f"\n{'=' * 70}")
+            print(f"[{prefix}] {side} 포트폴리오 시뮬레이션 (트레이드 후보 {len(trades)}건)")
+            print(f"{'=' * 70}")
 
-        for policy in POLICIES:
-            equity_df, summary = simulate_portfolio(trades, policy)
-            equity_path = RESULTS_DIR / f"portfolio_backtest_{side}_{policy.name}.csv"
-            equity_df.to_csv(equity_path, index=False)
+            for policy in POLICIES:
+                equity_df, summary = simulate_portfolio(trades, policy)
+                equity_path = RESULTS_DIR / f"portfolio_backtest_{prefix}_{side}_{policy.name}.csv"
+                equity_df.to_csv(equity_path, index=False)
 
-            row = {"side": side, "policy": policy.name, **summary}
-            summary_rows.append(row)
-            print(
-                f"[{policy.name}] 배수 {summary['final_capital']/STARTING_CAPITAL:.2f}x "
-                f"| CAGR {summary['cagr_pct']:.1f}% | MDD {summary['max_dd_pct']:.1f}% "
-                f"| 채택 {summary['n_accepted']}/{summary['n_candidates']} "
-                f"| 최대동시보유 {summary['max_concurrent_positions']} "
-                f"| 평균동시보유 {summary['avg_concurrent_positions']:.1f}"
-            )
+                row = {"strategy": prefix, "side": side, "policy": policy.name, **summary}
+                summary_rows.append(row)
+                print(
+                    f"[{policy.name}] 배수 {summary['final_capital']/STARTING_CAPITAL:.2f}x "
+                    f"| CAGR {summary['cagr_pct']:.1f}% | MDD {summary['max_dd_pct']:.1f}% "
+                    f"| 채택 {summary['n_accepted']}/{summary['n_candidates']} "
+                    f"| 최대동시보유 {summary['max_concurrent_positions']} "
+                    f"| 평균동시보유 {summary['avg_concurrent_positions']:.1f}"
+                )
 
     summary_df = pd.DataFrame(summary_rows)
     summary_path = RESULTS_DIR / "portfolio_backtest_summary.csv"

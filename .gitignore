@@ -21,3 +21,12 @@ tests/node_modules/
 # build_events.py 중간 체크포인트 (완료되면 자동 삭제됨, 진행 중에만 존재)
 results/*.ckpt_rows.parquet
 results/*.ckpt_meta.json
+
+# 재생성 가능한 대용량/일회성 실행 산출물. 요약 CSV와 HTML 보고서는 추적한다.
+results/*_backtest_*.csv
+!results/*_backtest_*_summary.csv
+results/portfolio_backtest_*.csv
+!results/portfolio_backtest_summary.csv
+results/events_bollinger_*.parquet
+results/events_channel_bollinger_*.parquet
+results/screen_*.csv

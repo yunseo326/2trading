@@ -669,3 +669,346 @@
 - [check] 변경 없음(그리드 8/9·리포트 발행 상태 유지, git 깨끗). 아무 작업
   없이 종료. **이번이 마지막으로 걸어둔 예약**(02/05/08시 전부 소진) —
   이후로는 자동 체크포인트 없음, 다음 지시가 있을 때까지 대기 상태로 둠.
+
+## 2026-08-28 (계속) — Phase 1~2 채널 이벤트 백테스트 실행 (claude.md 3번)
+
+- [ask] 사용자가 RANSAC 최적화 적용 후 "다음 단계 얼마나 걸릴지" 질문 →
+  `backtest_channel_events.py`/`portfolio_backtest.py`는 이미 만들어진
+  `events_1d.parquet`을 그대로 소비하고 RANSAC 재적합을 하지 않아 방금 적용한
+  최적화와는 무관함을 확인해서 답변, 가격 캐시(`cache/prices/*_1d_10y.parquet`
+  503개) 워밍 완료 상태라 5~10분 예상이라고 안내. 이어서 "앞으로의 계획"
+  질문에 Phase1~4 표로 정리해서 답변, 사용자가 "응"으로 Phase 1+2 실행 승인.
+- [run] `backtest_channel_events.py` 실행(conda `trading` env,
+  `%USERPROFILE%\miniconda3\envs\trading\python.exe`) — 네트워크 요청 없이
+  로컬 캐시만으로 완료(수 분 내). 결과: below(반등 베팅) 77,629건 체결,
+  승률 75.8%, 평균수익 +1.16%(중앙값 +1.62%). above(지속 베팅, ATR(14)x2.0
+  트레일링 스톱) 62,583건, 승률 39.4%, 평균수익 +0.39%(중앙값 −1.33%).
+  거래비용/슬리피지 0 가정(gross). 스킵 각 25건/17건(가격 매칭 실패 등,
+  전체 대비 미미). 저장: `results/channel_backtest_{below,above}.csv`,
+  `_summary.csv`, `_skipped.csv`.
+- [run] `portfolio_backtest.py` 실행 — 정책 3종(A: 균등5%·최대20종목·선착순,
+  B: 균등5%·최대20종목·신호강도(|dev_pct|) 우선, C: 종목당2%·슬롯무제한) x
+  방향(below/above) 6조합. below: A 5.15배(CAGR 20.0%, MDD −18.2%), B 3.19배
+  (CAGR 13.8%, MDD −27.0%), C 4.71배(CAGR 18.8%, MDD −19.3%). above: A 1.07배
+  (CAGR 0.8%, MDD −30.3%), B 2.04배(CAGR 8.3%, MDD −32.0%), C 1.74배(CAGR 6.4%,
+  MDD −21.9%). below가 above보다 전 정책에서 확연히 우세. 일별 mark-to-market
+  미반영(청산 시점만 자본 반영) 근사치임에 유의. 저장:
+  `results/portfolio_backtest_summary.csv`, `portfolio_backtest_{side}_{policy}.csv`
+  (equity curve, 정책x방향 6개).
+- [next] 결과를 사용자에게 보고 예정. 아티팩트 발행 여부는 사용자 승인 필요
+  (claude.md 1번 지침). 승인되면 Phase 3(볼린저 밴드 비교) 착수 여부 확인.
+- [ask] 사용자가 손익비/수익화 조건 질문 → below는 손절 없이 채널복귀·60봉
+  강제청산만, above는 ATR(14)x2.0 트레일링 스톱뿐 고정 익절 없음을 설명. 이어서
+  "일단 볼린저 비교부터 하자"로 Phase 3 착수 확정.
+
+## 2026-08-28 (계속) — Phase 3: 볼린저 밴드 비교 구현 + 실행
+
+- [ask] 구현 전 AskUserQuestion 2문항: (1) 밴드 기간 — 표준 20일 vs RANSAC과
+  동일 250봉 vs 둘 다 → **표준 20일** 선택(RANSAC은 장기추세, 볼린저는 원래
+  단기평균회귀라 "전통적 방식끼리 비교"가 목적이면 20일이 맞다는 취지로 답변).
+  (2) 밴드 배수 — 2.0만 vs 1.5/2.0 둘 다 → **1.5/2.0 둘 다**(기존 RMSE/ATR
+  채널과 동일 패턴).
+- [build] `events/bollinger.py` 신규(로그공간 SMA20 ± mult*STD20, `events/channel.py`의
+  안→밖 전이 스캔 로직 재사용, `label_events` 그대로 호출해 동일 스키마 산출).
+  RANSAC과 달리 재적합 grid가 필요 없어(매 봉 직전 20봉만 봄, 원래 룩어헤드 없음)
+  `build_bollinger_events.py` 신규(단일 프로세스, 멀티프로세싱/체크포인트 불필요 —
+  실측 503종목 12.5초). horizon=60/fwd_bars=(5,10,20,60)/ext_pct=10.0은 RANSAC
+  채널(`build_events.py` TF_SETTINGS["1d"])과 동일하게 맞춰서 같은 잣대로 비교되게 함.
+  결과: `results/events_bollinger_1d.parquet`(188,186건, RANSAC 채널 140,254건보다
+  훨씬 많음 — 20일 단기밴드라 이탈이 잦음). outcome 분포 above/below 둘 다 99.9%
+  reversion(60봉 안에 거의 다 복귀 — 단기 평균회귀 밴드 특성과 일치).
+- [build] `backtest_channel_events.py`에 `--events-path`/`--source`/`--out-prefix`
+  인자 추가(기본값은 기존 channel 동작과 완전히 동일하게 유지, 하위호환).
+  `portfolio_backtest.py`에도 `--prefixes`(기본 "channel,bollinger") 추가,
+  summary에 `strategy` 컬럼 추가, equity CSV 파일명에 prefix 포함하도록 변경
+  (`portfolio_backtest_{prefix}_{side}_{policy}.csv` — 기존 파일명에서 prefix
+  추가된 것, 결과 파일이라 커밋 안 된 상태라 문제 없음).
+- [run] `build_bollinger_events.py` → `backtest_channel_events.py --source bollinger
+  --out-prefix bollinger` → `portfolio_backtest.py`(channel+bollinger 둘 다 재실행)
+  순서로 실행. 결과:
+  - Phase1 below: bollinger 승률61.8%/평균+0.17%/중앙값+0.53% (channel 75.8%/+1.16%/+1.62%보다 약함)
+  - Phase1 above: bollinger 승률39.7%/평균+0.49%/중앙값-1.26% (channel 39.4%/+0.39%/-1.33%와 비슷)
+  - Phase2 below 최고: bollinger B 5.41배(CAGR18.6%, MDD-41.0%) vs channel A
+    5.15배(CAGR20.0%, MDD-18.2%) — 볼린저가 배수는 근소 우위지만 MDD가 2배
+    이상 나쁨. channel A가 위험조정 기준 확실히 우수.
+  - Phase2 above 최고: bollinger C 1.90배(CAGR6.7%, MDD-24.1%) vs channel B
+    2.04배(CAGR8.3%, MDD-32.0%) — channel이 배수/CAGR 우위, bollinger가 MDD 우위.
+  - **결론(1차)**: RANSAC 장기채널이 볼린저 단기밴드보다 위험조정 성과(특히 MDD)에서
+    확실히 우수. 볼린저는 이벤트 빈도가 훨씬 높지만(약 1.4배) 트레이드당 평균수익이
+    낮고 포트폴리오 MDD가 커짐(잦은 동시신호로 분산 부족/변동성 클러스터링 가능성).
+  - 저장: `results/events_bollinger_1d.parquet`, `results/bollinger_backtest_{side}*.csv`,
+    `results/portfolio_backtest_summary.csv`(channel+bollinger 통합, strategy 컬럼),
+    `results/portfolio_backtest_bollinger_{side}_{policy}.csv`.
+- [next] 결과를 사용자에게 보고. 아티팩트 발행 여부 승인 대기(claude.md 1번).
+  Phase 4(볼린저 결합 필터)는 이 보고 이후 착수 여부 확인 예정.
+- [ask] 사용자가 "이거 뭐야, 없던 내용 아니야?"(portfolio_backtest.py 기본
+  prefix를 channel,bollinger로 바꾸면서 channel도 같이 재실행돼 동일 숫자가
+  다시 찍힌 것) / "이거 중앙값이야?"(승률/평균/중앙값 세 숫자 나열 표기가
+  불친절했음) / "최고값만 가져온거야?"(bollinger below에서 CAGR 기준으로
+  고른 B가 사실 MDD는 세 정책 중 제일 나쁜데 "최고"라고만 표현) 세 차례
+  질문 — 전부 라벨링/설명 불친절 문제였고 계산 자체 오류는 아니었음을 확인
+  후 정정 답변. **교훈: 여러 숫자를 슬래시로 나열하거나 "최고"로 뭉뚱그리지
+  말고 항상 각 숫자에 라벨을 붙이고 어떤 기준으로 골랐는지 명시할 것.**
+- [ask] "이제 더 진행할 거 있어?" 질문에 미결 항목 4개(아티팩트 발행/Phase4
+  볼린저결합/손절익절 개선/그리드9,9 재개) 정리해서 제시 → "2,3,4 소요시간"
+  질문에 표로 답변(4번 15~30분 실행만, 3번 중간 규모, 2번 Phase3와 비슷한
+  규모) → 사용자가 **"4,3,2순서로 진행해줘"** 확정.
+
+## 2026-08-28 (계속) — 4번: 그리드 9/9 마무리 + 3번: 손절/익절 추가
+
+- [run] 그리드 체크포인트 확인 결과 실제로는 300/503까지 진행돼 있었음(기존
+  기록의 250/503보다 더 진행된 상태, 실패 0건), 가격캐시(20y) 503개 전부
+  워밍 완료. `run_window_grid.py`의 "50종목마다 7분 휴식" 로직은 구 코드
+  기준 과부하 방지용이라 최적화된 지금은 대부분의 시간을 휴식이 잡아먹게
+  됨 → `run_window_grid.py`를 거치지 않고 `build_events.py`를 동일 인자로
+  직접 `--rest-every 0`으로 실행(체크포인트는 그대로 이어받음).
+  **결과: 남은 203종목을 5.0분에 완료**(구코드 추정 약 4시간 대비 압도적
+  단축, RANSAC 최적화 효과 실측 확인). 실패 0건. → `results/events_1d_w1750_r21.parquet`
+  (93,141건). **그리드 실험 9/9 전부 완료.** `reports/window_grid_robustness.html`은
+  아직 8/9 기준 그대로임 — 9/9로 갱신해서 재발행할지는 사용자 확인 필요(미착수).
+- [ask] 손절/익절 설계 확인 AskUserQuestion 2문항: (1) below 손절 기준 →
+  **ATR 배수(above와 일관성)**. (2) above 익절 목표 → **고정 목표 추가해서
+  비교**. 구체적 배수(below 손절 2.0, above 익절 3.0)는 기존 트레일링
+  ATR_TRAIL_MULT=2.0과 일관되게, 익절은 그보다 큰 3.0으로 직접 정해서 진행
+  (질문에서 정확한 배수까지는 안 물었음 — 필요시 조정 가능).
+- [build] `backtest_channel_events.py`의 `simulate_below_trade`에 `atr`/`stop_mult`
+  선택 인자 추가(고정 손절, 트레일링 아님 — below 전제가 "곧 되돌아온다"라
+  트레일링할 이유가 없다고 판단해 above와 다르게 고정으로 설계). 자연스러운
+  기존 청산(복귀/60봉)보다 손절이 먼저 오면 그 봉에서 청산. `simulate_above_trade`에
+  `take_profit_mult` 선택 인자 추가(고정 목표가, 트레일링 스톱과 별개 병행).
+  같은 봉에서 손절/익절 둘 다 성립하면 **손절 우선**(보수적 가정, 봉 내
+  순서를 알 수 없어서). 두 인자 다 기본값 None이면 기존 동작과 100% 동일
+  (하위호환). CLI에 `--below-stop-mult`/`--above-tp-mult` 추가.
+- [verify] 합성 데이터 손검증 7건 작성·전부 통과: below 손절 정확한 가격/봉에서
+  트리거, 손절 없이 자연청산(회귀 없음 확인), stop_mult=None 하위호환,
+  ATR NaN시 skip, above 익절 트리거, 같은 봉 손절+익절 동시성립시 손절 우선,
+  tp_mult=None 하위호환. 기존 회귀 테스트 3종 46개도 재실행해 전부 통과 확인
+  (트레이드 로직 변경이 이벤트/피처 파이프라인에 영향 없음 재확인).
+- [run] `backtest_channel_events.py --out-prefix channel_riskmgd --below-stop-mult
+  2.0 --above-tp-mult 3.0` → `portfolio_backtest.py --prefixes channel_riskmgd`
+  실행. **결과가 방향별로 정반대로 갈림**:
+  - **below(손절 추가)는 전 정책에서 원래보다 더 나빠짐**: 예) A정책 원래
+    5.15배/CAGR20.0%/MDD-18.2% → 손절추가 2.62배/CAGR11.3%/MDD-38.1%
+    (배수·CAGR 하락 + MDD도 오히려 악화). 해석: below 전략은 "결국 되돌아온다"는
+    전제로 75.8% 승률을 얻는 구조라, 조기 손절이 되돌아올 트레이드까지
+    잘라내서 승리를 손실로 확정시키고, 그 손실이 반복되며 자본 변동성만
+    커진 것으로 보임 — **이 전략엔 손절 추가가 역효과.**
+  - **above(익절 추가)는 전 정책에서 개선됨**: 예) B정책 원래 2.04배/CAGR8.3%/
+    MDD-32.0% → 익절추가 3.62배/CAGR15.4%/MDD-27.7% (세 정책 전부 배수·CAGR
+    상승, MDD도 동일하거나 개선). 해석: 트레일링만 쓰면 상승분을 다시
+    반납하는 경우가 있는데, 고정 목표에서 선제적으로 익절하는 게 더 나음.
+  - 저장: `results/channel_riskmgd_backtest_{side}*.csv`,
+    `results/portfolio_backtest_channel_riskmgd_{side}_{policy}.csv`,
+    `results/portfolio_backtest_summary.csv`(channel/bollinger/channel_riskmgd
+    전부 통합, strategy 컬럼으로 구분).
+- [next] 결과 사용자에게 보고. 다음은 2번(Phase 4: 볼린저 결합 필터) 진행 예정
+  (사용자 지시 순서 4→3→2 중 마지막). 볼린저 쪽에도 같은 손절/익절을 적용해
+  볼지는 아직 미확인(요청받지 않았으므로 보류).
+
+## 2026-08-28 (계속) — 2번: Phase 4 볼린저 결합 필터
+
+- [build] `combine_channel_bollinger.py` 신규 — 결합 방식은 질문 없이 **AND
+  필터**로 직접 결정해서 진행(사용자에게 사전 고지, 다른 방식 원하면 재시도
+  가능하다고 안내). RANSAC 채널 이벤트 날짜에 같은 종목의 20일 볼린저 밴드도
+  같은 방향으로(같은 mult) 벗어나 있어야 채택 — 볼린저 쪽은 그 날 새로 뚫은
+  전이일 필요 없이 상태값만 봄(`scan_bollinger_events`의 전이-only 로직과 다른
+  용도라 재사용 안 하고 벡터화 코드로 새로 작성). 결과를 채널 이벤트와 동일
+  스키마(+ 진단용 `bollinger_dev_pct` 컬럼)로 저장, `source`를
+  "channel_bollinger_and"로 재라벨링해서 `backtest_channel_events.py`에
+  그대로 흘려보낼 수 있게 함.
+- [run] 실행 결과: RANSAC 채널 140,254건 중 50,900건(36.3%) 채택 —
+  above 39.4%/below 33.8% 채택률로 극단적이지 않은 합리적 필터링 비율 확인.
+  → `backtest_channel_events.py --source channel_bollinger_and` →
+  `portfolio_backtest.py --prefixes channel_bollinger_and` 순서로 실행.
+- [결과 요약]
+  - **Phase1(트레이드 단위)**: below는 결합필터가 순수채널보다 소폭 개선
+    (승률75.5%/평균+1.34%/중앙값+1.91% vs 순수채널 75.8%/+1.16%/+1.62%,
+    승률은 거의 동일한데 평균·중앙값 수익률은 더 좋아짐). above는 거의 동일
+    (39.4%/+0.37%/-1.34% vs 39.4%/+0.39%/-1.33%, 유의미한 차이 없음).
+  - **Phase2(포트폴리오)는 대체로 더 나빠짐**: below A정책 순수채널
+    5.15배/CAGR20.0%/MDD-18.2% → 결합필터 3.13배/CAGR13.5%/MDD-20.1%(하락).
+    below C정책도 4.71배→3.95배(하락). above는 혼재 — A정책은 개선
+    (1.07배→1.36배, MDD-30.3%→-22.3%) 되레 좋아졌지만 B정책은 악화
+    (2.04배→1.32배), C정책은 CAGR 소폭 하락하되 MDD는 크게 개선(-21.9%→-14.7%).
+  - **해석**: 트레이드 단위로는 결합필터가 "질"을 살짝 높이지만(더 확실한
+    신호만 거름), 채택 이벤트 수가 확 줄어서(140,254→50,900, 위 표는 그중
+    below/above 나눈 것) 포트폴리오 복리 회전 기회 자체가 줄어드는 효과가
+    더 크게 작용 — 특히 최대20종목 슬롯을 다 못 채우는 시기가 늘어나 자본이
+    노는 시간이 늘어난 것으로 추정(below A 평균동시보유 19.7→18.9로 소폭
+    감소, 큰 차이는 아니지만 CAGR 하락폭에 비해 원인은 복합적일 수 있음 —
+    확정적 원인분석은 안 함, 표면적 상관만 기록). **결합 필터가 "공짜 개선"이
+    아니라는 게 핵심 결론** — 트레이드 퀄리티와 트레이드 빈도 사이 트레이드오프.
+  - 저장: `results/events_channel_bollinger_and_1d.parquet`,
+    `results/channel_bollinger_and_backtest_{side}*.csv`,
+    `results/portfolio_backtest_channel_bollinger_and_{side}_{policy}.csv`,
+    `results/portfolio_backtest_summary.csv`(5개 전략 통합: channel/bollinger/
+    channel_riskmgd/channel_bollinger_and, strategy 컬럼).
+- [next] claude.md 2/3번 핵심 파이프라인 + 계획했던 4단계(Phase1~4) 전부 실행
+  완료. 남은 미결: (1) 이 전체 비교 결과 아티팩트 발행 여부 승인 대기,
+  (2) 그리드 9/9 리포트(`window_grid_robustness.html`) 갱신·재발행 여부,
+  (3) 사용자가 원하면 손절/익절을 bollinger/결합필터 쪽에도 적용 확장 가능.
+  전부 사용자 확인 필요, 스스로 진행 안 함.
+
+## 2026-08-28 (밤) — 무관 프로젝트("trading") 오인 결합 요청 확인 + 지금 스크리닝 리포트 발행
+
+- [ask] 사용자가 "이 5개 전략과 합쳐볼 수 있겠어?"라며 A1/S8/S13/S17/S3
+  전략(변동성돌파/래리윌리엄스/NR7/피보나치/다바스박스), `data.screen_surge_universe`,
+  `build_todays_recommendations.winning_configs()` 등을 언급하는 긴 설명을
+  붙여 보냄 → grep으로 이 저장소(`2trading`)에 해당 함수/모듈이 전혀 없음을
+  재확인(8/27 밤 기록에 남긴 "무관한 프로세스" PID 11092와 동일 계열로 판단).
+  사용자에게 "다른 프로젝트/다른 챗의 내용이 맞냐" 확인 → **맞다고 확답**
+  받음. 실제 코드 위치 물어봄 → "trading이라고 있어"(홈 폴더 밑
+  `C:\Users\SAMSUNG\trading`, `2trading`과는 별개 저장소) 답변 받고 탐색
+  시작하려던 차에 **사용자가 방향을 바꿔 중단**(이 결합 작업 자체를 보류).
+- [ask] 사용자가 이어서 "상위 전략은 제외하고 종목 스크리닝 github pages
+  만들어 줄 수 있어?" — 즉 무관 프로젝트 결합 논의는 접고, claude.md 1번
+  핵심 목적(조건에 맞는 종목 티커를 보여주기)의 GitHub Pages 버전을 요청.
+  AskUserQuestion 2문항으로 확인: (1) 데이터는 기존 8/25 스크리닝 재사용 vs
+  지금 새로 스크린 → **지금 새로 스크린**. (2) below만 vs below+above 둘 다
+  → **둘 다**(오늘 검증에서 below가 확실히 나았다는 caveat 포함 조건으로).
+- [build] `screen_current_signals.py` 신규 — `events_1d.parquet`의 과거
+  이벤트 테이블을 재사용하지 않고, SP500 500종목 가격을 새로 받아(캐시
+  2일 지나 대부분 갱신 필요, 기본 max_age_hours=20) 롤링 채널(창250봉/
+  재적합21봉, build_events.py와 동일 설정)을 다시 적합시켜서 **가장 마지막
+  바(오늘/최근 거래일)**의 이탈 상태만 본다 — 캐시된 이벤트 테이블은 마지막
+  빌드 시점 기준이라 "지금"과 어긋날 수 있어서 매번 재계산하는 방식 채택.
+  종목당 (side, channel기준) 조합에서 가장 강한(mult 큰) 신호만 남겨 중복 제거.
+  실행 완료(500종목 전체 가격 재수신 포함 약 8~9분 체감, 백그라운드+주기적
+  확인으로 진행): 1208건 → 중복제거 647건, 404종목, **실패 0건**.
+  below 277행(178종목)/above 370행(226종목). → `results/screen_current_2026-08-28.csv`.
+- [check] 데이터 이상치 점검: DELL이 dev_pct **+509%**(종가 472.26 vs
+  trend_price 69.72)로 극단값 발견 → 원본 가격 시계열(`cache/prices/DELL_1d_10y.parquet`)
+  직접 확인해서 데이터 오류(스플릿 미반영 등)가 아니라 **실제 완만한
+  상승분을 RANSAC이 정상 채널로 잡고, 최근 급격한 추가 상승분만 outlier로
+  분류한 결과**임을 확인(RANSAC 설계상 정상 동작, 버그 아님). 전체 647건 중
+  above 34건(370건 중)이 dev_pct≥50%인 "극단치" — below는 0건(구조적으로
+  하방은 log공간에서 이렇게까지 벌어지기 어려움). LYB/MRVL/CRWD/HUM/PANW/
+  AMD 등 대형주도 다수 포함돼 있어 DELL 단독 이슈가 아니라 광범위한 패턴
+  (이 시뮬레이션 시점 기준 기술주 급등장으로 추정) — **제외하지 않고
+  "극단" 배지로 표시 + 콜아웃에 해석주의 캐비엇 명시**하는 방식으로 처리
+  (claude.md 2-2번은 상장폐지/티커변경류 예외를 말한 것이라 이 경우엔 해당
+  안 됨, 데이터 자체는 유효하므로 숨기지 않고 투명하게 표시하는 쪽 선택).
+- [build] `build_current_signals_report.py` 신규 — CSV를 읽어
+  `reports/current_signals.html` 렌더링(기존 `window_grid_robustness.html`과
+  동일 CSS 디자인 언어 재사용, 클라이언트사이드 검색필터 JS 추가, 극단치
+  배지). 194KB, 25MB 상한 대비 여유 충분.
+- [run] `publish_report.py --html reports/current_signals.html --slug
+  current-signals`로 dry-run 확인 후 실제 발행(커밋+푸시) 완료 →
+  **https://yunseo326.github.io/breakout-report/reports/current-signals.html**
+  (랜딩 페이지에도 4번째 카드로 자동 추가됨).
+- [next] 이 페이지는 "지금 이 순간" 스냅샷이라 재실행할 때마다 달라짐 —
+  주기적 갱신(하루단위 예약 등)을 원하면 claude.md 1번 지침대로 별도 승인
+  필요, 지금은 1회성 발행만 완료. `C:\Users\SAMSUNG\trading`(무관 프로젝트)
+  결합 건은 사용자가 보류시켰으므로 재개하지 않음.
+
+## 2026-08-28 (밤, 계속) — current-signals 리포트 UX 개선 (탭/필터/차트)
+
+- [ask] 사용자: "가독성이 안좋아. 종류별로 나눠서 볼수있는 기능을 추가해줘.
+  above랑 below도 따로 나눠줘 클릭했을떄 추가 혹은 이탈 범위가 보일 수
+  있게 나타내줘. 그리고 전체 주가도 볼 수 있는기능도 추가해줘" — below/above
+  탭 분리, 섹터·채널기준 필터, 행 클릭 시 이탈범위 시각화 + 전체 주가 차트
+  4가지 요구로 해석하고 질문 없이 바로 구현(요구가 비교적 명확했음).
+- [build] `build_current_signals_charts.py` 신규 — signal CSV에 등장하는
+  404종목에 대해 종목별 축소 시계열(dates/close/trend_log/rmse/atr, 최근
+  400봉)을 JSON으로 만들어 `<public_repo>/data/current_signals/<ticker>.json`에
+  저장(로컬 캐시 재사용, 네트워크 호출 없음). 메인 HTML에 다 박아넣으면
+  너무 커져서 종목 클릭 시 지연 로딩(fetch)하는 구조로 설계.
+  **주의**: 진행률 print에 `flush=True` 안 붙여서 로그가 한참 안 보였음
+  (버퍼링 문제, 실제로는 정상 진행 중이었음) — 파일 개수로 진행 확인해서
+  대응. 무관한 다른 프로세스(http.server 2개, `C:\Users\SAMSUNG\trading`
+  프로젝트 스크립트 2개)와 CPU를 나눠 쓰느라 예상보다 느렸음(약 8분).
+  총 404개 완료, 실패 0.
+- [build] `build_current_signals_report.py` 전면 재작성 — f-string 대신
+  플레이스홀더 치환 방식으로 변경(중괄호 이스케이프 리스크 회피). below/above
+  탭 전환, 섹터 드롭다운·rmse/atr 채널 체크박스·"극단치만" 체크박스 필터
+  (검색창과 함께 전부 조합), 행 클릭 시 공유 상세 패널에 (1) 트렌드/밴드/
+  현재가 위치를 보여주는 SVG 게이지 (2) 종목 JSON을 fetch해 그리는 SVG
+  라인차트(종가/추세선/채널밴드, 범례 포함) 표시. 결과 331KB(25MB 상한
+  대비 여유 충분).
+- [verify] Node 없는 환경이라 브라우저(claude-in-chrome)로 직접 검증 —
+  로컬 http.server로 발행 저장소 워킹카피(`~/breakout-report`)를 그대로
+  서빙해서(발행 구조와 동일한 상대경로로 fetch 테스트 필요) 실제 클릭
+  테스트: HCA(below, 평범한 케이스) 게이지+차트 정상, DELL(above, 극단치
+  +509%) 검색 필터 → 클릭 → 차트가 **최근 급등으로 채널이 못 따라온 모습을
+  명확히 시각화**함을 확인(가독성 개선 목적에 정확히 부합). 섹터 필터,
+  극단치만 체크박스 필터도 정상 동작 확인. 콘솔 에러 없음. 로컬 서버 종료 후
+  실제 발행 진행.
+- [run] `publish_report.py`로 재발행(dry-run 먼저 확인) — HTML +
+  `data/current_signals/*.json` 404개 파일 전부 커밋/푸시 확인
+  (`git show --stat HEAD`로 검증). URL 동일:
+  https://yunseo326.github.io/breakout-report/reports/current-signals.html
+- [next] 추가 요청 없으면 이 리포트 작업은 여기서 마무리. 다른 미결 사항은
+  이전 항목들(그리드9/9 리포트 갱신, 손절익절 확장 등) 그대로 대기.
+- [ask] 사용자: "로그 기준으로 만들고 있는건가?" — 채널 적합(추세선/밴드폭)
+  자체는 처음부터 log(가격) 기준(`config.py` use_log=True)이었지만, 방금
+  만든 차트의 y축은 log값을 exp()로 가격 환산해서 **선형 축**에 그린
+  상태였음을 확인해서 답변. "로그 y축으로 바꿔줄까?" 제안 → 승인받음.
+- [build] `buildLineChartSvg`의 `y()` 매핑과 그리드라인 계산을 로그 스케일로
+  변경(`Math.log`/`Math.exp` 기반 보간). 범례에 "y축 로그 스케일" 안내 문구
+  추가. 게이지(3점 스냅샷)는 로그 무관해서 그대로 둠.
+- [verify] 로컬 미리보기 서버로 DELL(atr×2.0, 극단치) 재확인 — y축 눈금이
+  560/314/176/98.78처럼 일정 비율(로그 간격)로 나오고, 채널 밴드 폭이
+  구간 내내 시각적으로 훨씬 일정해짐(선형일 때 뒤로 갈수록 벌어져 보이던
+  착시 해소) 확인. 콘솔 에러 없음.
+- [run] `publish_report.py`로 재발행 완료(URL 동일).
+
+## 2026-08-28 (계속) — Phase1~4 백테스트 수익률 결과 리포트 발행
+
+- [ask] 사용자: "그 수익률 결과 보고서로 github페이지에 올려줄 수 있어?" — Phase1~4
+  (channel/bollinger/channel_riskmgd/channel_bollinger_and 4개 전략) 백테스트 결과를
+  GitHub Pages 리포트로 발행 요청. 지난 세션에서 "발행 여부 승인 대기"로 남겨뒀던
+  미결 항목이 이번 요청으로 승인된 것으로 확인하고 바로 진행.
+- [fix] `portfolio_backtest.py`가 `--prefixes`로 넘긴 전략만 `portfolio_backtest_summary.csv`를
+  **완전히 덮어쓰는** 구조라, 마지막 실행(Phase4, `--prefixes channel_bollinger_and`만)
+  이후 파일에 그 전략 6행만 남아있고 나머지 3개 전략 결과는 유실된 상태였음을 발견
+  (진행 로그의 "5개 전략 통합" 기록과 실제 파일이 불일치). 트레이드 단위 CSV
+  (`{prefix}_backtest_{side}.csv`)는 4개 전략 전부 남아있어서, `portfolio_backtest.py
+  --prefixes channel,bollinger,channel_riskmgd,channel_bollinger_and`로 재실행해
+  24행(4전략×2방향×3정책) 전체를 다시 계산(순수 재계산이라 랜덤성 없음, 기존
+  개별 실행값과 완전히 일치 확인) — 약 8분 소요(백그라운드 실행).
+- [build] `reports/backtest_returns.html` 신규 작성 — 기존 `window_grid_robustness.html`과
+  동일 CSS 디자인 언어 재사용. 4개 전략 정의 표, 트레이드 단위 성과 표(8행),
+  포트폴리오 성과 표(24행, 전략×방향별 최고배수 행 강조), 핵심 결론 4줄(below>above
+  비대칭, 손절/익절 방향별 반대효과, channel>bollinger 위험조정 우위, 결합필터
+  트레이드오프) — 전부 이전 세션에서 이미 검증된 해석을 재사용.
+- [verify] 로컬 http.server(8799)+claude-in-chrome으로 렌더링 확인: 콘솔 에러 없음,
+  트레이드/포트폴리오 표 값이 CSV 원본과 정확히 일치(텍스트 추출로 24행 전부 대조).
+- [run] `publish_report.py --html reports/backtest_returns.html --slug backtest-returns`로
+  dry-run 확인 후 발행(커밋+푸시) 완료. 랜딩 페이지 5번째 카드로 추가.
+  URL: https://yunseo326.github.io/breakout-report/reports/backtest-returns.html
+  WebFetch로 배포 확인(제목 정상 로드, 표는 클라이언트 JS 렌더링이라 정적 fetch로는
+  안 보이는 게 정상 — 로컬 브라우저 검증에서 이미 확인됨).
+- [next] 남은 미결 항목: (1) 그리드 9/9 리포트 갱신(`window_grid_robustness.html`
+  여전히 8/9 기준), (2) 볼린저/결합필터 쪽에 손절·익절 확장 적용, (3) 이번 세션의
+  새 코드/결과 파일들(git status상 다수 미추적) private 저장소(`2trading`) 커밋 여부
+  — 전부 사용자 확인 필요, 스스로 진행 안 함.
+
+## 2026-08-29 — 미결 작업 정리(3·6·7번 제외)
+
+- [ask] 사용자 지시: 앞서 제시한 다음 작업 중 3번(일별 NAV·거래비용 등 백테스트
+  엔진 현실화), 6번(통합 스크리너 구현), 7번(일일 예약)을 제외하고 진행. 외부
+  GitHub Pages 발행은 요청 범위가 아니므로 하지 않음.
+- [run] `analyze_window_grid.py`를 9개 결과 파일 전체로 재실행. 마지막 7년×1개월은
+  93,141건/482종목, 방향맞춤 60봉 평균 -1.14%, 95% CI [-1.24, -1.05],
+  reversion 87.9%, 승률 46.9%. above 41,777건 +3.48%(CI [3.33, 3.61],
+  승률 61.1%), below 51,364건 -4.87%(CI [-5.00, -4.74], 승률 35.4%).
+  나머지 조합과 같은 범위라 기존 강건성 결론 유지.
+- [build] `reports/window_grid_robustness.html`을 8/9에서 9/9 최종본으로 갱신.
+  마지막 조합을 표와 방향별 데이터에 추가하고 미실행 안내를 제거함. 외부 발행은 안 함.
+- [run] 볼린저 단독과 채널+볼린저 AND에 기존 승인값(below 고정손절 ATR(14)×2,
+  above 고정익절 ATR(14)×3 + 기존 트레일링 ATR×2)을 적용해 별도 `*_riskmgd`
+  결과로 저장. 스킵 0건.
+- [result] 볼린저 below 손절은 A정책 4.32배/CAGR15.9%/MDD-32.2% →
+  1.84배/6.4%/-37.3%로 악화. 결합 below도 3.13배/13.5%/-20.1% →
+  2.21배/9.2%/-29.0%로 악화. 채널에서와 똑같이 하단 평균회귀에 고정손절은
+  역효과라 기본값에서 제외하는 결론이 더 강해짐.
+- [result] 볼린저 above 익절은 A정책 1.42배/CAGR3.6% → 2.24배/8.5%,
+  B정책 1.47배/3.9% → 2.50배/9.7%로 개선(MDD는 소폭 악화). 결합 above는
+  A정책 1.36배/3.5%/-22.3% → 2.11배/8.6%/-21.9%, B정책 1.32배/3.1%/-26.9%
+  → 1.90배/7.4%/-22.5%, C정책 1.53배/4.8%/-14.7% → 1.90배/7.4%/-12.8%로
+  전 정책 개선. 상단 지속 전략에는 3 ATR 고정익절 병행이 우선 후보.
+- [build] `question.md` 신규 작성. 연구 결과로 확정 가능한 선별 원칙(RMSE 주신호,
+  below 평균회귀/above 지속, below 고정손절 제외, above 2 ATR 트레일+3 ATR 익절,
+  예외 종목 보존)과 통합 스크리너 전에 사용자가 정할 5개 항목을 분리해 기록.
+- [build] `.gitignore`에 재생성 가능한 대용량 트레이드/포트폴리오 CSV와 파생 이벤트,
+  일회성 스크리닝 결과를 추가. 요약 CSV와 HTML 보고서는 계속 추적하도록 예외 처리.
