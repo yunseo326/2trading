@@ -1,0 +1,164 @@
+{
+  "below": {
+    "atoms": [
+      {
+        "name": "RSI",
+        "desc": "rsi_14:<30",
+        "kind": "range",
+        "col": "rsi_14",
+        "lo": -Infinity,
+        "hi": 30
+      },
+      {
+        "name": "일목구름",
+        "desc": "price_vs_cloud=below",
+        "kind": "eq",
+        "col": "price_vs_cloud",
+        "value": "below"
+      },
+      {
+        "name": "전환선기준선",
+        "desc": "tenkan_kijun_state=bear",
+        "kind": "eq",
+        "col": "tenkan_kijun_state",
+        "value": "bear"
+      },
+      {
+        "name": "계절성",
+        "desc": "month in [3, 5, 9]",
+        "kind": "in",
+        "col": "month",
+        "values": [
+          3,
+          5,
+          9
+        ]
+      },
+      {
+        "name": "수평SR",
+        "desc": "dist_to_support_pct:train 최우수 5분위",
+        "kind": "range",
+        "col": "dist_to_support_pct",
+        "lo": -229.36700000000002,
+        "hi": -2.977
+      },
+      {
+        "name": "피보나치",
+        "desc": "fib_zone=0-23.6%",
+        "kind": "eq",
+        "col": "fib_zone",
+        "value": "0-23.6%"
+      },
+      {
+        "name": "이중패턴",
+        "desc": "near_double_bottom=True",
+        "kind": "eq",
+        "col": "near_double_bottom",
+        "value": true
+      },
+      {
+        "name": "실적거리",
+        "desc": "days_since_earnings:21-60일",
+        "kind": "range",
+        "col": "days_since_earnings",
+        "lo": 20,
+        "hi": 60
+      }
+    ],
+    "baseline": {
+      "train": {
+        "n": 10088,
+        "mean_pct": 4.053916976740201,
+        "win_rate_pct": 60.210150674068196,
+        "median_pct": 3.5350671707045533
+      },
+      "test": {
+        "n": 5216,
+        "mean_pct": 6.944628751212569,
+        "win_rate_pct": 66.44938650306749,
+        "median_pct": 5.25372982445006
+      }
+    }
+  },
+  "above": {
+    "atoms": [
+      {
+        "name": "RSI",
+        "desc": "rsi_14:30-50",
+        "kind": "range",
+        "col": "rsi_14",
+        "lo": 30,
+        "hi": 50
+      },
+      {
+        "name": "일목구름",
+        "desc": "price_vs_cloud=inside",
+        "kind": "eq",
+        "col": "price_vs_cloud",
+        "value": "inside"
+      },
+      {
+        "name": "전환선기준선",
+        "desc": "tenkan_kijun_state=bear",
+        "kind": "eq",
+        "col": "tenkan_kijun_state",
+        "value": "bear"
+      },
+      {
+        "name": "계절성",
+        "desc": "month in [6, 10, 11]",
+        "kind": "in",
+        "col": "month",
+        "values": [
+          6,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "수평SR",
+        "desc": "dist_to_resistance_pct:train 최우수 5분위",
+        "kind": "range",
+        "col": "dist_to_resistance_pct",
+        "lo": 4.789,
+        "hi": 95.611
+      },
+      {
+        "name": "피보나치",
+        "desc": "fib_zone=61.8-78.6%",
+        "kind": "eq",
+        "col": "fib_zone",
+        "value": "61.8-78.6%"
+      },
+      {
+        "name": "이중패턴",
+        "desc": "near_double_top=True",
+        "kind": "eq",
+        "col": "near_double_top",
+        "value": true
+      },
+      {
+        "name": "실적거리",
+        "desc": "days_since_earnings:21-60일",
+        "kind": "range",
+        "col": "days_since_earnings",
+        "lo": 20,
+        "hi": 60
+      }
+    ],
+    "baseline": {
+      "train": {
+        "n": 5411,
+        "mean_pct": 1.9091204854531023,
+        "win_rate_pct": 56.163370911107,
+        "median_pct": 1.9331292103330622
+      },
+      "test": {
+        "n": 3968,
+        "mean_pct": 3.1523918554077843,
+        "win_rate_pct": 55.99798387096774,
+        "median_pct": 1.8809329874672875
+      }
+    }
+  }
+}
