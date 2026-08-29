@@ -101,6 +101,20 @@ def feature_combo_rows() -> str:
     return "".join(rows)
 
 
+def actual_combo_rows() -> str:
+    df = pd.read_csv(RESULTS / "all_feature_combinations_best_summary.csv")
+    rows = []
+    for _, r in df.sort_values("cagr_pct", ascending=False).iterrows():
+        rows.append(
+            f"<tr class=\"{'good' if r.cagr_pct >= 20 else ''}\"><td>{r.side}</td><td>{int(r['size'])}</td>"
+            f"<td>{r.combination}</td><td>{r.prior_verdict}</td><td>{int(r.n_trades):,}</td>"
+            f"<td>{r.trade_win_rate_pct:.1f}</td><td>{r.trade_avg_return_pct:.2f}</td>"
+            f"<td>{r.policy}</td><td>{int(r.n_accepted):,}</td><td>{r.final_capital/100000:.2f}</td>"
+            f"<td>{r.cagr_pct:.1f}</td><td>{r.max_dd_pct:.1f}</td></tr>"
+        )
+    return "".join(rows)
+
+
 def selection_rows() -> str:
     df = pd.read_csv(RESULTS / "below_selection_summary.csv").sort_values("cagr_pct", ascending=False)
     rows = []
@@ -148,13 +162,16 @@ def main() -> None:
 <h2>4. 선행지표 2·3개 조합 결과</h2><p>2016~2022 조건 선택, 2023~2026 고정 검증. RMSE×2.0 기준, 최소 train 300/test 150. 통과는 훈련 상위 10개 중 ticker-cluster bootstrap 개선 CI가 0보다 큰 경우다.</p><details><summary>전체 62개 조합 결과 펼치기</summary><div class="scroll"><table><thead><tr><th>방향</th><th>개수</th><th>조합</th><th>train n</th><th>train 개선%p</th><th>test n</th><th>test 평균%</th><th>test 개선%p</th><th>승률%</th><th>개선 CI</th><th>판정</th></tr></thead><tbody>{feature_combo_rows()}</tbody></table></div></details>
 <div class="callout">below 통과 0개. above 통과 4개: 계절성+실적거리, 전환선/기준선+실적거리, 일목구름+수평 S/R, 수평 S/R+실적거리.</div>
 
-<h2>5. below 종목 선택 방식 비교</h2><p>동일 조건 below 후보가 슬롯을 다툴 때만 우선순위가 작동한다. 종목당 5%, 최대 20종목, 동시 한 종목 한 포지션. ‘FIFO’는 실제로 같은 날 티커 알파벳순이었다.</p><div class="scroll"><table><thead><tr><th>선택 방식</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th><th>채택수</th><th>무작위 CAGR 5~95%</th></tr></thead><tbody>{selection_rows()}</tbody></table></div>
+<h2>5. 62개 조합 전부 실제 포트폴리오 백테스트</h2><p>성공할 것으로 선별된 조합뿐 아니라 미통과·탐색·실패 예상 조합도 제외하지 않았다. 각 조합에 A/B/C 정책을 모두 실행한 총 186개 결과 중 조합별 CAGR 최고 정책을 표시한다. 공통 조건은 2023~2026, RMSE×2.0, 다음날 시가, 비용 0%, 동일종목 동시 한 포지션이다.</p><details open><summary>62개 전체 실제 성과표 펼치기/접기</summary><div class="scroll"><table><thead><tr><th>방향</th><th>개수</th><th>조합</th><th>기존 판정</th><th>거래</th><th>승률%</th><th>평균수익%</th><th>최고 정책</th><th>채택</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{actual_combo_rows()}</tbody></table></div></details>
+<div class="callout"><b>전체 실행 결론:</b> 62개 중 최고는 below 일목구름+전환선/기준선으로 CAGR 22.2%, MDD -6.1%였다. 다음은 below 일목구름+피보나치 19.4%, 전환선/기준선+피보나치 18.0%였다. 모두 필터 없는 below 기준선 26.1%보다 CAGR은 낮다. 실패할 것으로 보였던 조합까지 실행해도 기본 신호를 넘는 조합은 없었다.</div>
+
+<h2>6. below 종목 선택 방식 비교</h2><p>동일 조건 below 후보가 슬롯을 다툴 때만 우선순위가 작동한다. 종목당 5%, 최대 20종목, 동시 한 종목 한 포지션. ‘FIFO’는 실제로 같은 날 티커 알파벳순이었다.</p><div class="scroll"><table><thead><tr><th>선택 방식</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th><th>채택수</th><th>무작위 CAGR 5~95%</th></tr></thead><tbody>{selection_rows()}</tbody></table></div>
 <h3>제안에 대한 판단</h3><ul><li><b>무작위 반복:</b> 반드시 필요한 비교군이며 200회 중앙값 23.6%, 5~95% 19.9~27.7%였다.</li><li><b>알파벳순/FIFO:</b> 26.1%지만 무작위 범위 안이다. 우수하다고 확정할 수 없다.</li><li><b>이탈폭:</b> 작은 순 23.1%, 큰 순 20.9%. 큰 이탈 우선은 현재 가장 약한 결정론적 방식이다.</li><li><b>RSI 낮은 순:</b> 23.7%로 무작위 중앙값과 비슷하다.</li><li><b>실적거리:</b> 단순 먼 순 24.3%보다 기존 P3 근거를 반영한 21~60일 우선이 26.6%로 높다. 그러나 무작위 95% 상단을 넘지는 못한다.</li><li><b>지지선 가까운 순:</b> 24.6%로 중상위.</li><li><b>낮은 변동성:</b> trailing 20일 실현변동성 기준 22.7%로 개선 없음.</li><li><b>섹터 균등:</b> 23.2%로 수익 개선은 없지만 분산 목적의 가치가 있을 수 있다.</li></ul>
 
-<h2>6. 채널 접촉·눌림목·더블패턴 조합</h2><p>2023~2026. 하단은 RMSE×1.5 경계를 종가가 처음 통과한 시점을 접촉의 보수적 대리값으로 사용하고 경계 아래 초과 이탈폭 10% 초과를 제외했다. 상단은 기존 RMSE×2.0 돌파 규칙을 유지했다. 눌림목은 최근 120봉 피보나치 38.2~61.8%, 더블패턴은 확정 피벗을 지연 반영해 룩어헤드를 제거했다.</p><div class="scroll"><table><thead><tr><th>조합</th><th>방향</th><th>트레이드</th><th>승률%</th><th>평균수익%</th><th>최고 정책</th><th>채택</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{touch_pattern_rows()}</tbody></table></div>
+<h2>7. 채널 접촉·눌림목·더블패턴 조합</h2><p>2023~2026. 하단은 RMSE×1.5 경계를 종가가 처음 통과한 시점을 접촉의 보수적 대리값으로 사용하고 경계 아래 초과 이탈폭 10% 초과를 제외했다. 상단은 기존 RMSE×2.0 돌파 규칙을 유지했다. 눌림목은 최근 120봉 피보나치 38.2~61.8%, 더블패턴은 확정 피벗을 지연 반영해 룩어헤드를 제거했다.</p><div class="scroll"><table><thead><tr><th>조합</th><th>방향</th><th>트레이드</th><th>승률%</th><th>평균수익%</th><th>최고 정책</th><th>채택</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{touch_pattern_rows()}</tbody></table></div>
 <div class="callout">하단 접촉 대리는 CAGR 21.6%, MDD -10.6%. 눌림목은 11.7%, 더블바텀은 6.2%, 둘의 교집합은 1.6%였다. 더블바텀은 MDD를 -1.0%로 줄였지만 표본이 249건으로 감소했다. 상단+더블탑은 0.3%로 기존 상단 10.7%를 개선하지 못했다.</div>
 
-<h2>7. 종합 판단과 다음 검증</h2><ol><li>below 기본 신호를 유지하고, 선택 우선순위나 패턴 필터만으로 큰 초과수익을 기대하지 않는다.</li><li>실적 21~60일 우선과 지지선 가까운 순은 후보로 남기되, 무작위 범위를 벗어나는지 연도별 walk-forward와 거래비용 포함 검증이 필요하다.</li><li>눌림목·더블바텀은 수익 극대화보다 신호 수와 MDD를 줄이는 보수형 필터로만 검토한다.</li><li>above 결합은 CAGR보다 MDD 축소가 목표일 때 사용한다.</li><li>현재 접촉은 종가 경계 통과 대리값이며, 장중 저가/고가 접촉은 채널 밴드 일별 재생성 후 별도 검증해야 한다.</li><li>현재 MDD는 청산 시점만 반영한 근사치이므로 일별 mark-to-market 백테스트 전에는 실전 위험수치로 해석하지 않는다.</li></ol>
+<h2>8. 종합 판단과 다음 검증</h2><ol><li>below 기본 신호를 유지하고, 선택 우선순위나 패턴 필터만으로 큰 초과수익을 기대하지 않는다.</li><li>62개 실제 실행에서도 필터 없는 below 기준선보다 높은 CAGR은 없었다. 일목구름+전환선/기준선은 MDD를 줄이는 보수형 대안이다.</li><li>실적 21~60일 우선과 지지선 가까운 순은 후보로 남기되, 무작위 범위를 벗어나는지 연도별 walk-forward와 거래비용 포함 검증이 필요하다.</li><li>눌림목·더블바텀은 수익 극대화보다 신호 수와 MDD를 줄이는 보수형 필터로만 검토한다.</li><li>above 결합은 CAGR보다 MDD 축소가 목표일 때 사용한다.</li><li>현재 접촉은 종가 경계 통과 대리값이며, 장중 저가/고가 접촉은 채널 밴드 일별 재생성 후 별도 검증해야 한다.</li><li>현재 MDD는 청산 시점만 반영한 근사치이므로 일별 mark-to-market 백테스트 전에는 실전 위험수치로 해석하지 않는다.</li></ol>
 <p class="note">연구용 자료이며 투자 조언이 아니다. 과거 성과는 미래 성과를 보장하지 않는다.</p>
 </main></body></html>"""
     REPORTS.mkdir(exist_ok=True)
