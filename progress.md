@@ -1075,3 +1075,10 @@
 - [build] `build_combination_backtest_report.py`와
   `reports/combination_backtest.html` 생성. 트레이드 5행, 포트폴리오 15행, 체결 규칙,
   비용/MDD 한계를 명시. HTML 파싱과 실제 브라우저 렌더링(표 2개/20행, 오류 0건) 확인.
+- [verify] 빈 결과 CSV 회귀 테스트 추가 후 전체 50개 통과. 결합 요약 30행과 기존
+  전체 전략 요약 36행을 각각 검증하고, 기존 통합 요약도 6개 전략으로 복구함.
+- [git] 코드·요약·보고서를 private main 커밋 `4420b2f`로 push. 재생성 가능한
+  이벤트 parquet와 대용량 트레이드 CSV는 `.gitignore`로 제외.
+- [publish] GitHub Pages에 `combination-backtest` 보고서를 public 커밋 `d94c6e0`로
+  발행. 공개 URL에서 HTTP 200, 제목·최고 트레이드 평균 1.53%·기준선 최고 CAGR
+  8.6%가 실제 반영된 것을 확인.
