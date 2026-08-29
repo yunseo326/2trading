@@ -34,3 +34,5 @@ results/events_combo*.parquet
 results/combo*_backtest_below*.csv
 !results/combination_backtest_manifest.csv
 !results/combination_backtest_summary.csv
+!results/combination_backtest_fair_summary.csv
+!results/combo_baseline_backtest_below_summary.csv

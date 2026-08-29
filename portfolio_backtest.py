@@ -65,6 +65,7 @@ def simulate_portfolio(
     trades: pd.DataFrame,
     policy: PortfolioPolicy,
     starting_capital: float = STARTING_CAPITAL,
+    unique_ticker: bool = False,
 ) -> tuple[pd.DataFrame, dict]:
     """trades를 entry_date 순으로 처리하는 이벤트 구동 시뮬레이션.
 
@@ -75,6 +76,7 @@ def simulate_portfolio(
     if trades.empty:
         return pd.DataFrame(columns=["date", "capital", "open_count"]), {
             "n_candidates": 0, "n_accepted": 0, "n_rejected": 0,
+            "n_rejected_duplicate": 0,
             "final_capital": starting_capital, "total_return_pct": 0.0,
             "cagr_pct": float("nan"), "max_dd_pct": 0.0,
             "max_concurrent_positions": 0, "avg_concurrent_positions": 0.0,
@@ -87,23 +89,26 @@ def simulate_portfolio(
     capital = starting_capital
     cash = starting_capital
     open_count = 0
-    open_heap: list[tuple[pd.Timestamp, float, float, int]] = []  # (exit_date, size, return_pct, seq)
+    open_heap: list[tuple[pd.Timestamp, float, float, int, str]] = []
+    active_tickers: set[str] = set()
 
     equity_points: list[tuple[pd.Timestamp, float]] = [(all_entry_dates[0], capital)]
     position_timeline: list[tuple[pd.Timestamp, int]] = [(all_entry_dates[0], 0)]
     n_accepted = 0
     n_rejected = 0
+    n_rejected_duplicate = 0
     max_concurrent = 0
     seq = 0
 
     def _settle_exits_up_to(cutoff: pd.Timestamp) -> None:
         nonlocal capital, cash, open_count
         while open_heap and open_heap[0][0] <= cutoff:
-            exit_date, size, ret_pct, _ = heapq.heappop(open_heap)
+            exit_date, size, ret_pct, _, ticker = heapq.heappop(open_heap)
             pnl = size * ret_pct / 100.0
             capital += pnl
             cash += size + pnl
             open_count -= 1
+            active_tickers.discard(ticker)
             equity_points.append((exit_date, capital))
             position_timeline.append((exit_date, open_count))
 
@@ -119,6 +124,11 @@ def simulate_portfolio(
 
         for _, tr in day_candidates.iterrows():
             position_size = capital * policy.position_pct
+            ticker = str(tr["ticker"])
+            if unique_ticker and ticker in active_tickers:
+                n_rejected += 1
+                n_rejected_duplicate += 1
+                continue
             if policy.max_positions is not None and open_count >= policy.max_positions:
                 n_rejected += 1
                 continue
@@ -130,7 +140,8 @@ def simulate_portfolio(
             open_count += 1
             max_concurrent = max(max_concurrent, open_count)
             seq += 1
-            heapq.heappush(open_heap, (tr["exit_date"], position_size, tr["return_pct"], seq))
+            heapq.heappush(open_heap, (tr["exit_date"], position_size, tr["return_pct"], seq, ticker))
+            active_tickers.add(ticker)
             position_timeline.append((tr["entry_date"], open_count))
             n_accepted += 1
 
@@ -159,6 +170,7 @@ def simulate_portfolio(
         "n_candidates": int(len(trades)),
         "n_accepted": n_accepted,
         "n_rejected": n_rejected,
+        "n_rejected_duplicate": n_rejected_duplicate,
         "final_capital": final_capital,
         "total_return_pct": total_return_pct,
         "cagr_pct": cagr_pct,
@@ -192,6 +204,8 @@ def main() -> None:
                         "{prefix}_backtest_{side}.csv 파일들을 찾아 존재하는 것만 처리")
     p.add_argument("--summary-name", default="portfolio_backtest_summary.csv",
                    help="통합 요약 CSV 파일명. 별도 실험은 고유 이름을 지정해 기존 요약 덮어쓰기 방지")
+    p.add_argument("--unique-ticker", action="store_true",
+                   help="한 종목은 동시에 한 포지션만 허용(중복 신호/설정의 낙관 편향 방지)")
     args = p.parse_args()
     prefixes = [x.strip() for x in args.prefixes.split(",") if x.strip()]
 
@@ -211,7 +225,9 @@ def main() -> None:
             print(f"{'=' * 70}")
 
             for policy in POLICIES:
-                equity_df, summary = simulate_portfolio(trades, policy)
+                equity_df, summary = simulate_portfolio(
+                    trades, policy, unique_ticker=args.unique_ticker
+                )
                 equity_path = RESULTS_DIR / f"portfolio_backtest_{prefix}_{side}_{policy.name}.csv"
                 equity_df.to_csv(equity_path, index=False)
 

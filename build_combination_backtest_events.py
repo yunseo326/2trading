@@ -34,15 +34,15 @@ def main() -> None:
         & (events["fit_mode"] == "rolling")
         & (events["channel"] == "rmse")
         & (events["mult"] == 2.0)
-        & (events["side"] == "above")
         & (events["date"] >= SPLIT_DATE)
     ].copy()
+    above_events = events[events["side"] == "above"].copy()
     features = pd.read_parquet(RESULTS / "features_1d.parquet")
     merged = pd.merge(
-        events, features, on=["ticker", "bar_idx"], how="left",
+        above_events, features, on=["ticker", "bar_idx"], how="left",
         suffixes=("", "_feat"), validate="many_to_one",
     )
-    assert len(merged) == len(events) and merged["date_feat"].notna().all()
+    assert len(merged) == len(above_events) and merged["date_feat"].notna().all()
 
     metadata = json.loads((RESULTS / "feature_combinations_metadata.json").read_text(encoding="utf-8"))
     atoms = {a["name"]: a for a in metadata["above"]["atoms"]}
@@ -59,7 +59,7 @@ def main() -> None:
     baseline.to_parquet(baseline_path, index=False)
     manifest.append({
         "prefix": "combo_baseline", "source": baseline_source,
-        "combination": "필터 없음 (RMSE×2.0 above)", "n_events": len(baseline),
+        "combination": "필터 없음 (RMSE×2.0 above+below)", "n_events": len(baseline),
         "events_path": baseline_path.name,
     })
 

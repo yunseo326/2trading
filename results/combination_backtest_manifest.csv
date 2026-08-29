@@ -1,5 +1,5 @@
 prefix,source,combination,n_events,events_path
-combo_baseline,combo_baseline_rmse2_above,필터 없음 (RMSE×2.0 above),4432,events_combo_baseline_rmse2_above.parquet
+combo_baseline,combo_baseline_rmse2_above,필터 없음 (RMSE×2.0 above+below),9960,events_combo_baseline_rmse2_above.parquet
 combo1_season_earnings,combo1_season_earnings_above,계절성 + 실적거리,433,events_combo1_season_earnings.parquet
 combo2_tenkan_earnings,combo2_tenkan_earnings_above,전환선기준선 + 실적거리,366,events_combo2_tenkan_earnings.parquet
 combo3_cloud_sr,combo3_cloud_sr_above,일목구름 + 수평SR,283,events_combo3_cloud_sr.parquet
