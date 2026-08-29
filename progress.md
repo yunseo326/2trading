@@ -1102,3 +1102,7 @@
 - [build] `combination_backtest_fair_summary.csv` 별도 저장, 보고서를 동일 조건 비교로
   갱신(트레이드 6행, 포트폴리오 18행). 전체 테스트 51개 통과, HTML 파싱 및 실제
   브라우저 렌더링(표 2개/24행, 26.1%·10.7%·동일종목 제한 표시, 오류 0건) 확인.
+- [git] 동일 조건 비교 코드·요약·보고서를 private main 커밋 `c0c3c20`으로 push.
+- [publish] 기존 `combination-backtest` Pages 보고서를 public 커밋 `4f90a2c`로 교체.
+  캐시 우회 공개 URL에서 HTTP 200, 새 제목·below 26.1%·above 10.7%·동일종목
+  한 포지션 제한 문구가 실제 반영된 것을 확인.
