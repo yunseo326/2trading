@@ -146,6 +146,47 @@ def touch_pattern_rows() -> str:
     return "".join(rows)
 
 
+def top5_rows() -> str:
+    df = pd.read_csv(RESULTS / "top5_channel_combinations_best_summary.csv")
+    return "".join(
+        f"<tr><td>{r.label}</td><td>{int(r.n_trades):,}</td><td>{r.trade_win_rate_pct:.1f}</td>"
+        f"<td>{r.policy}</td><td>{int(r.n_accepted):,}</td><td>{r.final_capital/100000:.2f}</td>"
+        f"<td>{r.cagr_pct:.1f}</td><td>{r.max_dd_pct:.1f}</td></tr>"
+        for _, r in df.sort_values("cagr_pct", ascending=False).iterrows()
+    )
+
+
+def extended_rows() -> str:
+    df = pd.read_csv(RESULTS / "extended_validation_policy_summary.csv")
+    best = (df.sort_values("cagr_pct", ascending=False)
+            .groupby(["strategy", "label", "cap"], as_index=False).first()
+            .sort_values("cagr_pct", ascending=False))
+    return "".join(
+        f"<tr class=\"{'good' if r.cagr_pct >= 20 else ''}\"><td>{r.label}</td><td>{int(r.cap)}</td>"
+        f"<td>{r.priority}</td><td>{int(r.n_trades):,}</td><td>{int(r.n_accepted):,}</td>"
+        f"<td>{r.final_capital/100000:.2f}</td><td>{r.cagr_pct:.1f}</td><td>{r.max_dd_pct:.1f}</td></tr>"
+        for _, r in best.iterrows()
+    )
+
+
+def period_rows() -> str:
+    df = pd.read_csv(RESULTS / "extended_validation_period_summary.csv")
+    return "".join(
+        f"<tr><td>{r.label}</td><td>{int(r.cap)}</td><td>{r.period}</td><td>{int(r.n_accepted):,}</td>"
+        f"<td>{r.cagr_pct:.1f}</td><td>{r.max_dd_pct:.1f}</td></tr>"
+        for _, r in df.iterrows()
+    )
+
+
+def random_rows() -> str:
+    df = pd.read_csv(RESULTS / "extended_validation_random_summary.csv")
+    return "".join(
+        f"<tr><td>{r.label}</td><td>{int(r.cap)}</td><td>{r.cagr_median:.1f}</td>"
+        f"<td>{r.cagr_p05:.1f}~{r.cagr_p95:.1f}</td><td>{r.mdd_median:.1f}</td>"
+        f"<td>{r.final_median/100000:.2f}</td></tr>" for _, r in df.iterrows()
+    )
+
+
 def main() -> None:
     html = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>추세 채널 연구 종합 보고서</title>
 <style>:root{{--bg:#fff;--fg:#171a1f;--muted:#626b76;--surface:#f5f7f9;--line:#d8dde4;--accent:#1769d2;--good:#e7f5eb;--base:#fff6db}}@media(prefers-color-scheme:dark){{:root{{--bg:#101318;--fg:#e8ebef;--muted:#9ba5b2;--surface:#181d24;--line:#303842;--accent:#68a7ff;--good:#15351f;--base:#332b13}}}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,"Noto Sans KR",sans-serif}}main{{max-width:1240px;margin:auto;padding:44px 20px 72px}}h1{{font-size:30px;margin:.3em 0}}h2{{margin-top:42px;border-top:1px solid var(--line);padding-top:25px}}h3{{margin-top:26px}}.sub,.note{{color:var(--muted)}}.callout{{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;min-width:850px;font-size:13px}}th,td{{padding:9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}}th:first-child,td:first-child{{text-align:left}}tr.good{{background:var(--good)}}tr.base{{background:var(--base)}}details{{background:var(--surface);padding:12px 15px;border-radius:8px}}a{{color:var(--accent)}}</style></head><body><main>
@@ -171,7 +212,17 @@ def main() -> None:
 <h2>7. 채널 접촉·눌림목·더블패턴 조합</h2><p>2023~2026. 하단은 RMSE×1.5 경계를 종가가 처음 통과한 시점을 접촉의 보수적 대리값으로 사용하고 경계 아래 초과 이탈폭 10% 초과를 제외했다. 상단은 기존 RMSE×2.0 돌파 규칙을 유지했다. 눌림목은 최근 120봉 피보나치 38.2~61.8%, 더블패턴은 확정 피벗을 지연 반영해 룩어헤드를 제거했다.</p><div class="scroll"><table><thead><tr><th>조합</th><th>방향</th><th>트레이드</th><th>승률%</th><th>평균수익%</th><th>최고 정책</th><th>채택</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{touch_pattern_rows()}</tbody></table></div>
 <div class="callout">하단 접촉 대리는 CAGR 21.6%, MDD -10.6%. 눌림목은 11.7%, 더블바텀은 6.2%, 둘의 교집합은 1.6%였다. 더블바텀은 MDD를 -1.0%로 줄였지만 표본이 249건으로 감소했다. 상단+더블탑은 0.3%로 기존 상단 10.7%를 개선하지 못했다.</div>
 
-<h2>8. 종합 판단과 다음 검증</h2><ol><li>below 기본 신호를 유지하고, 선택 우선순위나 패턴 필터만으로 큰 초과수익을 기대하지 않는다.</li><li>62개 실제 실행에서도 필터 없는 below 기준선보다 높은 CAGR은 없었다. 일목구름+전환선/기준선은 MDD를 줄이는 보수형 대안이다.</li><li>실적 21~60일 우선과 지지선 가까운 순은 후보로 남기되, 무작위 범위를 벗어나는지 연도별 walk-forward와 거래비용 포함 검증이 필요하다.</li><li>눌림목·더블바텀은 수익 극대화보다 신호 수와 MDD를 줄이는 보수형 필터로만 검토한다.</li><li>above 결합은 CAGR보다 MDD 축소가 목표일 때 사용한다.</li><li>현재 접촉은 종가 경계 통과 대리값이며, 장중 저가/고가 접촉은 채널 밴드 일별 재생성 후 별도 검증해야 한다.</li><li>현재 MDD는 청산 시점만 반영한 근사치이므로 일별 mark-to-market 백테스트 전에는 실전 위험수치로 해석하지 않는다.</li></ol>
+<h2>8. trading Top5 단독·채널 결합</h2><p>Top5 원본: A1 20일 Donchian, S8 Larry Williams, S13 NR7, S17 Fibonacci 눌림목, S3 Darvas Box. 단독은 원본 ATR×2.5(최소 2.5%) 스탑과 전략별 RR(4/4/2/3/3), 채널 AND는 기존 채널 청산을 사용했다.</p><div class="scroll"><table><thead><tr><th>전략</th><th>거래</th><th>승률%</th><th>최고 정책</th><th>채택</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{top5_rows()}</tbody></table></div>
+<div class="callout">2023~2026 단독 최고는 NR7 28.2%/-9.9%. 채널 AND 최고는 돌파 Top4 중 하나 8.8%/-15.2%로, Top5는 채널 확인필터보다 독립 신호로 운용할 때 강했다. A1과 S3는 진입 조건이 동일하고 스탑만 달라 AND 신호 결과도 같다.</div>
+
+<h2>9. 전체기간 확장: 최대 5·10종목</h2><p>2016~2026 가용 공통기간. 기준선 2개, 지표조합 62개, 접촉·패턴 4개, Top5 단독·채널결합 10개 등 총 78개 전략. 5종목은 종목당 20%, 10종목은 10%. 각 전략·보유한도에서 FIFO와 강도순 중 CAGR 최고를 표시한다.</p><details open><summary>78개 전략 × 5·10종목 전체 결과</summary><div class="scroll"><table><thead><tr><th>전략</th><th>최대보유</th><th>우선순위</th><th>거래</th><th>채택</th><th>최종배수</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{extended_rows()}</tbody></table></div></details>
+<div class="callout">전체기간 최고: S8 단독 10종목 강도순 22.4%/-24.2%. 하단 접촉 대리 5종목 FIFO 21.1%/-28.6%, NR7 5종목 강도순 20.6%/-28.2%, RMSE×2 below 10종목 FIFO 20.2%/-26.4%. 2023 이후보다 장기 MDD가 크게 확대됐다.</div>
+
+<h2>10. 하위기간과 무작위 선택</h2><p>모든 78개 전략을 2016~2020, 2021~2023, 2024~2026으로 나눠 FIFO 검증했다. 지표조합은 2016~2022에 조건을 만든 훈련구간이 포함되므로 그 구간 수치는 독립 OOS가 아닌 참고용이다.</p><details><summary>전체 468개 구간 결과 펼치기</summary><div class="scroll"><table><thead><tr><th>전략</th><th>최대보유</th><th>기간</th><th>채택</th><th>CAGR%</th><th>MDD%</th></tr></thead><tbody>{period_rows()}</tbody></table></div></details>
+<h3>대표 전략 무작위 10회</h3><div class="scroll"><table><thead><tr><th>전략</th><th>최대보유</th><th>CAGR 중앙값%</th><th>5~95%</th><th>MDD 중앙값%</th><th>최종배수 중앙값</th></tr></thead><tbody>{random_rows()}</tbody></table></div>
+<div class="callout">NR7 무작위 중앙값은 5종목 19.7%, 10종목 19.7%였지만 2021~2023의 10종목 FIFO는 -2.3%였다. 아래 기준선 무작위 중앙값은 5종목 13.4%, 10종목 18.3%. 무작위 반복은 10회뿐이라 범위는 보조 지표로만 해석한다.</div>
+
+<h2>11. 종합 판단과 다음 검증</h2><ol><li>Top5는 채널과 AND하기보다 독립 신호로 운용하는 편이 낫다. S8·NR7이 우선 후보다.</li><li>장기 최고 CAGR도 MDD가 -24~-28%로 커졌다. 2023 이후의 낮은 MDD만 보고 위험을 판단하면 안 된다.</li><li>NR7은 2021~2023 부진이 있어 단독 확정 전략이 아니라 기간별 재검증 대상이다.</li><li>below 기본 신호와 하단 접촉 대리는 여러 기간에 양수였지만 보유한도와 선택순서에 민감하다.</li><li>62개 지표조합의 장기 훈련구간 성과는 독립 검증이 아니며, 기존 2023 이후 OOS 판정을 우선한다.</li><li>현재 MDD는 청산 시점만 반영한 근사치이므로 일별 mark-to-market과 거래비용 포함 검증이 다음 단계다.</li></ol>
 <p class="note">연구용 자료이며 투자 조언이 아니다. 과거 성과는 미래 성과를 보장하지 않는다.</p>
 </main></body></html>"""
     REPORTS.mkdir(exist_ok=True)

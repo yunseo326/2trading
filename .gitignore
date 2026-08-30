@@ -6,6 +6,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .runtime_pkgs/
+.tmp_trading_source/
 
 # node
 tests/node_modules/
@@ -40,3 +41,6 @@ results/combo*_backtest_below*.csv
 results/below_selection_random_runs.csv
 results/channel_touch_pattern_trades.csv
 results/channel_touch_pattern_skipped.csv
+results/top5_signal_flags.parquet
+results/top5_*_standalone_trades.csv
+results/extended_validation_random_runs.csv
