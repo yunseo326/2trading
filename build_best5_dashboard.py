@@ -20,15 +20,17 @@ CACHE = ROOT / "cache" / "prices_long"
 END = pd.Timestamp("2026-08-10")
 SEED = 20260830
 BEST5 = [
-    ("baseline_below", "RMSE×2 하단 기준선", 5, "below2"),
-    ("combo_53_below", "하단 일목구름 + 전환선·기준선", 5, "combo53"),
-    ("touch_below", "RMSE×1.5 하단 접촉", 10, "touch"),
-    ("top5_S13_solo", "S13 NR7 단독", 5, "s13"),
-    ("combo_45_below", "하단 전환선·기준선 + 피보나치", 5, "combo45"),
+    ("top5_S8_solo", "S8 변동성 돌파 단독", 10, "s8", "natural_strength"),
+    ("baseline_below", "RMSE×2 하단 기준선", 5, "below2", "fifo"),
+    ("top5_S3_solo", "S3 Darvas Box 단독", 10, "s3", "natural_strength"),
+    ("top5_S13_solo", "S13 NR7 단독", 10, "s13", "natural_strength"),
+    ("combo_45_below", "하단 전환선·기준선 + 피보나치", 5, "combo45", "fifo"),
 ]
 RULES = {
     "below2": "RMSE 하단 2.0배 이탈 후 다음 날 시가 진입. 고정 손절 없음. 채널 중심선 복귀 확인 다음 날 시가 청산, 미복귀 시 60봉 종가 청산.",
     "s13": "전일 NR7이고 종가가 전일 고가를 돌파하면 다음 날 시가 진입. ATR×2.5(최소 2.5%) 손절, 손실폭의 2배 목표, 최대 60봉.",
+    "s8": "종가가 시가+전일 변동폭×0.5를 넘으면 다음 날 시가 진입. ATR×2.5(최소 2.5%) 손절, 손실폭의 4배 목표, 최대 60봉.",
+    "s3": "종가가 전일 기준 20일 고가를 돌파하면 다음 날 시가 진입. Darvas 하단과 ATR 손절 중 더 낮은 값, 손실폭의 3배 목표, 최대 60봉.",
     "combo45": "RMSE×2 하단 신호 중 전환선·기준선과 피보나치 조건을 통과한 거래. 손절·청산은 하단 기준선과 동일.",
     "combo53": "RMSE×2 하단 신호 중 일목구름과 전환선·기준선 조건을 통과한 거래. 손절·청산은 하단 기준선과 동일.",
     "touch": "RMSE×1.5 하단 첫 접촉이며 이탈폭 10% 이하. 고정 손절 없음. 채널 복귀 또는 60봉에서 청산.",
@@ -65,35 +67,44 @@ def sources() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
 
     touch = below_all[(below_all.channel == "rmse") & (below_all.mult == 1.5)
                       & (below_all.dev_pct <= 10)].copy()
-    s13 = pd.read_parquet(R / "top5_s13_2010_2026_trades.parquet")
-    s13["event_date"] = pd.to_datetime(s13.event_date)
-    s13["entry_date"] = pd.to_datetime(s13.entry_date)
-    s13["exit_date"] = pd.to_datetime(s13.exit_date)
-    return {"below2": below2, "s13": s13, "combo45": combo(45),
-            "combo53": combo(53), "touch": touch}, features
+    scores = pd.read_parquet(R / "top5_natural_strength_scores.parquet")
+    scores["event_date"] = pd.to_datetime(scores.event_date)
+    top = {}
+    for code in ("S8", "S13", "S3"):
+        d = pd.read_parquet(R / f"top5_{code.lower()}_2010_2026_trades.parquet")
+        for col in ("event_date", "entry_date", "exit_date"): d[col] = pd.to_datetime(d[col])
+        sc = scores[scores.code == code][["ticker", "event_date", "selection_score"]]
+        top[code.lower()] = d.merge(sc, on=["ticker", "event_date"], how="left")
+    return {"below2": below2, "s8": top["s8"], "s13": top["s13"], "s3": top["s3"],
+            "combo45": combo(45), "combo53": combo(53), "touch": touch}, features
 
 
 def current_frames(data: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
     candidates, holdings = [], []
-    for key, label, cap, source in BEST5:
+    for key, label, cap, source, priority in BEST5:
         d = data[source].copy()
-        if source == "s13":
+        if source in ("s8", "s13", "s3"):
             open_mask = (d.exit_date == END) & (d.exit_reason == "horizon") & ((END - d.entry_date).dt.days < 100)
         else:
             open_mask = d.data_truncated.astype(str).str.lower().eq("true")
         active = d.loc[open_mask].sort_values(["entry_date", "ticker"]).drop_duplicates("ticker")
+        if "selection_score" not in active: active["selection_score"] = active.dev_pct.abs()
         for r in active.itertuples():
             last = float(getattr(r, "exit_price", r.entry_price * (1 + r.return_pct / 100)))
             row = {"strategy": label, "ticker": r.ticker, "entry_date": r.entry_date,
                    "entry": float(r.entry_price), "last": last,
                    "return_pct": float(r.return_pct), "exit_rule": "진행 중", "cap": cap}
-            if source == "s13":
+            if source in ("s8", "s13", "s3"):
+                rr = {"s8": 4, "s13": 2, "s3": 3}[source]
                 row.update(stop=float(r.stop_price),
-                           target=float(r.entry_price + 2 * (r.entry_price - r.stop_price)))
+                           target=float(r.entry_price + rr * (r.entry_price - r.stop_price)))
             else:
                 row.update(stop=np.nan, target=np.nan)
+            row["selection_score"] = float(getattr(r, "selection_score", abs(getattr(r, "dev_pct", 0))))
             candidates.append(row)
-        holdings.extend(candidates[-len(active):][:cap] if len(active) else [])
+        chosen = candidates[-len(active):] if len(active) else []
+        if priority == "natural_strength": chosen = sorted(chosen, key=lambda x: x["selection_score"], reverse=True)
+        holdings.extend(chosen[:cap])
     return pd.DataFrame(candidates), pd.DataFrame(holdings)
 
 
@@ -109,8 +120,9 @@ def chart(ticker: str, r: pd.Series, source: str, event_lookup: pd.DataFrame) ->
     exit_px = float(r.entry_price * (1 + r.return_pct / 100))
     refs = [float(f.Low.min()), float(f.High.max()), float(r.entry_price), exit_px]
     stop = target = trend = np.nan
-    if source == "s13":
-        stop = float(r.stop_price); target = float(r.entry_price + 2 * (r.entry_price-r.stop_price)); refs += [stop,target]
+    if source in ("s8", "s13", "s3"):
+        rr={"s8":4,"s13":2,"s3":3}[source]
+        stop = float(r.stop_price); target = float(r.entry_price + rr * (r.entry_price-r.stop_price)); refs += [stop,target]
     else:
         hit = event_lookup[(event_lookup.ticker == ticker) & (event_lookup.date == e0)
                            & (event_lookup.channel == "rmse")]
@@ -150,21 +162,22 @@ def build() -> None:
     data,_ = sources(); candidates, holdings = current_frames(data)
     event_lookup = pd.read_parquet(R / "events_1d_long_2010_2026.parquet")
     event_lookup["date"] = pd.to_datetime(event_lookup.date)
-    best = pd.read_csv(R / "fair_strategy_consensus_ranking.csv").set_index("strategy")
+    best = pd.read_csv(R / "max_cagr_strategy_ranking.csv").set_index("strategy")
     cards=[]; samples=[]; rng=random.Random(SEED)
-    for key,label,cap,source in BEST5:
+    for key,label,cap,source,priority in BEST5:
         b=best.loc[key]
-        cards.append(f'<div class="card"><b>합의 {int(b.consensus_rank)}위 · {escape(label)}</b><p>CAGR 중앙 {b.median_cagr_pct:.2f}% · 범위 {b.min_cagr_pct:.2f}~{b.max_cagr_pct:.2f}% · 최악 MDD {b.worst_mdd_pct:.2f}%</p><p>{escape(RULES[source])}</p></div>')
+        cards.append(f'<div class="card"><b>최대 CAGR {int(b.max_cagr_rank)}위 · {escape(label)}</b><p>{int(b.cap)}종목 · {"FIFO" if b.priority=="fifo" else "자연강도"} · CAGR {b.cagr_pct:.2f}% · MDD {b.max_dd_pct:.2f}%</p><p>{escape(RULES[source])}</p></div>')
         d=data[source]
         idxs=rng.sample(range(len(d)),min(20,len(d))); blocks=[]
         for n,i in enumerate(idxs,1):
             r=d.iloc[i]; exit_px=r.entry_price*(1+r.return_pct/100)
-            stop_txt=f'{r.stop_price:.2f}' if source=='s13' else '없음'
-            target_txt=f'{r.entry_price+2*(r.entry_price-r.stop_price):.2f}' if source=='s13' else '채널 복귀'
+            is_top=source in ('s8','s13','s3'); rr={'s8':4,'s13':2,'s3':3}.get(source)
+            stop_txt=f'{r.stop_price:.2f}' if is_top else '없음'
+            target_txt=f'{r.entry_price+rr*(r.entry_price-r.stop_price):.2f}' if is_top else '채널 복귀'
             blocks.append(f'<details><summary>{n}. {escape(r.ticker)} · {pd.Timestamp(r.entry_date).date()} · {r.return_pct:+.2f}% · {escape(r.exit_reason)}</summary><div class="meta"><span>진입 {r.entry_price:.2f}</span><span>손절 {stop_txt}</span><span>목표 {target_txt}</span><span>청산 {exit_px:.2f}</span></div>{chart(r.ticker,r,source,event_lookup)}</details>')
         samples.append(f'<h3>{escape(label)}</h3><div class="samples">{"".join(blocks)}</div>')
     head='<tr><th>전략</th><th>티커</th><th>진입일</th><th>진입</th><th>현재/말일</th><th>손절</th><th>목표/청산규칙</th><th>수익률</th></tr>'
-    html=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best5 전략 스크리닝과 매매 사례</title><style>{STYLE}</style></head><body><div class="wrap"><nav><a href="research-archive.html">과거 기록</a><a href="comprehensive-report.html">기존 종합보고서</a></nav><h1>전체 실험 공정 Best5 전략</h1><p class="muted">동일 검증기간 2010-01-01~2026-08-10 · 5/10종목 × FIFO/자연강도 네 조건 평균 순위 · 화면 기준일 2026-08-10</p><div class="note"><b>모의 스크리닝:</b> 실제 계좌 보유가 아닙니다. 데이터 말일에 아직 청산 조건이 확정되지 않은 후보이며, 화면 보유 목록은 각 전략의 대표 보유한도에서 FIFO를 적용한 스냅샷입니다. 고정 손절이 없는 하단 전략은 손절 칸을 ‘없음’으로 표시합니다.</div><h2>전략과 매매 규칙</h2><div class="cards">{''.join(cards)}</div><h2>전체 활성 스크리닝 후보</h2><div class="scroll"><table><thead>{head}</thead><tbody>{rows(candidates)}</tbody></table></div><h2>보유한도 적용 모의 보유 종목</h2><div class="scroll"><table><thead>{head}</thead><tbody>{rows(holdings)}</tbody></table></div><h2>과거 무작위 매매 차트 — 전략별 20개</h2><p class="muted">고정 seed={SEED}. S13은 손절·목표선을 표시합니다. 나머지는 고정 손절/목표가 없으며 초록 점선은 신호 당시 채널 중심 참고값, 검은 세로선은 실제 규칙 청산일입니다.</p>{''.join(samples)}</div></body></html>'''
+    html=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best5 전략 스크리닝과 매매 사례</title><style>{STYLE}</style></head><body><div class="wrap"><nav><a href="fair-strategy-ranking.html">전체 78개 최대 CAGR 순위</a><a href="research-archive.html">과거 기록</a></nav><h1>전체 실험 최대 CAGR Best5</h1><p class="muted">동일 검증기간 2010-01-01~2026-08-10 · 각 전략의 5/10종목×FIFO/자연강도 중 최대 CAGR · 화면 기준일 2026-08-10</p><div class="note"><b>모의 스크리닝:</b> 실제 계좌 보유가 아닙니다. 각 전략에서 최대 CAGR이 나온 보유 수와 선택법을 그대로 적용했습니다. 고정 손절이 없는 하단 전략은 손절 칸을 ‘없음’으로 표시합니다.</div><h2>전략과 최대 조건</h2><div class="cards">{''.join(cards)}</div><h2>전체 활성 스크리닝 후보</h2><div class="scroll"><table><thead>{head}</thead><tbody>{rows(candidates)}</tbody></table></div><h2>최대 조건 적용 모의 보유 종목</h2><div class="scroll"><table><thead>{head}</thead><tbody>{rows(holdings)}</tbody></table></div><h2>과거 무작위 매매 차트 — 전략별 20개</h2><p class="muted">고정 seed={SEED}. S8·S3·S13은 손절·목표선을 표시합니다. RMSE 하단 조합은 고정 손절/목표가 없으며 초록 점선은 신호 당시 채널 중심 참고값입니다.</p>{''.join(samples)}</div></body></html>'''
     REPORTS.mkdir(exist_ok=True)
     (REPORTS/"current_best5_dashboard.html").write_text(html,encoding="utf-8")
     candidates.to_csv(R/"best5_current_candidates.csv",index=False)
