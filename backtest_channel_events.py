@@ -63,7 +63,8 @@ def load_channel_events(events_path: Path = EVENTS_PATH, source: str = "channel"
 def get_price_history(ticker: str) -> pd.DataFrame | None:
     cfg = replace(BACKTEST_DATA_CONFIG, ticker=ticker)
     try:
-        return fetch_price_data_cached(cfg, max_age_hours=CACHE_MAX_AGE_HOURS)
+        df = fetch_price_data_cached(cfg, max_age_hours=CACHE_MAX_AGE_HOURS)
+        return df.dropna(subset=["Open", "High", "Low", "Close"])
     except Exception:
         return None
 
