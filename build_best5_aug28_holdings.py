@@ -49,7 +49,15 @@ def main():
  ts=top_rows(u.ticker.tolist()); rmse,tkfib=channels(); frames={'S8':ts['S8'],'S3':ts['S3'],'S13':ts['S13'],'RMSE2':rmse,'TKFIB':tkfib}
  holds=[]
  for code,label,cap in SPECS:
-  rows,_=replay(code,label,frames[code],cap,'natural_strength')
+  frame=frames[code].copy()
+  # 데이터 종료 때문에 평가만 끝난 포지션은 실제 청산이 아니다. 재생기가 종료일
+  # 신규 진입 전에 강제청산하지 않도록 가상 청산일을 다음 날로 미룬다.
+  if code in ('S8','S3','S13'):
+   still_open=(frame.exit_date.eq(END)&frame.exit_reason.eq('horizon'))
+  else:
+   still_open=frame.get('data_truncated',False).fillna(False) | frame.exit_reason.str.endswith('_data_end')
+  frame.loc[still_open,'exit_date']=END+pd.Timedelta(days=1)
+  rows,_=replay(code,label,frame,cap,'natural_strength')
   holds.extend(x for x in rows if x['open_at_end'])
  d=pd.DataFrame(holds); d['name']=d.ticker.map(lambda x:meta.get(x,{}).get('name','')); d['sector']=d.ticker.map(lambda x:meta.get(x,{}).get('sector',''))
  d=d.sort_values(['strategy_label','strength'],ascending=[True,False]); d.to_csv(R/'best5_six_month_natural_holdings_2026-08-31.csv',index=False,encoding='utf-8-sig')
