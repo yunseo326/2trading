@@ -75,8 +75,7 @@ CACHE_MAX_AGE_HOURS = 24 * 365  # build_events.py와 동일 — 캐시 키를 �
 
 def build_one(args: tuple) -> tuple[str, pd.DataFrame | None, str | None]:
     """종목 하나의 피처 시계열을 만든다. ProcessPoolExecutor에 넘기려고 최상위 함수로 둠."""
-    ticker, timeframe, earnings_dates, mcap = args
-    period = TF_SETTINGS[timeframe]["period"]
+    ticker, timeframe, earnings_dates, mcap, period = args
 
     try:
         data_cfg = replace(DATA_CONFIG, ticker=ticker, interval=timeframe, period=period)
@@ -135,6 +134,12 @@ def main() -> None:
     p.add_argument("--mcap-rest-every", type=int, default=0,
                    help="시가총액 조회 N종목마다 쉰다 (0=안 쉼)")
     p.add_argument("--mcap-rest-seconds", type=float, default=420.0)
+    p.add_argument("--price-period", default=None,
+                   help="가격 캐시 기간 키를 덮어씀(장기 비교는 max)")
+    p.add_argument("--out-suffix", default="",
+                   help="기존 피처를 보존할 결과 접미사")
+    p.add_argument("--skip-mcap", action="store_true",
+                   help="시가총액을 쓰지 않는 실험에서 외부 조회를 생략")
     args = p.parse_args()
 
     uni = load_sp500_universe(prefer_cache=True)
@@ -152,16 +157,17 @@ def main() -> None:
     )
 
     print("\n[2/3] 시가총액 조회 (참고용, 현재 시점 기준)")
-    mcap_map = load_market_caps(
+    mcap_map = ({t: None for t in tickers} if args.skip_mcap else load_market_caps(
         tickers, rest_every=args.mcap_rest_every, rest_seconds=args.mcap_rest_seconds,
-    )
+    ))
 
     print("\n[3/3] 종목별 피처 계산")
     t0 = time.time()
     all_frames: list[pd.DataFrame] = []
     failures: list[tuple[str, str]] = []
+    period = args.price_period or TF_SETTINGS[args.timeframe]["period"]
     payload = [
-        (t, args.timeframe, earnings_map.get(t, []), mcap_map.get(t))
+        (t, args.timeframe, earnings_map.get(t, []), mcap_map.get(t), period)
         for t in tickers
     ]
 
@@ -198,7 +204,8 @@ def main() -> None:
     df = df.sort_values(["ticker", "bar_idx"]).reset_index(drop=True)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out = RESULTS_DIR / f"features_{args.timeframe}.parquet"
+    suffix = f"_{args.out_suffix}" if args.out_suffix else ""
+    out = RESULTS_DIR / f"features_{args.timeframe}{suffix}.parquet"
     df.to_parquet(out, index=False)
 
     print(f"\n완료 ({(time.time()-t0)/60:.1f}분): {len(df):,}행 → {out}")

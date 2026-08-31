@@ -23,6 +23,7 @@ backtest_channel_events.py
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -44,7 +45,9 @@ HORIZON = 60
 ATR_LENGTH = TRENDLINES_CONFIG.length  # 14, backtest.py와 동일 관례
 ATR_TRAIL_MULT = 2.0
 CACHE_MAX_AGE_HOURS = 24 * 365  # build_events.py와 동일 - 캐시 사실상 무기한 재사용
-BACKTEST_DATA_CONFIG = replace(DATA_CONFIG, interval="1d", period="10y")
+BACKTEST_DATA_CONFIG = replace(
+    DATA_CONFIG, interval="1d", period=os.environ.get("TREND_TOOLS_PRICE_PERIOD", "10y")
+)
 
 
 # ─────────────────────────────────────────────────────────────

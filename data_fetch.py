@@ -8,6 +8,7 @@ ml_regression_trend.py, trendlines_with_breaks.py 양쪽에서 공유해서 사�
 from __future__ import annotations
 
 import time
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -15,7 +16,9 @@ import yfinance as yf
 
 from config import DataConfig, TIMEFRAME_PERIOD_MAP
 
-PRICE_CACHE_DIR = Path(__file__).parent / "cache" / "prices"
+PRICE_CACHE_DIR = Path(os.environ.get(
+    "TREND_TOOLS_PRICE_CACHE_DIR", Path(__file__).parent / "cache" / "prices"
+))
 
 
 def _clean_columns(df: pd.DataFrame) -> pd.DataFrame:
