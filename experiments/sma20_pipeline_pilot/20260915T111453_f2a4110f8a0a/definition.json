@@ -1,0 +1,27 @@
+{
+  "source_project": "2trading",
+  "source_family": "engine_validation",
+  "strategy_code": "SMA20_PILOT",
+  "strategy_name": "SMA20 pipeline pilot",
+  "version": "v1",
+  "experiment_id": "sma20_pipeline_pilot",
+  "stage": "BASELINE",
+  "hypothesis": "Close above trailing SMA20 yields same-close candidates without future prices",
+  "changes": "Technical baseline only; not RMSE2/S3/S8 migration or profitability selection",
+  "validation_plan": "Check independent SMA calculation, 5-session exits, open lots and slot rejection",
+  "required_lookback_sessions": 20,
+  "parameters": {
+    "entry": {
+      "feature": "sma_distance",
+      "op": "gt",
+      "value": 0
+    },
+    "rank_feature": "sma_distance",
+    "max_holding_sessions": 5,
+    "feature_max_age_sessions": 0
+  },
+  "backtest": {
+    "start_date": "2024-11-05",
+    "end_date": "2024-12-16"
+  }
+}

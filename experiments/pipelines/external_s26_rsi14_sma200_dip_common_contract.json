@@ -1,0 +1,20 @@
+{
+  "pipeline_id": "external_s26_rsi14_sma200_dip_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__S26_rsi14_sma200_dip__close_above_sma200",
+        "external_component__S26_rsi14_sma200_dip__rising_edge",
+        "external_component__S26_rsi14_sma200_dip__rsi14_below30"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_s26_rsi14_sma200_dip_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

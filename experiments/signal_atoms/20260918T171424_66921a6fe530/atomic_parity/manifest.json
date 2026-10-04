@@ -1,0 +1,9 @@
+{
+  "run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530",
+  "oracle_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530",
+  "strategies": 32,
+  "exact_matches": 32,
+  "strategy_scoped_components": 63,
+  "scope": "ENTRY_KEY_PARITY_NOT_EXIT_FILL_OR_RETURN_PARITY",
+  "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+}

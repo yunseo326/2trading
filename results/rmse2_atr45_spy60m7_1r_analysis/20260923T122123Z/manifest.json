@@ -1,0 +1,35 @@
+{
+  "contract": "RMSE2_ATR45_SPY60M7_1R_POSTHOC_FILTER_V1",
+  "run_id": "20260923T122123Z",
+  "status": "COMPLETED",
+  "created_at": "2026-09-23T12:21:24.139065+00:00",
+  "source_run_id": "20260922T124005_f7f0f168034c",
+  "scope": "SOURCE_1R_COMPLETED_EVENTS_POSTHOC_NOT_OOS_NOT_PORTFOLIO",
+  "definition": {
+    "atom": "channel_rmse_2_0_below_break",
+    "r_multiple": 1.0,
+    "atr14_pct_ge": 0.045,
+    "spy_return_60_le": -0.07,
+    "round_trip_cost_sensitivity": 0.002,
+    "holding_buckets": [
+      "1",
+      "2",
+      "3-5",
+      "6+"
+    ]
+  },
+  "input_hashes": {
+    "experiments\\atom_exit_posthoc_runs\\20260922T065123_48fe6ae5b6d1\\trades.parquet": "c655958d48847c643694f0b8ea9a5c8b5d04e14f2b94f0b06f45fd48afee19cd",
+    "experiments\\posthoc_all_universe_runs\\20260922T124005_f7f0f168034c\\atom_remaining_runs\\20260922T161628_ea904b366201\\trades.parquet": "01dd79cfa50136ef47ebefec04a0ce09bd9f37b9ae8f41b7dd85bb40fec2b3ed",
+    "experiments\\posthoc_all_universe_runs\\20260922T124005_f7f0f168034c\\manifest.json": "b558a1a5abf6ba46f4d62fa2ce88e7c79400f4b2d1c37a5c10e1afa52bdc66e7",
+    "tools\\analyze_rmse2_atr_spy_1r.py": "519bf7a6ee9c9418df8ff58b9ae0af7958ed969da6634b7ccf5307c692e22398"
+  },
+  "output_hashes": {
+    "overall_comparison.csv": "88bfe5445d7c0e378afe29c92e6e7ca48ec5118df17fd4ccf40a8a43b0336869",
+    "holding_session_comparison.csv": "e33db001490ace20d508846bdbbd00e23914413fb0968e7f15df7a04fce5ba11",
+    "yearly_comparison.csv": "14e7c7b80c745e180bccf66ed1970a6443a17b8f337ad878610cbab1e6ed9ff1",
+    "filtered_trades.parquet": "8e9b0454c0b29683d3bf6e6c5fe0e939af5bb1a25bca3b63255ed126672483c2",
+    "analysis_report.md": "8f21d3e01ae1fd7fcdbf53118b8f963556e2e03206b7a04d826cb2020f86d748",
+    "analysis_report.html": "29bfe73f0f04ff759e88c03fe5500408ff6090d0ad474dc24b97e9ea144cdf51"
+  }
+}

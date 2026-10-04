@@ -1,0 +1,30 @@
+{
+  "contract": "POSTHOC_ALL_UNIVERSE_V1",
+  "run_id": "20260922T095857_c1a0818840bc",
+  "status": "FAILED",
+  "created_at": "2026-09-22T09:58:57.460093+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\posthoc_all_universe_v1.json",
+  "strategy_base_run": "C:\\Users\\SAMSUNG\\2trading\\experiments\\strategy_exit_posthoc_runs\\20260922T012441_f649f7c5df91",
+  "atom_base_run": "C:\\Users\\SAMSUNG\\2trading\\experiments\\atom_exit_posthoc_runs\\20260922T065123_48fe6ae5b6d1",
+  "base_count": 167,
+  "remaining_count": 333,
+  "full_count": 500,
+  "input_hashes": {
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\posthoc_all_universe_v1.json": "4c41a5a986b653ea41d966a151edc2909ba14255461a33e06c1bf9d72d0f8822",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\posthoc_all_universe.py": "12b50988caabda24282062cccbdf60181847259e6377b7ae9e859aec77881252",
+    "C:\\Users\\SAMSUNG\\2trading\\run_posthoc_all_universe.ps1": "24aecfbf31123a9b62a84f2edbf3371162796d5c8b64034b046ce51ca393caea",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\strategy_exit_posthoc_runs\\20260922T012441_f649f7c5df91\\manifest.json": "88ee6e9ba79210a3a4a8ea4d403cedf5520de9ebfb89db1cd21d281f7d22bb8a",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\strategy_exit_posthoc_runs\\20260922T012441_f649f7c5df91\\selected_universe.csv": "319767ecb1e5168bcb23dcea8587a6a06bc19276ee71c02600f55c3281cc244b",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\atom_exit_posthoc_runs\\20260922T065123_48fe6ae5b6d1\\manifest.json": "fb4ac99f1277a305dcee5eafbdde755d73de821bb07c1395069ff108b2b80341",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\atom_exit_posthoc_runs\\20260922T065123_48fe6ae5b6d1\\selected_universe.csv": "319767ecb1e5168bcb23dcea8587a6a06bc19276ee71c02600f55c3281cc244b",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26"
+  },
+  "progress": {
+    "stage": "FAILED",
+    "strategy_child_run": null,
+    "atom_child_run": null,
+    "last_updated_at": "2026-09-22T10:27:31.325415+00:00"
+  },
+  "error": "KeyboardInterrupt: ",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\posthoc_all_universe.py\", line 362, in run_expansion\n    strategy_child=_run_complement(strategy_exit_posthoc,strategy_definition,strategy_def_path,run/\"strategy_remaining_runs\",remainder,strategy_base,strategy_child_id)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\posthoc_all_universe.py\", line 147, in _run_complement\n    child = module.run_analysis(definition_path, resume_id)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\strategy_exit_posthoc.py\", line 315, in run_analysis\n    trade_frame = _attach_benchmarks(trade_frame, benchmark_prices, selected_tickers)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\strategy_exit_posthoc.py\", line 148, in _attach_benchmarks\n    returns = pivot.loc[end, tickers] / pivot.loc[start, tickers] - 1.0\n                                        ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\indexing.py\", line 1200, in __getitem__\n    return self._getitem_tuple(key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\indexing.py\", line 1386, in _getitem_tuple\n    return self._getitem_lowerdim(tup)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\indexing.py\", line 1093, in _getitem_lowerdim\n    section = self._getitem_axis(key, axis=i)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\indexing.py\", line 1438, in _getitem_axis\n    return self._getitem_iterable(key, axis=axis)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\indexing.py\", line 1379, in _getitem_iterable\n    return self.obj._reindex_with_indexers(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\generic.py\", line 5535, in _reindex_with_indexers\n    new_data = new_data.reindex_indexer(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\internals\\managers.py\", line 860, in reindex_indexer\n    new_blocks = list(\n                 ^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\internals\\managers.py\", line 1037, in _slice_take_blocks_ax0\n    nb = blk.take_nd(taker, axis=0, new_mgr_locs=mgr_locs)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\internals\\blocks.py\", line 1015, in take_nd\n    new_values = algos.take_nd(\n                 ^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\array_algos\\take.py\", line 115, in take_nd\n    return _take_nd_ndarray(arr, indexer, axis, fill_value, allow_fill)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SAMSUNG\\2trading\\.runtime_pkgs\\pandas\\core\\array_algos\\take.py\", line 160, in _take_nd_ndarray\n    func(arr, indexer, out, fill_value)\nKeyboardInterrupt\n"
+}

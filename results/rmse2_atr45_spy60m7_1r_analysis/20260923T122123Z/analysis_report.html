@@ -1,0 +1,271 @@
+<!doctype html><meta charset='utf-8'><title>RMSE2 filter analysis</title><style>body{font-family:Arial,sans-serif;max-width:1100px;margin:40px auto;line-height:1.5}table{border-collapse:collapse}th,td{padding:7px 10px;border:1px solid #ccc}th{background:#17365d;color:white}code{background:#eee;padding:2px 4px}</style><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>cohort</th>
+      <th>count</th>
+      <th>mean_holding_sessions</th>
+      <th>mean_return</th>
+      <th>median_return</th>
+      <th>mean_holding_day_return</th>
+      <th>median_holding_day_return</th>
+      <th>positive_holding_day_rate</th>
+      <th>holding_day_return_over_1pct_rate</th>
+      <th>p10_holding_day_return</th>
+      <th>cvar10_holding_day_return</th>
+      <th>mean_net_return_cost_0_2pct</th>
+      <th>mean_net_holding_day_return_cost_0_2pct</th>
+      <th>p10_net_holding_day_return_cost_0_2pct</th>
+      <th>mean_mae</th>
+      <th>mean_mfe</th>
+      <th>mean_holding_day_universe_excess</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BASE</td>
+      <td>18026</td>
+      <td>4.532342</td>
+      <td>0.003634</td>
+      <td>0.013331</td>
+      <td>0.004153</td>
+      <td>0.004776</td>
+      <td>0.690614</td>
+      <td>0.321979</td>
+      <td>-0.018217</td>
+      <td>-0.040078</td>
+      <td>0.001628</td>
+      <td>0.003135</td>
+      <td>-0.018998</td>
+      <td>-0.030367</td>
+      <td>0.027794</td>
+      <td>0.002182</td>
+    </tr>
+    <tr>
+      <td>FILTERED</td>
+      <td>1143</td>
+      <td>4.312336</td>
+      <td>0.021806</td>
+      <td>0.037812</td>
+      <td>0.015823</td>
+      <td>0.013304</td>
+      <td>0.764654</td>
+      <td>0.564304</td>
+      <td>-0.038841</td>
+      <td>-0.073088</td>
+      <td>0.019765</td>
+      <td>0.014698</td>
+      <td>-0.039481</td>
+      <td>-0.053944</td>
+      <td>0.063563</td>
+      <td>0.005749</td>
+    </tr>
+  </tbody>
+</table><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>cohort</th>
+      <th>holding_bucket</th>
+      <th>count</th>
+      <th>mean_holding_sessions</th>
+      <th>mean_return</th>
+      <th>median_return</th>
+      <th>mean_holding_day_return</th>
+      <th>median_holding_day_return</th>
+      <th>positive_holding_day_rate</th>
+      <th>holding_day_return_over_1pct_rate</th>
+      <th>p10_holding_day_return</th>
+      <th>cvar10_holding_day_return</th>
+      <th>mean_net_return_cost_0_2pct</th>
+      <th>mean_net_holding_day_return_cost_0_2pct</th>
+      <th>p10_net_holding_day_return_cost_0_2pct</th>
+      <th>mean_mae</th>
+      <th>mean_mfe</th>
+      <th>mean_holding_day_universe_excess</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BASE</td>
+      <td>1 session</td>
+      <td>5792</td>
+      <td>1.000000</td>
+      <td>0.013611</td>
+      <td>0.014701</td>
+      <td>0.013611</td>
+      <td>0.014701</td>
+      <td>0.865849</td>
+      <td>0.654006</td>
+      <td>-0.026815</td>
+      <td>-0.058867</td>
+      <td>0.011586</td>
+      <td>0.011586</td>
+      <td>-0.028759</td>
+      <td>-0.009575</td>
+      <td>0.024100</td>
+      <td>0.007628</td>
+    </tr>
+    <tr>
+      <td>BASE</td>
+      <td>2 sessions</td>
+      <td>3086</td>
+      <td>2.000000</td>
+      <td>0.002599</td>
+      <td>0.013717</td>
+      <td>0.001054</td>
+      <td>0.006835</td>
+      <td>0.713545</td>
+      <td>0.364550</td>
+      <td>-0.029807</td>
+      <td>-0.045982</td>
+      <td>0.000596</td>
+      <td>0.000054</td>
+      <td>-0.030777</td>
+      <td>-0.029081</td>
+      <td>0.024255</td>
+      <td>0.000836</td>
+    </tr>
+    <tr>
+      <td>BASE</td>
+      <td>3-5 sessions</td>
+      <td>4614</td>
+      <td>3.781751</td>
+      <td>-0.003378</td>
+      <td>0.010670</td>
+      <td>-0.001204</td>
+      <td>0.002893</td>
+      <td>0.590811</td>
+      <td>0.167100</td>
+      <td>-0.019098</td>
+      <td>-0.028826</td>
+      <td>-0.005369</td>
+      <td>-0.001755</td>
+      <td>-0.019691</td>
+      <td>-0.040013</td>
+      <td>0.027239</td>
+      <td>-0.000838</td>
+    </tr>
+    <tr>
+      <td>BASE</td>
+      <td>6+ sessions</td>
+      <td>4534</td>
+      <td>11.532201</td>
+      <td>-0.001272</td>
+      <td>0.010612</td>
+      <td>-0.000370</td>
+      <td>0.000907</td>
+      <td>0.552713</td>
+      <td>0.026467</td>
+      <td>-0.007941</td>
+      <td>-0.012244</td>
+      <td>-0.003268</td>
+      <td>-0.000587</td>
+      <td>-0.008167</td>
+      <td>-0.047988</td>
+      <td>0.035487</td>
+      <td>-0.000784</td>
+    </tr>
+    <tr>
+      <td>FILTERED</td>
+      <td>1 session</td>
+      <td>437</td>
+      <td>1.000000</td>
+      <td>0.039007</td>
+      <td>0.041045</td>
+      <td>0.039007</td>
+      <td>0.041045</td>
+      <td>0.874142</td>
+      <td>0.844394</td>
+      <td>-0.025724</td>
+      <td>-0.092282</td>
+      <td>0.036931</td>
+      <td>0.036931</td>
+      <td>-0.027671</td>
+      <td>-0.012436</td>
+      <td>0.057944</td>
+      <td>0.016914</td>
+    </tr>
+    <tr>
+      <td>FILTERED</td>
+      <td>2 sessions</td>
+      <td>160</td>
+      <td>2.000000</td>
+      <td>0.010647</td>
+      <td>0.032076</td>
+      <td>0.004430</td>
+      <td>0.015911</td>
+      <td>0.762500</td>
+      <td>0.637500</td>
+      <td>-0.066583</td>
+      <td>-0.081150</td>
+      <td>0.008627</td>
+      <td>0.003426</td>
+      <td>-0.067516</td>
+      <td>-0.058203</td>
+      <td>0.055920</td>
+      <td>-0.000055</td>
+    </tr>
+    <tr>
+      <td>FILTERED</td>
+      <td>3-5 sessions</td>
+      <td>299</td>
+      <td>3.742475</td>
+      <td>0.006850</td>
+      <td>0.031591</td>
+      <td>0.000260</td>
+      <td>0.008072</td>
+      <td>0.685619</td>
+      <td>0.448161</td>
+      <td>-0.040709</td>
+      <td>-0.052058</td>
+      <td>0.004839</td>
+      <td>-0.000297</td>
+      <td>-0.041349</td>
+      <td>-0.078053</td>
+      <td>0.063175</td>
+      <td>-0.001283</td>
+    </tr>
+    <tr>
+      <td>FILTERED</td>
+      <td>6+ sessions</td>
+      <td>247</td>
+      <td>12.360324</td>
+      <td>0.016707</td>
+      <td>0.040560</td>
+      <td>0.001026</td>
+      <td>0.003830</td>
+      <td>0.668016</td>
+      <td>0.161943</td>
+      <td>-0.014663</td>
+      <td>-0.025569</td>
+      <td>0.014676</td>
+      <td>0.000818</td>
+      <td>-0.014919</td>
+      <td>-0.095438</td>
+      <td>0.078927</td>
+      <td>-0.001734</td>
+    </tr>
+  </tbody>
+</table><pre># RMSE2 하단 이탈 + ATR≥4.5% + SPY60≤-7% + 1R
+
+## 결론
+
+완료된 1R 사건 18,026건 중 1,143건이 필터를 통과했다. 
+평균 보유 세션당 수익률은 0.4153%에서 1.5823%로 +1.1671%p 변했다.
+
+## 보유기간별 차이
+
+| 보유기간 | 원본 건수 | 필터 건수 | 원본 평균/세션 | 필터 평균/세션 | 차이 | 비용후 필터 평균/세션 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 session | 5,792 | 437 | 1.3611% | 3.9007% | +2.5396%p | 3.6931% |
+| 2 sessions | 3,086 | 160 | 0.1054% | 0.4430% | +0.3375%p | 0.3426% |
+| 3-5 sessions | 4,614 | 299 | -0.1204% | 0.0260% | +0.1464%p | -0.0297% |
+| 6+ sessions | 4,534 | 247 | -0.0370% | 0.1026% | +0.1396%p | 0.0818% |
+
+## 해석 제한
+
+- 지정 소스 run의 완료 사건을 사후 필터링한 결과이며 독립 OOS가 아니다.
+- 사건은 포트폴리오 슬롯 제한 없이 서로 독립이다.
+- 원본 1R 계약의 ATR stop/target과 return-inside 청산을 그대로 사용했다.
+- 비용후 값은 편도 0.1%, 왕복 약 0.2%를 거래가격에 적용한 민감도다.
+- 필터는 신호일에 알려진 ATR14 비율과 SPY 60세션 과거수익률만 사용한다.
+</pre>

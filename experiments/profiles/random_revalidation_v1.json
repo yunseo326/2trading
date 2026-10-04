@@ -1,0 +1,32 @@
+{
+  "policy_id": "random_year_revalidation_v1",
+  "seed": 20260915,
+  "block_unit": "calendar_year",
+  "block_count": 3,
+  "classification": "IN_SAMPLE_RANDOM_REVALIDATION",
+  "independent_oos": false,
+  "research_start": "2015-01-01",
+  "research_end": "2025-12-31",
+  "selected_blocks": [
+    {
+      "block_id": "year_2016",
+      "start": "2016-01-01",
+      "end": "2016-12-31"
+    },
+    {
+      "block_id": "year_2024",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    {
+      "block_id": "year_2025",
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    }
+  ],
+  "sampling_rule": "Uniform years without replacement, sampled once before outcome inspection",
+  "execution_rule": "Independent run per block; warmup before start, flat initial book, open lots retained at end",
+  "comparison_rule": "Reuse the same blocks across all compared variants; do not redraw after poor results",
+  "training_rule": "Exploratory data overlap permitted by user; no independent OOS claim",
+  "future_validation": "Separate pre-2015 or post-2025 data after verifying prior exposure; not yet reserved"
+}

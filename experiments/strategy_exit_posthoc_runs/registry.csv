@@ -1,0 +1,5 @@
+run_id,status,strategy_count,universe_count,completed_units,expected_units,run_path
+20260922T010847_32d9c8f457a8,COMPLETED,3,12,9,9,C:\Users\SAMSUNG\2trading\experiments\strategy_exit_posthoc_runs\20260922T010847_32d9c8f457a8
+20260922T011317_422862a2fdf3,COMPLETED,3,12,9,9,C:\Users\SAMSUNG\2trading\experiments\strategy_exit_posthoc_runs\20260922T011317_422862a2fdf3
+20260922T011827_e918ca24efc5,COMPLETED,3,12,9,9,C:\Users\SAMSUNG\2trading\experiments\strategy_exit_posthoc_runs\20260922T011827_e918ca24efc5
+20260922T012441_f649f7c5df91,COMPLETED,28,167,84,84,C:\Users\SAMSUNG\2trading\experiments\strategy_exit_posthoc_runs\20260922T012441_f649f7c5df91

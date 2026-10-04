@@ -1,0 +1,21 @@
+{
+  "contract": "STRATEGY_EXIT_POSTHOC_V1",
+  "exit_registry": "experiments/profiles/strategy_exit_registry_v1.json",
+  "atom_universe_profile": "experiments/profiles/atom_universe_v1.json",
+  "output_root": "experiments/strategy_exit_posthoc_runs",
+  "start_date": "2015-01-01",
+  "end_date": "2025-12-31",
+  "universe_count": 12,
+  "universe_seed": 20260922,
+  "r_multiples": [1, 2, 3],
+  "seed": 20260922,
+  "minimum_candidate_count": 5,
+  "minimum_candidate_fraction": 0.05,
+  "model_max_rows": 250000,
+  "maximum_rules_per_unit": 250,
+  "strategies": [
+    "A1_volatility_breakout",
+    "C1_mean_reversion",
+    "S21_rsi2_sma200_connors_exit"
+  ]
+}

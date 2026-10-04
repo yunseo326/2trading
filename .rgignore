@@ -1,0 +1,20 @@
+# Generated data and rendered artifacts are intentionally excluded from broad
+# source searches. Use `rg --no-ignore ... results/` when a result file is the
+# explicit target of an investigation.
+.git/
+cache/
+results/
+reports/
+artifact/
+.tmp_trading_source/
+.runtime_pkgs/
+__pycache__/
+.pytest_cache/
+.pytest_*/
+tests/node_modules/
+node_modules/
+.publish/
+data/snapshots/
+history/*.zip
+experiments/**/code_snapshot.zip
+experiments/**/feature_evaluations.parquet

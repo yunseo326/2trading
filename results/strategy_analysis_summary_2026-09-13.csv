@@ -1,0 +1,10 @@
+﻿metric,value,note
+result_rows,401,Strategy-version result rows
+strategy_identifiers,46,"Canonical code, or strategy name when code is absent"
+single_version_strategies,37,One result row
+multi_version_families,9,Two or more tested versions
+mean_and_median_positive_versions,177,Descriptive central-edge screen
+positive_mean_nonpositive_median,224,Possible right-tail dependence
+top5_contribution_over_100pct,133,Bottom 95% sum detracts from total
+not_in_result_table,50,Current unresolved list
+excluded_by_user_scope,12,DCA / never-sell

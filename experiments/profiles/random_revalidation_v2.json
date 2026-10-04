@@ -1,0 +1,48 @@
+{
+  "policy_id": "random_month_revalidation_v2",
+  "supersedes": "random_year_revalidation_v1",
+  "seed": 20260915,
+  "research_start": "2015-01-01",
+  "research_end": "2025-12-31",
+  "block_unit": "consecutive_calendar_months_within_one_year",
+  "months_per_block": 6,
+  "duration_basis": "Six months is initial implementation default based on user example",
+  "block_count": 4,
+  "selected_blocks": [
+    {
+      "block_id": "2015_06_11",
+      "stratum_start": 2015,
+      "stratum_end": 2017,
+      "start": "2015-06-01",
+      "end": "2015-11-30"
+    },
+    {
+      "block_id": "2019_02_07",
+      "stratum_start": 2018,
+      "stratum_end": 2020,
+      "start": "2019-02-01",
+      "end": "2019-07-31"
+    },
+    {
+      "block_id": "2021_01_06",
+      "stratum_start": 2021,
+      "stratum_end": 2023,
+      "start": "2021-01-01",
+      "end": "2021-06-30"
+    },
+    {
+      "block_id": "2025_03_08",
+      "stratum_start": 2024,
+      "stratum_end": 2025,
+      "start": "2025-03-01",
+      "end": "2025-08-31"
+    }
+  ],
+  "classification": "IN_SAMPLE_RANDOM_REVALIDATION",
+  "independent_oos": false,
+  "sampling_rule": "Uniform feasible nonadjacent year tuples across three-year strata, then uniform start month",
+  "trailing_stratum_rule": "Include the final incomplete stratum",
+  "execution_rule": "Independent run per block; calendar bounds mapped to real sessions; warmup only before start; flat initial book; preserve open lots at end",
+  "comparison_rule": "Freeze blocks across variants; no outcome-driven resampling",
+  "future_validation": "Pre-2015 or post-2025 validation remains separate and requires prior-exposure review"
+}

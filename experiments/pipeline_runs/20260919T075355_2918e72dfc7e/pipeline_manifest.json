@@ -1,0 +1,56 @@
+{
+  "pipeline_id": "a1_bollinger_confirmation",
+  "pipeline_run_id": "20260919T075355_2918e72dfc7e",
+  "created_at": "2026-09-19T07:53:55.871022+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipelines\\a1_bollinger_confirmation.json",
+  "final_status": "COMPLETED",
+  "snapshot_id": "6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "reused_atom_run_ids": [
+    "20260918T171457_ba5c9a201918"
+  ],
+  "generated_atom_run_ids": [],
+  "effective_strategy_definition": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T075355_2918e72dfc7e\\effective_strategy_definition.json",
+  "backtest_run_id": "20260919T075401_218fe8fc3b9a",
+  "baseline_run_id": "20260919T035227_f06558e11141",
+  "analysis_outputs": [
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T075355_2918e72dfc7e\\analysis\\analysis_report.html",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T075355_2918e72dfc7e\\analysis\\analysis_summary.json",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T075355_2918e72dfc7e\\analysis\\comparison.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T075355_2918e72dfc7e\\analysis\\holding_analysis.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T075355_2918e72dfc7e\\analysis\\trade_analysis.csv"
+  ],
+  "stages": {
+    "snapshot": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T07:53:55.967879+00:00"
+    },
+    "atoms": {
+      "status": "REUSED",
+      "families": {
+        "basic": {
+          "status": "REUSED",
+          "run_id": "20260918T171457_ba5c9a201918",
+          "requested_atoms": [
+            "bollinger_lower_break",
+            "bollinger_upper_break",
+            "donchian20_breakout"
+          ]
+        }
+      },
+      "finished_at": "2026-09-19T07:54:01.808793+00:00"
+    },
+    "backtest": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T08:08:21.354582+00:00"
+    },
+    "analysis": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T08:08:21.886882+00:00"
+    }
+  },
+  "snapshot_manifest_sha256": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+  "strategy_name": "A1 Donchian20 AND Bollinger upper breakout — Bollinger lower/max-hold exit",
+  "backtest_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\a1_bollinger_confirmation_core\\20260919T075401_218fe8fc3b9a",
+  "comparison_status": "COMPARABLE",
+  "finished_at": "2026-09-19T08:08:21.886882+00:00"
+}

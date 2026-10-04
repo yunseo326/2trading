@@ -1,0 +1,8 @@
+﻿{
+    "mode":  "earnings-refresh",
+    "started_at":  "2026-10-04T12:02:08.3296793+09:00",
+    "finished_at":  "2026-10-04T12:11:20.7776674+09:00",
+    "success":  true,
+    "exit_code":  0,
+    "log_path":  "C:\\Users\\SAMSUNG\\2trading\\logs\\maintenance\\earnings_refresh_2026-10-04_12-02-08.log"
+}

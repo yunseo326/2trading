@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from analyze_feature_combinations import atom_mask
+from report_design import CSS, FONTS, dot
 
 
 ROOT = Path(__file__).parent
@@ -35,6 +36,7 @@ RULES = {
     "combo53": "RMSE×2 하단 신호 중 일목구름과 전환선·기준선 조건을 통과한 거래. 손절·청산은 하단 기준선과 동일.",
     "touch": "RMSE×1.5 하단 첫 접촉이며 이탈폭 10% 이하. 고정 손절 없음. 채널 복귀 또는 60봉에서 청산.",
 }
+FAMILY = {"s8": "돌파", "s3": "돌파", "s13": "돌파", "below2": "채널", "combo45": "채널", "combo53": "채널", "touch": "채널"}
 
 
 def load_price(ticker: str) -> pd.DataFrame | None:
@@ -91,7 +93,8 @@ def current_frames(data: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd.Data
         if "selection_score" not in active: active["selection_score"] = active.dev_pct.abs()
         for r in active.itertuples():
             last = float(getattr(r, "exit_price", r.entry_price * (1 + r.return_pct / 100)))
-            row = {"strategy": label, "ticker": r.ticker, "entry_date": r.entry_date,
+            row = {"strategy": label, "family": FAMILY.get(source, "채널"), "ticker": r.ticker,
+                   "entry_date": r.entry_date,
                    "entry": float(r.entry_price), "last": last,
                    "return_pct": float(r.return_pct), "exit_rule": "진행 중", "cap": cap}
             if source in ("s8", "s13", "s3"):
@@ -147,14 +150,21 @@ def chart(ticker: str, r: pd.Series, source: str, event_lookup: pd.DataFrame) ->
     return f'<svg viewBox="0 0 {w+45} {h}"><rect width="100%" height="100%" fill="var(--surface)"/>{"".join(body+lines)}{mark(r.entry_date,"#2563eb","진입")}{mark(r.exit_date,"#111827","청산")}</svg>'
 
 
-STYLE=""":root{--bg:#f6f8fb;--surface:#fff;--text:#172033;--muted:#64748b;--border:#dce2ea;--blue:#2563eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;line-height:1.55}.wrap{max-width:1180px;margin:auto;padding:32px 18px 80px}a{color:var(--blue)}nav{display:flex;gap:16px;margin-bottom:22px}h1{margin:0 0 6px}.muted{color:var(--muted)}.note,.card,details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}.note{border-color:#dfc56d;background:#fff8df}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.scroll{overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}.samples{display:grid;gap:12px}summary{cursor:pointer;font-weight:700}.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:8px}svg{width:100%;min-width:620px;margin-top:10px}@media(max-width:650px){.wrap{padding:20px 10px 60px}}"""
+PAGE_CSS = """
+.samples{display:grid;gap:12px}
+.samples details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.samples summary{cursor:pointer;font-weight:700}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:8px}
+.samples svg{width:100%;min-width:620px;margin-top:10px}
+"""
 
 
 def rows(df: pd.DataFrame) -> str:
     if df.empty: return '<tr><td colspan="9">해당 종목 없음</td></tr>'
     out=[]
     for r in df.itertuples():
-        out.append(f'<tr><td>{escape(r.strategy)}</td><td><b>{escape(r.ticker)}</b></td><td>{pd.Timestamp(r.entry_date).date()}</td><td>{r.entry:.2f}</td><td>{r.last:.2f}</td><td>{"–" if pd.isna(r.stop) else f"{r.stop:.2f}"}</td><td>{"채널복귀" if pd.isna(r.target) else f"{r.target:.2f}"}</td><td>{r.return_pct:+.2f}%</td></tr>')
+        fam = getattr(r, "family", "채널")
+        out.append(f'<tr><td class="labelcell">{dot(fam)}{escape(r.strategy)}</td><td><b>{escape(r.ticker)}</b></td><td>{pd.Timestamp(r.entry_date).date()}</td><td>{r.entry:.2f}</td><td>{r.last:.2f}</td><td>{"–" if pd.isna(r.stop) else f"{r.stop:.2f}"}</td><td>{"채널복귀" if pd.isna(r.target) else f"{r.target:.2f}"}</td><td>{r.return_pct:+.2f}%</td></tr>')
     return ''.join(out)
 
 
@@ -166,7 +176,7 @@ def build() -> None:
     cards=[]; samples=[]; rng=random.Random(SEED)
     for key,label,cap,source,priority in BEST5:
         b=best.loc[key]
-        cards.append(f'<div class="card"><b>최대 CAGR {int(b.max_cagr_rank)}위 · {escape(label)}</b><p>{int(b.cap)}종목 · {"FIFO" if b.priority=="fifo" else "자연강도"} · CAGR {b.cagr_pct:.2f}% · MDD {b.max_dd_pct:.2f}%</p><p>{escape(RULES[source])}</p></div>')
+        cards.append(f'<div class="card"><h3>{dot(FAMILY.get(source,"채널"))}최대 CAGR {int(b.max_cagr_rank)}위 · {escape(label)}</h3><p>{int(b.cap)}종목 · {"FIFO" if b.priority=="fifo" else "자연강도"} · CAGR {b.cagr_pct:.2f}% · MDD {b.max_dd_pct:.2f}%</p><p>{escape(RULES[source])}</p></div>')
         d=data[source]
         idxs=rng.sample(range(len(d)),min(20,len(d))); blocks=[]
         for n,i in enumerate(idxs,1):
@@ -177,10 +187,34 @@ def build() -> None:
             blocks.append(f'<details><summary>{n}. {escape(r.ticker)} · {pd.Timestamp(r.entry_date).date()} · {r.return_pct:+.2f}% · {escape(r.exit_reason)}</summary><div class="meta"><span>진입 {r.entry_price:.2f}</span><span>손절 {stop_txt}</span><span>목표 {target_txt}</span><span>청산 {exit_px:.2f}</span></div>{chart(r.ticker,r,source,event_lookup)}</details>')
         samples.append(f'<h3>{escape(label)}</h3><div class="samples">{"".join(blocks)}</div>')
     head='<tr><th>전략</th><th>티커</th><th>진입일</th><th>진입</th><th>현재/말일</th><th>손절</th><th>목표/청산규칙</th><th>수익률</th></tr>'
-    html=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best5 전략 스크리닝과 매매 사례</title><style>{STYLE}</style></head><body><div class="wrap"><nav><a href="fair-strategy-ranking.html">전체 78개 최대 CAGR 순위</a><a href="research-archive.html">과거 기록</a></nav><h1>전체 실험 최대 CAGR Best5</h1><p class="muted">동일 검증기간 2010-01-01~2026-08-10 · 각 전략의 5/10종목×FIFO/자연강도 중 최대 CAGR · 화면 기준일 2026-08-10</p><div class="note"><b>모의 스크리닝:</b> 실제 계좌 보유가 아닙니다. 각 전략에서 최대 CAGR이 나온 보유 수와 선택법을 그대로 적용했습니다. 고정 손절이 없는 하단 전략은 손절 칸을 ‘없음’으로 표시합니다.</div><h2>전략과 최대 조건</h2><div class="cards">{''.join(cards)}</div><h2>전체 활성 스크리닝 후보</h2><div class="scroll"><table><thead>{head}</thead><tbody>{rows(candidates)}</tbody></table></div><h2>최대 조건 적용 모의 보유 종목</h2><div class="scroll"><table><thead>{head}</thead><tbody>{rows(holdings)}</tbody></table></div><h2>과거 무작위 매매 차트 — 전략별 20개</h2><p class="muted">고정 seed={SEED}. S8·S3·S13은 손절·목표선을 표시합니다. RMSE 하단 조합은 고정 손절/목표가 없으며 초록 점선은 신호 당시 채널 중심 참고값입니다.</p>{''.join(samples)}</div></body></html>'''
+    nav = ('<nav class="top"><a href="best5-trade-journal.html">실제 체결 매매일지·6개월 보유</a>'
+           '<a href="best5-recommendation-manager.html">최근 7일 추천·보유 관리</a>'
+           '<a href="fair-strategy-ranking.html">전체 78개 최대 CAGR 순위</a>'
+           '<a href="research-archive.html">과거 기록</a></nav>')
+    html = (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Best5 전략 스크리닝과 매매 사례</title>'
+        + FONTS + '<style>' + CSS + PAGE_CSS + '</style></head><body>'
+        '<div class="page narrow"><main>'
+        + nav +
+        '<span class="eyebrow">Best5 · Live Screening</span>'
+        '<h1>전체 실험 최대 CAGR Best5</h1>'
+        '<p class="dek">동일 검증기간 2010-01-01~2026-08-10 · 각 전략의 5/10종목×FIFO/자연강도 중 최대 CAGR · '
+        '화면 기준일 2026-08-10</p>'
+        '<div class="note"><b>모의 스크리닝:</b> 실제 계좌 보유가 아닙니다. 각 전략에서 최대 CAGR이 나온 보유 수와 '
+        '선택법을 그대로 적용했습니다. 고정 손절이 없는 하단 전략은 손절 칸을 ‘없음’으로 표시합니다.</div>'
+        f'<h2>전략과 최대 조건</h2><div class="card-grid">{"".join(cards)}</div>'
+        f'<h2>전체 활성 스크리닝 후보</h2><div class="scroll"><table><thead>{head}</thead>'
+        f'<tbody>{rows(candidates)}</tbody></table></div>'
+        f'<h2>최대 조건 적용 모의 보유 종목</h2><div class="scroll"><table><thead>{head}</thead>'
+        f'<tbody>{rows(holdings)}</tbody></table></div>'
+        '<h2>과거 무작위 매매 차트 — 전략별 20개</h2>'
+        f'<p class="dek">고정 seed={SEED}. S8·S3·S13은 손절·목표선을 표시합니다. RMSE 하단 조합은 고정 손절/목표가 없으며 '
+        f'초록 점선은 신호 당시 채널 중심 참고값입니다.</p>{"".join(samples)}'
+        '</main></div></body></html>'
+    )
     REPORTS.mkdir(exist_ok=True)
-    html=html.replace('<nav><a href="fair-strategy-ranking.html">', '<nav><a href="best5-recommendation-manager.html">최근 7일 추천·보유 관리</a><a href="fair-strategy-ranking.html">')
-    html=html.replace('<nav><a href="best5-recommendation-manager.html">', '<nav><a href="best5-trade-journal.html">실제 체결 매매일지·6개월 보유</a><a href="best5-recommendation-manager.html">')
     (REPORTS/"current_best5_dashboard.html").write_text(html,encoding="utf-8")
     candidates.to_csv(R/"best5_current_candidates.csv",index=False)
     holdings.to_csv(R/"best5_current_holdings.csv",index=False)
@@ -189,8 +223,20 @@ def build() -> None:
 
 def archive() -> None:
     items=[("comprehensive-report.html","기존 종합 연구보고서"),("backtest-returns.html","초기 수익률 백테스트"),("combination-backtest.html","조합 체결 백테스트"),("feature-combinations.html","선행지표 조합"),("p1-p2-leading-indicators.html","P1·P2 선행지표"),("window-grid-robustness.html","채널 창 강건성"),("current-signals.html","기존 채널 스크리너 스냅샷")]
-    cards=''.join(f'<div class="card"><h3><a href="{u}">{escape(t)}</a></h3><p>연구 당시 결과와 가정을 수정하지 않고 보존합니다.</p></div>' for u,t in items)
-    h=f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>과거 연구 기록</title><style>{STYLE}</style></head><body><div class="wrap"><nav><a href="current-best5-dashboard.html">현재 Best5 조사</a></nav><h1>과거 연구 기록</h1><p class="muted">기존 페이지 원본을 보존한 아카이브입니다.</p><div class="cards">{cards}</div></div></body></html>'
+    cards=''.join(f'<a class="card" href="{u}"><h3>{escape(t)}</h3><p>연구 당시 결과와 가정을 수정하지 않고 보존합니다.</p></a>' for u,t in items)
+    h = (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>과거 연구 기록</title>'
+        + FONTS + '<style>' + CSS + '</style></head><body>'
+        '<div class="page narrow"><main>'
+        '<nav class="top"><a href="current-best5-dashboard.html">현재 Best5 조사</a></nav>'
+        '<span class="eyebrow">Best5 · Research Archive</span>'
+        '<h1>과거 연구 기록</h1>'
+        '<p class="dek">기존 페이지 원본을 보존한 아카이브입니다.</p>'
+        f'<div class="card-grid">{cards}</div>'
+        '</main></div></body></html>'
+    )
     (REPORTS/"research_archive.html").write_text(h,encoding="utf-8")
 
 

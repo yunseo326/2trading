@@ -1,0 +1,2688 @@
+{
+  "source_project": "2trading",
+  "source_family": "Causal residual, PCA and momentum panel atoms",
+  "strategy_code": "SR_REV_Blend5D20D_CORE",
+  "strategy_name": "SR_REV Blend5D20D — Core pipeline",
+  "version": "v1_close_fee002",
+  "experiment_id": "panel_sr_rev_blend5d20d_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Evaluate the frozen causal entry under the active Core snapshot, execution and cost contract",
+  "changes": "Exact frozen panel entry and score; documented state exit where available; fixed holding approximation for rebalance selections; no duplicate ticker; 10 positions; same-day close; 0.2% round-trip cost",
+  "validation_plan": "Resolve exact atoms, execute the frozen 2015-2025 Core snapshot, and compare trade and holding metrics with the explicit A1 baseline",
+  "required_lookback_sessions": 220,
+  "parameters": {
+    "entry": {
+      "atom": "sector_reversal_bottom10_blend5d20d"
+    },
+    "max_holding_sessions": 5,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false,
+    "rank_sign": 1,
+    "rank_atom": "sector_reversal_bottom10_blend5d20d"
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  },
+  "atom_inputs": [
+    {
+      "run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "atoms": [
+        "sector_reversal_bottom10_blend5d20d"
+      ],
+      "include_scores": true,
+      "signals_file": "signals.parquet",
+      "signals_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee",
+      "manifest_sha256": "3ca2e7bdbe9242b5489e3f124acee31de6dcc324a4bed546e64f5c5fff9d2939",
+      "selected_signal_rows": 27660,
+      "core_feature_rows": 55320
+    }
+  ],
+  "pipeline_run_id": "20260919T172902_3617bb4efd22",
+  "run_id": "20260919T172905_0f3a2d0cf6c2",
+  "created_at": "2026-09-19T17:29:05.357551+00:00",
+  "run_status": "COMPLETED",
+  "strategy_id": "2trading:Causal residual, PCA and momentum panel atoms:SR_REV_Blend5D20D_CORE",
+  "parameters_hash": "9c67a594937095703df71a2bcf12b53ee1a88c45c759bd19cb8a7f9f79719f8a",
+  "snapshot_id": "6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "snapshot_path": "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "input_files": {
+    "audit.json": "ea8da140577e5780483ccaf0f83ce1c982693aea53a14402a2f7c87fabdb0fd3",
+    "exceptions.csv": "9ddff6b3450ff58a3403a7246412fac77a75021162227c1aa9a5b7a9092b5c86",
+    "manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+    "prices.csv": "1bf823edfd282d616a97d8f0a1d7009295612532052ee177b2bd88e2470233a4",
+    "provenance.json": "681551d28b6787ac794fcddca3b0a33b736e622442648030593bb22493f0d3fb",
+    "readiness.json": "3db9ada57d2de747a185ddeed4f0fc06a7a4d65038226b14198a6cc7c87ab00c",
+    "securities.csv": "1e540e0221fe3ca8fa694456497feab49ff87f4dddba3bda07e1af52ac7d5ac3",
+    "sessions.csv": "01bec1482b152747f769a97e58befd895d8aa18d6ab64ecce88ca14eb8452fad"
+  },
+  "code_files": {
+    "src/trading_signals/__init__.py": "4303380dff44938f4f614b24a26c4ba35bb3f2e61c776fe972dd74d2063520b6",
+    "src/trading_signals/atoms.py": "d347391c2a89502d665dbffe714b78c7e3d641727faa763f7ace7e8f8db79c55",
+    "src/trading_signals/expanded_replay.py": "c7202514495a4e2b92ad5667777095dc8d82c0c764f92a8e7c3d411da4777c6f",
+    "src/trading_signals/external_atomic.py": "41df2fe778fee2726b151f2cd9edd071b8a1d60972f42805ad8f694dd1bbb703",
+    "src/trading_signals/external_atomic_audit.py": "ede650d6634473f8a0ff724267ba9af186d39a73b716dbae8821752e57ea54ef",
+    "src/trading_signals/external_atomic_replay.py": "b4bd47b83f75db688ba3878e9ce9e99038d8681f9fffaf9ada73d3c63405bf08",
+    "src/trading_signals/external_code_parity.py": "824d3561c17ff6006fa036e90858f8d3cf051b026b6048b5a83b04e7cb8a63f2",
+    "src/trading_signals/external_components.py": "b78a6000951007a7b9335292bb7844377090be298f2c7aeb38c55ab28e4effbd",
+    "src/trading_signals/legacy_parity.py": "3e486fd59f84b1b2bf7e6e9c5734f7782569e2b0520d25d5517c2d5b6243af19",
+    "src/trading_signals/panel_parity.py": "f03a68d846a1ae367c45776e24e35dc6f83896611b21ccd06ddc767362655453",
+    "src/trading_signals/panel_replay.py": "fc27843f91b794e3e87a0789272cc23638134a6bca389f5da62b404ce928bb45",
+    "src/trading_signals/primitives/__init__.py": "6f05204dd80d827604a318fd420d4393f2c0df995338407ce2b34cbc067e23b1",
+    "src/trading_signals/primitives/bollinger.py": "0d73ebc008920d8f6515b141bacd1ec35c265163b92a467b9e7dba41e7bf2e82",
+    "src/trading_signals/primitives/channel.py": "b35712345d01245bf4d874583aa244b32a22d08bdfde2d52ef71dc2fc2cca390",
+    "src/trading_signals/primitives/config.py": "d208ab105100d521559ae9a8ed742bb336f49f13ea1e2cf6cf8a2fcda79610f9",
+    "src/trading_signals/primitives/fundamentals.py": "06488cbf8c6444db7cb50e3504b3ebd2ef77283782dd8ddfad235609ebf7a772",
+    "src/trading_signals/primitives/labels.py": "54f01a2546c7c4fd492b49bbddd069da540fcc6a3bbb0aae30ac2db6480df130",
+    "src/trading_signals/primitives/legacy_audit.py": "292633094917fa11983794a4bbebbb5c272170e3a3c39e26dda78360ed35b5a2",
+    "src/trading_signals/primitives/pattern_events.py": "14fa41f154e0c2bc2015311fc4bc79c4562af18168df54d72c2c72952a906563",
+    "src/trading_signals/primitives/patterns.py": "8e1d60859bd2aa2f497e5689b2d5adef3d4b8599c7829821e0d6c81c209af9b6",
+    "src/trading_signals/primitives/regression.py": "121e52c38f679266ab116a045fcb708d2426e8ae0faf1e93b31f06112042a669",
+    "src/trading_signals/primitives/research.py": "47d53055d68559a126bd147b0c6a2af2d715c0a0e1523088166c38da310fe20c",
+    "src/trading_signals/primitives/technical.py": "f941b8e584e12511c1700369a5dafa6c16406237e269016347d3b653b5c27028",
+    "src/trading_signals/primitives/trendlines.py": "2f0552354480f629b8fda960387cddee3f04e1709f2a9af02632a345a023adc7",
+    "src/trading_signals/replay.py": "99235f225daee94f86cecc8e0d72818fc86f5505dd914a225ba91f9923f4c8b4",
+    "src/trading_signals/universe_bundle.py": "6e36fd3d899386cf38cff5bef671a7b7f14cc15f625a0ab03a9274dd8c64c413",
+    "src/trading_signals/vendor/__init__.py": "6d9914b5ececf6e57a8dddbcedf0029efa00a877441d0ec4ca6198a83fd4577d",
+    "src/trading_signals/vendor/external_price_strategies/__init__.py": "38d5e7b25f5b047fd8e2db7f9b729863299d6a5322e108bc7d292dd8047ea995",
+    "src/trading_signals/vendor/external_price_strategies/indicators.py": "48b048bb59d3022860454d7b31a799caafa35ae80ebe85bdbc2057ad1308f512",
+    "src/trading_signals/vendor/external_price_strategies/strategies.py": "0d73e70c448eccf57edb0dd12348077dcf48482d44ed7a678ec27b24ec3550f0",
+    "strategy_evaluation/__init__.py": "bd37b03f46ab2aee90fa65390374000e18f1dca7b91cd5fb147bb41542350861",
+    "strategy_evaluation/__main__.py": "3732672e8e955196c42ac1ab9a85f65ac9501fff4796a28d7625b0ac034412a9",
+    "strategy_evaluation/analysis.py": "923f045ccdadd54f3dce587084aff8a4f55578a1329a0c2d1e16f8bd88c8aeae",
+    "strategy_evaluation/atom_inputs.py": "037f8cb4b709b5e14b4cefdf3cf01ea3259edbe5e1f02279fecd53d0a8709e14",
+    "strategy_evaluation/catalog.py": "fbdc28723e49217a2e7badc129be60b95ed3f8c2b4852c8426640a90f4468d30",
+    "strategy_evaluation/combinations.py": "a58f377481050d9fec7255d86d394c5e5bb022d1ff65e640d2379b8d4bb65dce",
+    "strategy_evaluation/config.py": "6952e3b845336afc5d119089177452dafb4544503ee21be8e55ba0b1eddfcd7b",
+    "strategy_evaluation/data_provider.py": "ae63339473ecc58ca442baf42122ee07e2e3c801108dddcaed9b21a2074f1678",
+    "strategy_evaluation/documentation.py": "1ead920d30c669167ff950cea72e92eb951ae6c85347a984186edd4e517dfa1b",
+    "strategy_evaluation/engine.py": "cde30c2ed803aa2c1b404d69f4e80ee6920dabc014a41588830c38296fe4d0b5",
+    "strategy_evaluation/interfaces.py": "e3102c839899bc5c279a61d5b81ad3297df6e492e15593750384ad813bb9238f",
+    "strategy_evaluation/metrics.py": "fb43e9bd63323e8e3676705b65e42683029e472b091729de2d3112958cc9b845",
+    "strategy_evaluation/pilot_features.py": "38397784345b70e4815f12b6ed87175c8a9c1ee3ff0a74bba8dc8d66d44f7110",
+    "strategy_evaluation/pipeline.py": "22a6ed2210ddfbc4533760768a7068e2a18792facaf2f75341827193c4a0a4e6",
+    "strategy_evaluation/preflight.py": "8c495101d8f41741112408246ab4089f0224ce52f8c3b6b4016d64b2a08e37ac",
+    "strategy_evaluation/primary_data.py": "7851ec5f9cfec574d54b06f3fbb691940edbcf8ccf99ea00199660f9af38074d",
+    "strategy_evaluation/regime.py": "88effca837f0263e265754efee1fc7609555bdae6c96888dd1a2031dcccc2ae0",
+    "strategy_evaluation/snapshot.py": "18e4d5e91c024b934b1312d6e0d268e4e9610da6c71d1720c9716bcc302a07fa",
+    "strategy_evaluation/storage.py": "37cc25a2e78c440c2bf0fadec38c9ecd4ed519e3981ed27da5d8730e22a53f74",
+    "strategy_evaluation/strategy.py": "515a525040a5cb921ae575813db92cb1e0025a96379794a567d0454946da27b9",
+    "strategy_evaluation/trendbreak_adapter.py": "e9427ed11da1f811fb3e1ed50b6c95fb176e637e64504c4bc8dc23d0fef10bcb",
+    "strategy_evaluation/validation.py": "86bb34d3e8accd8544afab33e4a8c23fd3435e181e09a398dadeb00005a1d031"
+  },
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "pyarrow": "25.0.1"
+  },
+  "synthetic": false,
+  "data_manifest": {
+    "provider": "Yahoo Finance via yfinance 1.7.0",
+    "calendar_source": "NYSE",
+    "universe_name": "Current S&P 500",
+    "universe_as_of_date": "2026-09-15",
+    "universe_symbols": [
+      "MMM",
+      "AOS",
+      "ABT",
+      "ABBV",
+      "ACN",
+      "ADBE",
+      "AMD",
+      "AES",
+      "AFL",
+      "A",
+      "APD",
+      "ABNB",
+      "AKAM",
+      "ALB",
+      "ARE",
+      "ALGN",
+      "ALLE",
+      "LNT",
+      "ALL",
+      "GOOGL",
+      "GOOG",
+      "MO",
+      "AMZN",
+      "AMCR",
+      "AEE",
+      "AEP",
+      "AXP",
+      "AIG",
+      "AMT",
+      "AWK",
+      "AMP",
+      "AME",
+      "AMGN",
+      "APH",
+      "ADI",
+      "AON",
+      "APA",
+      "APO",
+      "AAPL",
+      "AMAT",
+      "APP",
+      "APTV",
+      "ACGL",
+      "ADM",
+      "ARES",
+      "ANET",
+      "AJG",
+      "AIZ",
+      "T",
+      "ATO",
+      "ADSK",
+      "ADP",
+      "AZO",
+      "AVY",
+      "AXON",
+      "BKR",
+      "BALL",
+      "BAC",
+      "BAX",
+      "BDX",
+      "BRK-B",
+      "BBY",
+      "TECH",
+      "BIIB",
+      "BLK",
+      "BX",
+      "XYZ",
+      "BNY",
+      "BA",
+      "BKNG",
+      "BSX",
+      "BMY",
+      "AVGO",
+      "BR",
+      "BRO",
+      "BF-B",
+      "BLDR",
+      "BG",
+      "BXP",
+      "CHRW",
+      "CDNS",
+      "CPT",
+      "COF",
+      "CAH",
+      "CCL",
+      "CARR",
+      "CVNA",
+      "CASY",
+      "CAT",
+      "CBOE",
+      "CBRE",
+      "CDW",
+      "COR",
+      "CNC",
+      "CNP",
+      "CF",
+      "CRL",
+      "SCHW",
+      "CHTR",
+      "CVX",
+      "CMG",
+      "CB",
+      "CHD",
+      "CIEN",
+      "CI",
+      "CINF",
+      "CTAS",
+      "CSCO",
+      "C",
+      "CFG",
+      "CLX",
+      "CME",
+      "CMS",
+      "KO",
+      "CTSH",
+      "COHR",
+      "COIN",
+      "CL",
+      "CMCSA",
+      "FIX",
+      "COP",
+      "ED",
+      "STZ",
+      "CEG",
+      "COO",
+      "CPRT",
+      "GLW",
+      "CPAY",
+      "CTVA",
+      "CSGP",
+      "COST",
+      "CRH",
+      "CRWD",
+      "CCI",
+      "CSX",
+      "CMI",
+      "CVS",
+      "DHR",
+      "DRI",
+      "DDOG",
+      "DVA",
+      "DECK",
+      "DE",
+      "DELL",
+      "DAL",
+      "DVN",
+      "DXCM",
+      "FANG",
+      "DLR",
+      "DG",
+      "DLTR",
+      "D",
+      "DPZ",
+      "DASH",
+      "DOV",
+      "DOW",
+      "DHI",
+      "DTE",
+      "DUK",
+      "DD",
+      "ETN",
+      "EBAY",
+      "ECHO",
+      "ECL",
+      "EIX",
+      "EW",
+      "ELV",
+      "EME",
+      "EMR",
+      "ETR",
+      "EOG",
+      "EQT",
+      "EFX",
+      "EQIX",
+      "ERIE",
+      "ESS",
+      "EL",
+      "EG",
+      "EVRG",
+      "ES",
+      "EXC",
+      "EXE",
+      "EXPE",
+      "EXPD",
+      "EXR",
+      "XOM",
+      "FFIV",
+      "FDS",
+      "FICO",
+      "FAST",
+      "FRT",
+      "FDX",
+      "FERG",
+      "FIS",
+      "FITB",
+      "FSLR",
+      "FE",
+      "FISV",
+      "FLEX",
+      "F",
+      "FTNT",
+      "FTV",
+      "FOXA",
+      "FOX",
+      "BEN",
+      "FCX",
+      "GRMN",
+      "IT",
+      "GE",
+      "GEHC",
+      "GEV",
+      "GEN",
+      "GNRC",
+      "GD",
+      "GIS",
+      "GM",
+      "GPC",
+      "GILD",
+      "GPN",
+      "GL",
+      "GDDY",
+      "GS",
+      "HAL",
+      "HIG",
+      "HAS",
+      "HCA",
+      "DOC",
+      "HSIC",
+      "HSY",
+      "HPE",
+      "HLT",
+      "HD",
+      "HON",
+      "HRL",
+      "HST",
+      "HWM",
+      "HPQ",
+      "HUM",
+      "HBAN",
+      "HII",
+      "IBM",
+      "IEX",
+      "IDXX",
+      "ITW",
+      "INCY",
+      "IR",
+      "PODD",
+      "INTC",
+      "IBKR",
+      "ICE",
+      "IFF",
+      "IP",
+      "INTU",
+      "ISRG",
+      "IVZ",
+      "INVH",
+      "IQV",
+      "IRM",
+      "JBHT",
+      "JBL",
+      "JKHY",
+      "J",
+      "JNJ",
+      "JCI",
+      "JPM",
+      "KVUE",
+      "KDP",
+      "KEY",
+      "KEYS",
+      "KMB",
+      "KIM",
+      "KMI",
+      "KKR",
+      "KLAC",
+      "KHC",
+      "KR",
+      "LHX",
+      "LH",
+      "LRCX",
+      "LVS",
+      "LDOS",
+      "LEN",
+      "LII",
+      "LLY",
+      "LIN",
+      "LYV",
+      "LMT",
+      "L",
+      "LOW",
+      "LULU",
+      "LITE",
+      "LYB",
+      "MTB",
+      "MPC",
+      "MAR",
+      "MRSH",
+      "MLM",
+      "MRVL",
+      "MAS",
+      "MA",
+      "MKC",
+      "MCD",
+      "MCK",
+      "MDT",
+      "MRK",
+      "META",
+      "MET",
+      "MTD",
+      "MGM",
+      "MCHP",
+      "MU",
+      "MSFT",
+      "MAA",
+      "MRNA",
+      "TAP",
+      "MDLZ",
+      "MPWR",
+      "MNST",
+      "MCO",
+      "MS",
+      "MOS",
+      "MSI",
+      "MSCI",
+      "NDAQ",
+      "NTAP",
+      "NFLX",
+      "NEM",
+      "NWSA",
+      "NWS",
+      "NEE",
+      "NKE",
+      "NI",
+      "NDSN",
+      "NSC",
+      "NTRS",
+      "NOC",
+      "NCLH",
+      "NRG",
+      "NUE",
+      "NVDA",
+      "NVR",
+      "NXPI",
+      "ORLY",
+      "OXY",
+      "ODFL",
+      "OMC",
+      "ON",
+      "OKE",
+      "ORCL",
+      "OTIS",
+      "PCAR",
+      "PKG",
+      "PLTR",
+      "PANW",
+      "PSKY",
+      "PH",
+      "PAYX",
+      "PYPL",
+      "PNR",
+      "PEP",
+      "PFE",
+      "PCG",
+      "PM",
+      "PSX",
+      "PNW",
+      "PNC",
+      "PPG",
+      "PPL",
+      "PFG",
+      "PG",
+      "PGR",
+      "PLD",
+      "PRU",
+      "PEG",
+      "PTC",
+      "PSA",
+      "PHM",
+      "PWR",
+      "QCOM",
+      "DGX",
+      "Q",
+      "RL",
+      "RJF",
+      "RDDT",
+      "RTX",
+      "O",
+      "REG",
+      "REGN",
+      "RF",
+      "RSG",
+      "RMD",
+      "RVTY",
+      "HOOD",
+      "ROK",
+      "ROL",
+      "ROP",
+      "ROST",
+      "RCL",
+      "SPGI",
+      "CRM",
+      "SNDK",
+      "SBAC",
+      "SLB",
+      "STX",
+      "SRE",
+      "NOW",
+      "SHW",
+      "SPG",
+      "SWKS",
+      "SJM",
+      "SW",
+      "SNA",
+      "SOLV",
+      "SO",
+      "LUV",
+      "SWK",
+      "SBUX",
+      "STT",
+      "STLD",
+      "STE",
+      "SYK",
+      "SMCI",
+      "SYF",
+      "SNPS",
+      "SYY",
+      "TMUS",
+      "TROW",
+      "TTWO",
+      "TPR",
+      "TRGP",
+      "TGT",
+      "TEL",
+      "TDY",
+      "TER",
+      "TSLA",
+      "TXN",
+      "TPL",
+      "TXT",
+      "TMO",
+      "TJX",
+      "TKO",
+      "TTD",
+      "TSCO",
+      "TT",
+      "TDG",
+      "TRV",
+      "TRMB",
+      "TFC",
+      "TYL",
+      "TSN",
+      "USB",
+      "UBER",
+      "UDR",
+      "ULTA",
+      "UNP",
+      "UAL",
+      "UPS",
+      "URI",
+      "UNH",
+      "UHS",
+      "VLO",
+      "VEEV",
+      "VTR",
+      "VLTO",
+      "VRSN",
+      "VRSK",
+      "VZ",
+      "VRTX",
+      "VRT",
+      "VTRS",
+      "VICI",
+      "V",
+      "VST",
+      "VMRK",
+      "VMC",
+      "WRB",
+      "GWW",
+      "WAB",
+      "WMT",
+      "DIS",
+      "WBD",
+      "WM",
+      "WAT",
+      "WEC",
+      "WFC",
+      "WELL",
+      "WST",
+      "WDC",
+      "WY",
+      "WSM",
+      "WMB",
+      "WTW",
+      "WDAY",
+      "WYNN",
+      "XEL",
+      "XYL",
+      "YUM",
+      "ZBRA",
+      "ZBH",
+      "ZTS"
+    ],
+    "price_basis": "RAW_AND_SPLIT_ONLY",
+    "synthetic": false,
+    "exceptions_file": "exceptions.csv",
+    "audit_file": "audit.json",
+    "parent_snapshot": "C:\\Users\\SAMSUNG\\2trading\\data\\snapshot_staging\\primary_sp500_20260916",
+    "whole_security_exclusions": [
+      "HUBB"
+    ]
+  },
+  "data_warnings": [
+    {
+      "ticker": "MMM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AOS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ABT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ABBV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ACN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ADBE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AES",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AFL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "A",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "APD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ABNB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AKAM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ALB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ARE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ALGN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ALLE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LNT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ALL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GOOGL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GOOG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMZN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMCR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AEE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AEP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AXP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AIG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AWK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AME",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMGN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "APH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ADI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AON",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "APA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "APO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AAPL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AMAT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "APP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "APTV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ACGL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ADM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ARES",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ANET",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AJG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AIZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "T",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ATO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ADSK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ADP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AZO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AVY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AXON",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BKR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BALL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BAC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BAX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BDX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BRK-B",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BBY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TECH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BIIB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BLK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "XYZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BNY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BKNG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BSX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BMY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "AVGO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BRO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BF-B",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BLDR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BXP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CHRW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CDNS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CPT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CAH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CCL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CARR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CVNA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CASY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CAT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CBOE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CBRE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CDW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CNC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CNP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CRL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SCHW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CHTR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CVX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CMG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CHD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CIEN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CINF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CTAS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CSCO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "C",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CFG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CLX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CME",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CMS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CTSH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COHR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COIN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CMCSA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FIX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ED",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "STZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CEG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CPRT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GLW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CPAY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CTVA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CSGP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "COST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CRH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CRWD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CCI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CSX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CMI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CVS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DHR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DRI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DDOG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DVA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DECK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DELL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DAL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DVN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DXCM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FANG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DLR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DLTR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "D",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DPZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DASH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DOV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DOW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DHI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DTE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DUK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ETN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EBAY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ECHO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ECL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EIX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ELV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EME",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EMR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ETR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EOG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EQT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EFX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EQIX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ERIE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ESS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EVRG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ES",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EXC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EXE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EXPE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EXPD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "EXR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "XOM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FFIV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FDS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FICO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FAST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FRT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FDX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FERG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FIS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FITB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FSLR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FISV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FLEX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "F",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FTNT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FTV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FOXA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FOX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "BEN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "FCX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GRMN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GEHC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GEV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GEN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GNRC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GIS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GPC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GILD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GPN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GDDY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HAL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HIG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HAS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HCA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DOC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HSIC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HSY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HPE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HLT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HON",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HRL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HWM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HPQ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HUM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HBAN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HII",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IBM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IEX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IDXX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ITW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "INCY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PODD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "INTC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IBKR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ICE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IFF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "INTU",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ISRG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IVZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "INVH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IQV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "IRM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "JBHT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "JBL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "JKHY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "J",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "JNJ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "JCI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "JPM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KVUE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KDP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KEY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KEYS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KMB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KIM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KMI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KKR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KLAC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KHC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "KR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LHX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LRCX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LVS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LDOS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LEN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LII",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LLY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LIN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LYV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LMT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "L",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LOW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LULU",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LITE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LYB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MTB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MPC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MAR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MRSH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MLM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MRVL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MAS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MKC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MCD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MCK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MDT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MRK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "META",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MET",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MTD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MGM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MCHP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MU",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MSFT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MAA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MRNA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TAP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MDLZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MPWR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MNST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MCO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MOS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MSI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "MSCI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NDAQ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NTAP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NFLX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NEM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NWSA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NWS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NEE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NKE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NDSN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NSC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NTRS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NOC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NCLH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NRG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NUE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NVDA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NVR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NXPI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ORLY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "OXY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ODFL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "OMC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ON",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "OKE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ORCL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "OTIS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PCAR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PKG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PLTR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PANW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PSKY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PAYX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PYPL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PNR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PEP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PFE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PCG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PSX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PNW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PNC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PPG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PPL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PFG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PGR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PLD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PRU",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PEG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PTC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PSA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PHM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "PWR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "QCOM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DGX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "Q",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RJF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RDDT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RTX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "O",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "REG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "REGN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RSG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RMD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RVTY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "HOOD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ROK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ROL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ROP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ROST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "RCL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SPGI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "CRM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SNDK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SBAC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SLB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "STX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SRE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "NOW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SHW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SPG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SWKS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SJM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SNA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SOLV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "LUV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SWK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SBUX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "STT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "STLD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "STE",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SYK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SMCI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SYF",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SNPS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SYY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TMUS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TROW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TTWO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TPR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TRGP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TGT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TEL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TDY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TER",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TSLA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TXN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TPL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TXT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TMO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TJX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TKO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TTD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TSCO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TDG",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TRV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TRMB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TFC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TYL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "TSN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "USB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UBER",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UDR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ULTA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UNP",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UAL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UPS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "URI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UNH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "UHS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VLO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VEEV",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VTR",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VLTO",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VRSN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VRSK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VZ",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VRTX",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VRT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VTRS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VICI",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "V",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VMRK",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "VMC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WRB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "GWW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WAB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WMT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "DIS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WBD",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WAT",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WEC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WFC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WELL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WST",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WDC",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WSM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WMB",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WTW",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WDAY",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "WYNN",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "XEL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "XYL",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "YUM",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ZBRA",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ZBH",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "ZTS",
+      "reason": "LISTING_DATE_INFERRED"
+    },
+    {
+      "ticker": "SPY",
+      "reason": "LISTING_DATE_INFERRED"
+    }
+  ],
+  "effective_backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "max_attempts": 3,
+    "market": "US Equities",
+    "timezone": "America/New_York",
+    "benchmark": "SPY",
+    "regime_required_lookback_sessions": 220,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002,
+    "spec_version": "Core Spec v6 (frozen)"
+  },
+  "required_warmup_sessions": 220,
+  "comparison_key": "cd7146f48df59baa0098f6f1fb2cd8526e1f6114ea31a9ca1578028c14bce8dc",
+  "output_files": {
+    "actual_trade_records.csv": "76939741a05bb612005ff68b9565d2b3edfa10545166d0d55e44455954734cb0",
+    "annual_metrics.csv": "7d5ec796bd181cc78de3b15c6647c27b9b10d585bac3d238206bbf402c58e814",
+    "code_snapshot.zip": "53f17b35d4777438192e7b2179780671b8ba1a3684a32e203eaa930f9112883b",
+    "daily_positions.csv": "918ed78ddced453d58046a40ffc3bf78e25f0a0b284c9c10914f46af38c75d2c",
+    "data_exceptions.csv": "9b0134186551956a29810273427a777b4e430fe9e9c7dc77db20290fa60224ca",
+    "definition.json": "ec90cc4bbb863f4fb51be9f0820aaa0c671c0543e1c39fd2285b87e7898b3878",
+    "engine_exceptions.csv": "1a4233873641cdfc6a1a68985073c553b732793225360815aaf2c63268978627",
+    "feature_evaluations.parquet": "4139c9cfec6123bf7d21cb6de63d327c9f9cf9862b487de87d8e2c85fcb26db2",
+    "fills.csv": "11408932e748e341dcd4876d5cd8c003b7ffa7112561d04324621c68a168bfbc",
+    "open_positions_at_end.csv": "26765da5a28ece03c7e9023f8d0e1393c186f63a4640d130c20df40751d9144d",
+    "preflight.json": "3db9ada57d2de747a185ddeed4f0fc06a7a4d65038226b14198a6cc7c87ab00c",
+    "regime_metrics.csv": "df593660b4c99cbf94f45f0e23412b98a71c94bddb6a1f8e0af189137dccfae1",
+    "rejected_entry_candidates.csv": "ec4b32576a65e8ac68541acf867be3b3da8e5fce938d52f1bc69119ba5ae0b1a",
+    "report.html": "d3cc3ba4b5afd9e61ed4b8d8040ef4ea2f043d63384cbaa32fd286b3895fe952",
+    "schema.json": "68e2357c787bd08b3a4c1cad68c19400db3e01e0c2996393e07ddc56e7bd2c1c",
+    "scorecard.csv": "b8605d2a9c800a5db09685c28fd1e10e9f40a348966f36530c9e67bf35f1417c",
+    "signal_journal.csv": "0f7e78834565c0b95ca0ffe8fbf9d25f2fd098fcc023a09bd8b36d0c65361722",
+    "signal_journal.parquet": "f2758aec843cbe0d983940dcdb861a796ca2d57eb822715c0c29dcd6c091938e",
+    "strategy_definition.md": "6bf10d8c2c734dc2c9ac0c18eef37d98a06a50a010105ba27b9b51b767ccf72e",
+    "trades.parquet": "de42593c4dc18c44adbc67fc039b372f788273fdc39fc9ce29ce4af0471a5949"
+  },
+  "finished_at": "2026-09-19T17:33:20.597882+00:00"
+}

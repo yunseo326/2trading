@@ -1,0 +1,56 @@
+{
+  "contract": "ATOM_POSTHOC_V2",
+  "catalog": "experiments/signal_atoms/20260918T174625_core_universe_bundle/atom_catalog.json",
+  "atom_universe_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_root": "experiments/signal_atoms",
+  "output_root": "experiments/atom_posthoc_v2_runs",
+  "start_date": "2015-01-01",
+  "end_date": "2025-12-31",
+  "horizons_sessions": [
+    1,
+    5,
+    20
+  ],
+  "seed": 20260920,
+  "minimum_candidate_count": 50,
+  "minimum_candidate_fraction": 0.05,
+  "bootstrap": {
+    "calendar_block_sessions": 20,
+    "resamples": 500,
+    "paired_baseline_candidate": true
+  },
+  "models": {
+    "ridge": {
+      "alpha": 1
+    },
+    "hist_gradient_boosting_regression": {
+      "max_iter": 100,
+      "early_stopping": false
+    },
+    "logistic_regression": {
+      "max_iter": 500
+    },
+    "hist_gradient_boosting_classification": {
+      "max_iter": 100,
+      "early_stopping": false
+    }
+  },
+  "model_max_rows": 250000,
+  "maximum_rules_per_unit": 250,
+  "atoms": [
+    "bollinger_upper_break",
+    "channel_rmse_2_0_below_break",
+    "rsi_bucket",
+    "support_level",
+    "quarter",
+    "trendbreak_up@signals.parquet",
+    "trendbreak_up@atom_features.parquet",
+    "external_component__S1_gap_and_go__rvol20_2x",
+    "external_component__S22_rsi_adx_ibs__rising_edge",
+    "sector_ols60_z60",
+    "sector_ols60_z60_below_neg2",
+    "sector_neutral_momentum_top10_12_1"
+  ],
+  "mapping_registry": "experiments/profiles/atom_posthoc_feature_map_v2.json",
+  "v1_baseline_run": "experiments/atom_posthoc_runs/20260920T091357_2fd3e121b5d4"
+}

@@ -219,7 +219,7 @@ def render_report(results: pd.DataFrame, metadata: dict) -> str:
         sections.append(f"""
         <section><h2>{label}</h2>
         <p>검증 기준선: 평균 <b>{base['mean_pct']:.2f}%</b>, 승률 <b>{base['win_rate_pct']:.1f}%</b>, n={base['n']:,}.</p>
-        <details><summary>훈련 구간에서 고정한 원자 조건</summary><ul>{atom_items}</ul></details>
+        <details class="guide"><summary>훈련 구간에서 고정한 원자 조건</summary><ul>{atom_items}</ul></details>
         <div class="scroll"><table><thead><tr><th>조합</th><th>훈련 n</th><th>훈련 개선%p</th><th>검증 n</th><th>검증 평균%</th><th>검증 개선%p</th><th>검증 승률%</th><th>개선 95% CI</th><th>판정</th></tr></thead><tbody>{rows}</tbody></table></div>
         </section>""")
     robust = results[results.oos_robust.fillna(False)]
@@ -234,14 +234,20 @@ def render_report(results: pd.DataFrame, metadata: dict) -> str:
         + (" · ".join(above_robust.combination.tolist()) if len(above_robust) else "통과 조합 없음")
         + "이 표본 밖에서도 기준선을 웃돌았다."
     )
-    return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선행지표 결합, 표본 밖에서도 통할까</title>
-<style>:root{{--bg:#fff;--fg:#171a1f;--muted:#626b76;--surface:#f5f7f9;--line:#d8dde4;--good:#e7f5eb;--accent:#1769d2}}@media(prefers-color-scheme:dark){{:root{{--bg:#101318;--fg:#e8ebef;--muted:#9ba5b2;--surface:#181d24;--line:#303842;--good:#15351f;--accent:#68a7ff}}}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,"Noto Sans KR",sans-serif}}main{{max-width:1180px;margin:auto;padding:44px 20px 72px}}h1{{font-size:30px;margin:.3em 0}}h2{{margin-top:42px;border-top:1px solid var(--line);padding-top:26px}}.sub,.note{{color:var(--muted)}}.callout{{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;min-width:1000px;font-size:13px}}th,td{{padding:9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}}th:first-child,td:first-child{{text-align:left}}tr.good{{background:var(--good)}}details{{margin:14px 0;background:var(--surface);padding:10px 14px;border-radius:8px}}a{{color:var(--accent)}}</style></head><body><main>
-<a href="../index.html">← 리포트 목록</a><h1>선행지표 결합, 표본 밖에서도 통할까</h1><p class="sub">P2/P3의 RSI·일목·계절성·수평 S/R·피보나치·이중패턴·실적거리 2개·3개 조합 검증</p>
-<div class="callout"><b>시간 분리 검증:</b> 중복 없는 RMSE×2.0 rolling 이벤트만 사용했다. 2016–2022년에 각 지표의 유리한 상태와 조합 순위를 정하고, 2023–2026년에는 조건을 고정했다. 총 {len(results)}개가 최소 표본 기준(train {MIN_TRAIN:,}, test {MIN_TEST:,})을 통과했고, 훈련 상위 조합 중 검증 개선 CI가 0보다 큰 조합은 {len(robust)}개다.</div>
+    from report_design import CSS, FONTS
+    return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선행지표 결합 표본 밖 검증</title>
+{FONTS}<style>{CSS}
+tr.good{{background:var(--warn-bg)}}
+</style></head><body><div class="page narrow"><main>
+<nav class="top"><a href="../index.html">리포트 목록</a></nav>
+<span class="eyebrow">Feature Combinations · OOS Validation</span>
+<h1>선행지표 결합, 표본 밖에서도 통할까</h1>
+<p class="dek">P2/P3의 RSI·일목·계절성·수평 S/R·피보나치·이중패턴·실적거리 2개·3개 조합 검증</p>
+<div class="note"><b>시간 분리 검증:</b> 중복 없는 RMSE×2.0 rolling 이벤트만 사용했다. 2016–2022년에 각 지표의 유리한 상태와 조합 순위를 정하고, 2023–2026년에는 조건을 고정했다. 총 {len(results)}개가 최소 표본 기준(train {MIN_TRAIN:,}, test {MIN_TEST:,})을 통과했고, 훈련 상위 조합 중 검증 개선 CI가 0보다 큰 조합은 {len(robust)}개다.</div>
 {''.join(sections)}
-<h2>결론</h2><div class="callout">{conclusion}</div>
+<h2>결론</h2><div class="note">{conclusion}</div>
 <h2>해석 주의</h2><ul><li>신뢰구간은 같은 종목의 반복 이벤트를 고려한 ticker-cluster bootstrap이다. 다만 서로 겹치는 60봉 보유기간의 시간 의존성까지 완전히 제거하지는 못한다.</li><li>거래비용·슬리피지·동시보유 제약 전의 60봉 전방수익률 분석이다.</li><li>현재 시가총액은 과거 시점 룩어헤드가 있어 주 분석에서 제외했다.</li><li>강조 행은 검증 개선 95% 부트스트랩 CI가 0을 넘은 경우다. 미래 성과를 보장하지 않는다.</li></ul>
-</main></body></html>"""
+</main></div></body></html>"""
 
 
 def main() -> None:

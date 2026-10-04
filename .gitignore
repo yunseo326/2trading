@@ -1,11 +1,13 @@
 # 가격/시총/유니버스 캐시 — data_fetch.py, market_cap.py, universe.py로 재생성 가능
 cache/
+.publish/
 
 # 파이썬 캐시
 __pycache__/
 *.pyc
 .pytest_cache/
 .runtime_pkgs/
+research_runtime/
 .tmp_trading_source/
 
 # node
@@ -44,3 +46,14 @@ results/channel_touch_pattern_skipped.csv
 results/top5_signal_flags.parquet
 results/top5_*_standalone_trades.csv
 results/extended_validation_random_runs.csv
+
+# 대용량 재생성 연구 산출물 — 작은 summary/selection 표는 계속 추적 가능
+results/*_daily_nav.csv
+results/*_trades.csv
+results/*_trade_paths.parquet
+results/*_holding_states.parquet
+results/*_candidates_enriched.parquet
+results/features_*.parquet
+results/price_context*.parquet
+results/catalog*_pool.parquet
+results/events_*.parquet

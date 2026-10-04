@@ -1,0 +1,13 @@
+# RMSE2 lower break — common 20-session Core contract
+
+가설: The RMSE2 lower-break entry atom can be compared with A1 under the same holding, capacity, execution and cost contract
+
+변경: Pipeline-managed RMSE2 entry; stored atom score ranking; maximum hold 20 sessions; no duplicate ticker; 10 positions; same-day close; 0.2% round-trip cost
+
+검증 계획: Reuse the exact frozen RMSE2 atom, execute the 2015-2025 Core snapshot, and compare trade and holding metrics with the explicit A1 baseline
+
+실행 설정 원본: definition.json / run_config.json
+
+신호일 종가 체결, 고정 2000달러 notional, 동일 티커 복수 lot 허용.
+rank_score 내림차순 → strategy tie-break → ticker → signal_id.
+왕복 수수료 0.2000% (진입/청산 균등 배분), 슬리피지 0, 장중 ATR 손절 없음, 배당 보정 제외, 신호 유효기간은 전략이 관리. SCREENING ONLY.

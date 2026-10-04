@@ -1,0 +1,55 @@
+{
+  "pipeline_id": "panel_sr_rmse2_ols120_core",
+  "pipeline_run_id": "20260919T163415_e2902976a782",
+  "created_at": "2026-09-19T16:34:15.763289+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipelines\\panel_sr_rmse2_ols120_core.json",
+  "final_status": "COMPLETED",
+  "snapshot_id": "6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "reused_atom_run_ids": [
+    "20260918T174531_3860fcd4a165"
+  ],
+  "generated_atom_run_ids": [],
+  "effective_strategy_definition": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T163415_e2902976a782\\effective_strategy_definition.json",
+  "backtest_run_id": "20260919T163419_4b90944811cb",
+  "baseline_run_id": "20260919T030758_64f162b3b012",
+  "analysis_outputs": [
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T163415_e2902976a782\\analysis\\analysis_report.html",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T163415_e2902976a782\\analysis\\analysis_summary.json",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T163415_e2902976a782\\analysis\\comparison.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T163415_e2902976a782\\analysis\\holding_analysis.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T163415_e2902976a782\\analysis\\trade_analysis.csv"
+  ],
+  "stages": {
+    "snapshot": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T16:34:15.830210+00:00"
+    },
+    "atoms": {
+      "status": "REUSED",
+      "families": {
+        "panel": {
+          "status": "REUSED",
+          "run_id": "20260918T174531_3860fcd4a165",
+          "requested_atoms": [
+            "sector_ols120_below_rmse2",
+            "sector_ols120_rmse2_lower_break"
+          ]
+        }
+      },
+      "finished_at": "2026-09-19T16:34:18.952788+00:00"
+    },
+    "backtest": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T16:39:19.970343+00:00"
+    },
+    "analysis": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T16:39:20.226707+00:00"
+    }
+  },
+  "snapshot_manifest_sha256": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+  "strategy_name": "SR_RMSE2 OLS120 — Core pipeline",
+  "backtest_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\panel_sr_rmse2_ols120_core\\20260919T163419_4b90944811cb",
+  "comparison_status": "COMPARABLE",
+  "finished_at": "2026-09-19T16:39:20.226707+00:00"
+}

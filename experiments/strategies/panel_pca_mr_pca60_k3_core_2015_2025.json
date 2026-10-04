@@ -1,0 +1,37 @@
+{
+  "source_project": "2trading",
+  "source_family": "Causal residual, PCA and momentum panel atoms",
+  "strategy_code": "PCA_MR_PCA60_K3_CORE",
+  "strategy_name": "PCA_MR PCA60_K3 — Core pipeline",
+  "version": "v1_close_fee002",
+  "experiment_id": "panel_pca_mr_pca60_k3_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Evaluate the frozen causal entry under the active Core snapshot, execution and cost contract",
+  "changes": "Exact frozen panel entry and score; documented state exit where available; fixed holding approximation for rebalance selections; no duplicate ticker; 10 positions; same-day close; 0.2% round-trip cost",
+  "validation_plan": "Resolve exact atoms, execute the frozen 2015-2025 Core snapshot, and compare trade and holding metrics with the explicit A1 baseline",
+  "required_lookback_sessions": 220,
+  "parameters": {
+    "entry": {
+      "atom": "pca60_k3_z60_below_neg2"
+    },
+    "max_holding_sessions": 60,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false,
+    "rank_sign": 1,
+    "exit": {
+      "feature": "wide::pca60_k3_z60",
+      "op": "ge",
+      "value": 0.0
+    },
+    "rank_atom": "pca60_k3_z60_below_neg2"
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  }
+}

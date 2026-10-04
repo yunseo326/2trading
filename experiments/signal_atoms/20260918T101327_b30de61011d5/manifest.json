@@ -1,0 +1,68 @@
+{
+  "experiment_id": "core_signal_atoms_current_universe",
+  "stage": "SIGNAL_COLLECTION",
+  "snapshot": "C:\\Users\\SAMSUNG\\2trading\\data\\snapshot_staging\\primary_sp500_20260916",
+  "snapshot_manifest_sha256": "e985a88c372a16f9b0c96d6472aa173ca66044fa13dec6ba88a2cddb3e67a879",
+  "universe_name": "Current S&P 500",
+  "universe_as_of_date": "2026-09-15",
+  "survivorship_bias": "CURRENT_CONSTITUENTS_REPLAYED_HISTORICALLY",
+  "start_date": "2015-01-01",
+  "end_date": "2025-12-31",
+  "atoms": [
+    "rmse2_lower_break",
+    "bollinger_lower_break",
+    "bollinger_upper_break",
+    "s8_volatility_breakout",
+    "s13_nr7_breakout",
+    "donchian20_breakout"
+  ],
+  "atom_versions": {
+    "rmse2_lower_break": "legacy_rmse2_entry_v3_atom_v1",
+    "bollinger_lower_break": "legacy_bollinger20_v1_atom_v1",
+    "bollinger_upper_break": "legacy_bollinger20_v1_atom_v1",
+    "s8_volatility_breakout": "legacy_s8_entry_atom_v1",
+    "s13_nr7_breakout": "legacy_s13_entry_atom_v1",
+    "donchian20_breakout": "legacy_a1_s3_shared_entry_atom_v1"
+  },
+  "parameters": {
+    "rmse2_lower_break": {
+      "window": 250,
+      "refit_every": 21,
+      "mult": 2.0,
+      "space": "log"
+    },
+    "bollinger_lower_break": {
+      "period": 20,
+      "mult": 2.0,
+      "space": "log"
+    },
+    "bollinger_upper_break": {
+      "period": 20,
+      "mult": 2.0,
+      "space": "log"
+    },
+    "s8_volatility_breakout": {
+      "k": 0.5,
+      "atr_period": 14
+    },
+    "s13_nr7_breakout": {
+      "range_window": 7,
+      "break_reference": "prior_high"
+    },
+    "donchian20_breakout": {
+      "lookback": 20,
+      "break_reference": "prior_high"
+    }
+  },
+  "combination_policy": "NONE_ATOMS_STORED_INDEPENDENTLY",
+  "execution_policy": "NONE_SIGNAL_ONLY",
+  "run_id": "20260918T101327_b30de61011d5",
+  "definition_hash": "b30de61011d582a88da7f8b76cf405a37a59b7665454b600dac4e388cf790eb2",
+  "created_at": "2026-09-18T10:19:47.815925+00:00",
+  "requested_tickers": 501,
+  "signal_rows": 554205,
+  "signal_tickers": 501,
+  "exception_rows": 2,
+  "parquet_status": "WRITTEN",
+  "workers": 8
+}

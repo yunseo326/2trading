@@ -1,0 +1,55 @@
+{
+  "pipeline_id": "rmse2_support_reentry_wait5_core",
+  "pipeline_run_id": "20260924T052234_a49328ff64de",
+  "created_at": "2026-09-24T05:22:34.266140+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipelines\\rmse2_support_reentry_wait5_core.json",
+  "final_status": "COMPLETED",
+  "snapshot_id": "6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "reused_atom_run_ids": [
+    "20260924T045849_4abc52e4fc33"
+  ],
+  "generated_atom_run_ids": [],
+  "effective_strategy_definition": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260924T052234_a49328ff64de\\effective_strategy_definition.json",
+  "backtest_run_id": "20260924T052247_6c1dd0971067",
+  "baseline_run_id": "20260923T075137_8b43dfe9bfa8",
+  "analysis_outputs": [
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260924T052234_a49328ff64de\\analysis\\analysis_report.html",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260924T052234_a49328ff64de\\analysis\\analysis_summary.json",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260924T052234_a49328ff64de\\analysis\\comparison.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260924T052234_a49328ff64de\\analysis\\holding_analysis.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260924T052234_a49328ff64de\\analysis\\trade_analysis.csv"
+  ],
+  "stages": {
+    "snapshot": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-24T05:22:34.799617+00:00"
+    },
+    "atoms": {
+      "status": "REUSED",
+      "families": {
+        "expanded": {
+          "status": "REUSED",
+          "run_id": "20260924T045849_4abc52e4fc33",
+          "requested_atoms": [
+            "channel_rmse_2_0_below_return_inside",
+            "rmse2_support_reentry_5d"
+          ]
+        }
+      },
+      "finished_at": "2026-09-24T05:22:46.979512+00:00"
+    },
+    "backtest": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-24T05:37:44.063754+00:00"
+    },
+    "analysis": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-24T05:37:44.917777+00:00"
+    }
+  },
+  "snapshot_manifest_sha256": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+  "strategy_name": "RMSE2 lower break then frozen-support reclaim within 5 sessions",
+  "backtest_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\rmse2_support_reentry_wait5_core\\20260924T052247_6c1dd0971067",
+  "comparison_status": "COMPARABLE",
+  "finished_at": "2026-09-24T05:37:44.917777+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "pipeline_id": "rmse2_support_reentry_wait20_core",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "rmse2_support_reentry_20d",
+        "channel_rmse_2_0_below_return_inside"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/rmse2_support_reentry_wait20_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260923T075137_8b43dfe9bfa8"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

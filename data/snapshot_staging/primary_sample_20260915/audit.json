@@ -1,0 +1,120 @@
+{
+  "calendar": {
+    "primary": "project NYSE holiday/early-close rules pinned to 2014-2025",
+    "alternates": [
+      "pandas_market_calendars:NYSE",
+      "exchange_calendars:XNYS"
+    ],
+    "session_count": 3018,
+    "session_date_symmetric_difference": [],
+    "early_close_symmetric_difference": [],
+    "library_parity_error": null,
+    "official_closed_anchor_failures": [],
+    "official_early_anchor_failures": [],
+    "early_close_dates": [
+      "2014-07-03",
+      "2014-11-28",
+      "2014-12-24",
+      "2015-11-27",
+      "2015-12-24",
+      "2016-11-25",
+      "2017-07-03",
+      "2017-11-24",
+      "2018-07-03",
+      "2018-11-23",
+      "2018-12-24",
+      "2019-07-03",
+      "2019-11-29",
+      "2019-12-24",
+      "2020-11-27",
+      "2020-12-24",
+      "2021-11-26",
+      "2022-11-25",
+      "2023-07-03",
+      "2023-11-24",
+      "2024-07-03",
+      "2024-11-29",
+      "2024-12-24",
+      "2025-07-03",
+      "2025-11-28",
+      "2025-12-24"
+    ],
+    "verified": true
+  },
+  "split_chains": [
+    {
+      "ticker": "AAPL",
+      "full_split_events": 5,
+      "in_range_split_events": 2,
+      "history_action_parity": true,
+      "split_chain": [
+        {
+          "date": "1987-06-16",
+          "ratio": 2.0
+        },
+        {
+          "date": "2000-06-21",
+          "ratio": 2.0
+        },
+        {
+          "date": "2005-02-28",
+          "ratio": 2.0
+        },
+        {
+          "date": "2014-06-09",
+          "ratio": 7.0
+        },
+        {
+          "date": "2020-08-31",
+          "ratio": 4.0
+        }
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "full_split_events": 2,
+      "in_range_split_events": 2,
+      "history_action_parity": true,
+      "split_chain": [
+        {
+          "date": "2020-08-31",
+          "ratio": 5.0
+        },
+        {
+          "date": "2022-08-25",
+          "ratio": 3.0
+        }
+      ]
+    }
+  ],
+  "nominal_price_anchors": [
+    {
+      "ticker": "AAPL",
+      "date": "2020-08-28",
+      "expected_nominal_close": 499.23,
+      "actual_nominal_close": 499.2300109863281,
+      "passed": true
+    },
+    {
+      "ticker": "TSLA",
+      "date": "2020-08-28",
+      "expected_nominal_close": 2213.4,
+      "actual_nominal_close": 2213.3999633789062,
+      "passed": true
+    }
+  ],
+  "accepted_symbols": [
+    "AAPL",
+    "TSLA"
+  ],
+  "exceptions": [
+    {
+      "ticker": "SPY",
+      "provider_ticker": "SPY",
+      "exception": "TypeError",
+      "details": "'>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'",
+      "action": "LEFT_AS_EXCEPTION_NO_ALIAS_OR_BACKFILL"
+    }
+  ],
+  "verified": false
+}

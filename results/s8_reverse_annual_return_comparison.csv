@@ -1,0 +1,180 @@
+﻿scope,year,config,method,return_pct,partial_year
+fixed_full_period_exploratory,2010,baseline,현행 S8 · ATR%·4R·60일·무교체,29.120056862063294,False
+fixed_full_period_exploratory,2011,baseline,현행 S8 · ATR%·4R·60일·무교체,-13.54752069947508,False
+fixed_full_period_exploratory,2012,baseline,현행 S8 · ATR%·4R·60일·무교체,44.69882132181026,False
+fixed_full_period_exploratory,2013,baseline,현행 S8 · ATR%·4R·60일·무교체,78.85200650638708,False
+fixed_full_period_exploratory,2014,baseline,현행 S8 · ATR%·4R·60일·무교체,36.66777017070759,False
+fixed_full_period_exploratory,2015,baseline,현행 S8 · ATR%·4R·60일·무교체,-30.755149441567696,False
+fixed_full_period_exploratory,2016,baseline,현행 S8 · ATR%·4R·60일·무교체,55.05683361292728,False
+fixed_full_period_exploratory,2017,baseline,현행 S8 · ATR%·4R·60일·무교체,24.90385160012889,False
+fixed_full_period_exploratory,2018,baseline,현행 S8 · ATR%·4R·60일·무교체,-2.8479743168292493,False
+fixed_full_period_exploratory,2019,baseline,현행 S8 · ATR%·4R·60일·무교체,56.671250344818034,False
+fixed_full_period_exploratory,2020,baseline,현행 S8 · ATR%·4R·60일·무교체,118.85931913783809,False
+fixed_full_period_exploratory,2021,baseline,현행 S8 · ATR%·4R·60일·무교체,26.542552574698973,False
+fixed_full_period_exploratory,2022,baseline,현행 S8 · ATR%·4R·60일·무교체,-40.69007985696237,False
+fixed_full_period_exploratory,2023,baseline,현행 S8 · ATR%·4R·60일·무교체,104.26441314058349,False
+fixed_full_period_exploratory,2024,baseline,현행 S8 · ATR%·4R·60일·무교체,34.37220998593564,False
+fixed_full_period_exploratory,2025,baseline,현행 S8 · ATR%·4R·60일·무교체,87.53733622399614,False
+fixed_full_period_exploratory,2026,baseline,현행 S8 · ATR%·4R·60일·무교체,31.00637304601528,True
+fixed_full_period_exploratory,2010,exit_3r_80d,고정 3R·80일,50.06594852433675,False
+fixed_full_period_exploratory,2011,exit_3r_80d,고정 3R·80일,-16.33432269066698,False
+fixed_full_period_exploratory,2012,exit_3r_80d,고정 3R·80일,50.759522875852944,False
+fixed_full_period_exploratory,2013,exit_3r_80d,고정 3R·80일,86.28433089064134,False
+fixed_full_period_exploratory,2014,exit_3r_80d,고정 3R·80일,31.113642297172973,False
+fixed_full_period_exploratory,2015,exit_3r_80d,고정 3R·80일,-7.608273108907948,False
+fixed_full_period_exploratory,2016,exit_3r_80d,고정 3R·80일,37.86002560766444,False
+fixed_full_period_exploratory,2017,exit_3r_80d,고정 3R·80일,50.76961576903292,False
+fixed_full_period_exploratory,2018,exit_3r_80d,고정 3R·80일,10.287779055012813,False
+fixed_full_period_exploratory,2019,exit_3r_80d,고정 3R·80일,50.11481753156284,False
+fixed_full_period_exploratory,2020,exit_3r_80d,고정 3R·80일,71.3940626445196,False
+fixed_full_period_exploratory,2021,exit_3r_80d,고정 3R·80일,7.738242251078931,False
+fixed_full_period_exploratory,2022,exit_3r_80d,고정 3R·80일,-26.8427310382628,False
+fixed_full_period_exploratory,2023,exit_3r_80d,고정 3R·80일,152.21023594488855,False
+fixed_full_period_exploratory,2024,exit_3r_80d,고정 3R·80일,69.6933248061386,False
+fixed_full_period_exploratory,2025,exit_3r_80d,고정 3R·80일,104.64134507068816,False
+fixed_full_period_exploratory,2026,exit_3r_80d,고정 3R·80일,56.30535678027175,True
+fixed_full_period_exploratory,2010,pool_3d_simple,후보 3일 유지·단순점수,32.82152212994802,False
+fixed_full_period_exploratory,2011,pool_3d_simple,후보 3일 유지·단순점수,-26.2555922468654,False
+fixed_full_period_exploratory,2012,pool_3d_simple,후보 3일 유지·단순점수,17.486481274593913,False
+fixed_full_period_exploratory,2013,pool_3d_simple,후보 3일 유지·단순점수,70.47313048918733,False
+fixed_full_period_exploratory,2014,pool_3d_simple,후보 3일 유지·단순점수,12.752769493510474,False
+fixed_full_period_exploratory,2015,pool_3d_simple,후보 3일 유지·단순점수,0.4097457855929853,False
+fixed_full_period_exploratory,2016,pool_3d_simple,후보 3일 유지·단순점수,30.42650987726947,False
+fixed_full_period_exploratory,2017,pool_3d_simple,후보 3일 유지·단순점수,44.0849380647778,False
+fixed_full_period_exploratory,2018,pool_3d_simple,후보 3일 유지·단순점수,8.426514766839599,False
+fixed_full_period_exploratory,2019,pool_3d_simple,후보 3일 유지·단순점수,12.825875694201194,False
+fixed_full_period_exploratory,2020,pool_3d_simple,후보 3일 유지·단순점수,47.00834633181608,False
+fixed_full_period_exploratory,2021,pool_3d_simple,후보 3일 유지·단순점수,15.658856024740045,False
+fixed_full_period_exploratory,2022,pool_3d_simple,후보 3일 유지·단순점수,-17.868461777129774,False
+fixed_full_period_exploratory,2023,pool_3d_simple,후보 3일 유지·단순점수,83.18587796307683,False
+fixed_full_period_exploratory,2024,pool_3d_simple,후보 3일 유지·단순점수,45.30224090005221,False
+fixed_full_period_exploratory,2025,pool_3d_simple,후보 3일 유지·단순점수,60.32021706533648,False
+fixed_full_period_exploratory,2026,pool_3d_simple,후보 3일 유지·단순점수,69.65803414528477,True
+fixed_full_period_exploratory,2010,rotate_pool3_h25,후보 3일·교체 25%p,52.1975797249638,False
+fixed_full_period_exploratory,2011,rotate_pool3_h25,후보 3일·교체 25%p,-15.600317113005858,False
+fixed_full_period_exploratory,2012,rotate_pool3_h25,후보 3일·교체 25%p,65.22094513267174,False
+fixed_full_period_exploratory,2013,rotate_pool3_h25,후보 3일·교체 25%p,70.13688160052902,False
+fixed_full_period_exploratory,2014,rotate_pool3_h25,후보 3일·교체 25%p,25.09599029322931,False
+fixed_full_period_exploratory,2015,rotate_pool3_h25,후보 3일·교체 25%p,-13.340616622428126,False
+fixed_full_period_exploratory,2016,rotate_pool3_h25,후보 3일·교체 25%p,82.99437385258067,False
+fixed_full_period_exploratory,2017,rotate_pool3_h25,후보 3일·교체 25%p,47.82858534194598,False
+fixed_full_period_exploratory,2018,rotate_pool3_h25,후보 3일·교체 25%p,21.534682028756613,False
+fixed_full_period_exploratory,2019,rotate_pool3_h25,후보 3일·교체 25%p,69.9466001771336,False
+fixed_full_period_exploratory,2020,rotate_pool3_h25,후보 3일·교체 25%p,135.331898268169,False
+fixed_full_period_exploratory,2021,rotate_pool3_h25,후보 3일·교체 25%p,41.46579891629472,False
+fixed_full_period_exploratory,2022,rotate_pool3_h25,후보 3일·교체 25%p,-59.5238747794068,False
+fixed_full_period_exploratory,2023,rotate_pool3_h25,후보 3일·교체 25%p,204.99136203379024,False
+fixed_full_period_exploratory,2024,rotate_pool3_h25,후보 3일·교체 25%p,24.451513634876363,False
+fixed_full_period_exploratory,2025,rotate_pool3_h25,후보 3일·교체 25%p,138.33408543021432,False
+fixed_full_period_exploratory,2026,rotate_pool3_h25,후보 3일·교체 25%p,64.14649213997818,True
+fixed_full_period_exploratory,2010,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,18.77147845857754,False
+fixed_full_period_exploratory,2011,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,-12.81824341296569,False
+fixed_full_period_exploratory,2012,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,44.388104074985726,False
+fixed_full_period_exploratory,2013,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,68.93712477792857,False
+fixed_full_period_exploratory,2014,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,-13.310441352997138,False
+fixed_full_period_exploratory,2015,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,-6.976253259353838,False
+fixed_full_period_exploratory,2016,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,42.52910163233008,False
+fixed_full_period_exploratory,2017,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,17.321509191227523,False
+fixed_full_period_exploratory,2018,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,-21.189706563633248,False
+fixed_full_period_exploratory,2019,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,49.875430159317744,False
+fixed_full_period_exploratory,2020,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,75.41239699715257,False
+fixed_full_period_exploratory,2021,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,28.16337806862648,False
+fixed_full_period_exploratory,2022,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,-33.292525122943985,False
+fixed_full_period_exploratory,2023,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,118.58555561040104,False
+fixed_full_period_exploratory,2024,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,56.41661998249226,False
+fixed_full_period_exploratory,2025,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,60.00097692259816,False
+fixed_full_period_exploratory,2026,state_atr10_down20_next_open_refill,ATR10 -20%·다음 시가 청산,78.23703978052158,True
+fixed_full_period_exploratory,2010,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,32.39284682467935,False
+fixed_full_period_exploratory,2011,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,-10.724670843099949,False
+fixed_full_period_exploratory,2012,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,47.04740158195837,False
+fixed_full_period_exploratory,2013,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,57.720832791272045,False
+fixed_full_period_exploratory,2014,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,28.808447372730672,False
+fixed_full_period_exploratory,2015,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,-6.1538708663049775,False
+fixed_full_period_exploratory,2016,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,20.97441153999715,False
+fixed_full_period_exploratory,2017,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,34.49969677222566,False
+fixed_full_period_exploratory,2018,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,2.728216697831587,False
+fixed_full_period_exploratory,2019,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,35.545341916957376,False
+fixed_full_period_exploratory,2020,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,108.6995764181129,False
+fixed_full_period_exploratory,2021,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,20.55749934165849,False
+fixed_full_period_exploratory,2022,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,-40.539314051922645,False
+fixed_full_period_exploratory,2023,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,104.6850900628498,False
+fixed_full_period_exploratory,2024,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,46.50577402007103,False
+fixed_full_period_exploratory,2025,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,54.62670952873867,False
+fixed_full_period_exploratory,2026,state_atr_ema_next_open_refill,ATR+EMA·다음 시가 청산,61.99168723999653,True
+expanding_oos,2016,wf_baseline,OOS 기준선,55.50631074339887,False
+expanding_oos,2017,wf_baseline,OOS 기준선,12.079331437166442,False
+expanding_oos,2018,wf_baseline,OOS 기준선,8.48136784697977,False
+expanding_oos,2019,wf_baseline,OOS 기준선,32.64958011277961,False
+expanding_oos,2020,wf_baseline,OOS 기준선,70.2912490766357,False
+expanding_oos,2021,wf_baseline,OOS 기준선,21.748868166824998,False
+expanding_oos,2022,wf_baseline,OOS 기준선,-17.59346750910611,False
+expanding_oos,2023,wf_baseline,OOS 기준선,128.9011788669456,False
+expanding_oos,2024,wf_baseline,OOS 기준선,37.998313165586374,False
+expanding_oos,2025,wf_baseline,OOS 기준선,66.14961757773415,False
+expanding_oos,2026,wf_baseline,OOS 기준선,43.199528738203455,True
+expanding_oos,2016,wf_exit,OOS 목표·기간 조정,38.27845766986082,False
+expanding_oos,2017,wf_exit,OOS 목표·기간 조정,10.596064184341468,False
+expanding_oos,2018,wf_exit,OOS 목표·기간 조정,7.757853529691294,False
+expanding_oos,2019,wf_exit,OOS 목표·기간 조정,51.89175592390003,False
+expanding_oos,2020,wf_exit,OOS 목표·기간 조정,71.79730038565782,False
+expanding_oos,2021,wf_exit,OOS 목표·기간 조정,39.684281774547394,False
+expanding_oos,2022,wf_exit,OOS 목표·기간 조정,-9.251378695935298,False
+expanding_oos,2023,wf_exit,OOS 목표·기간 조정,182.80248629366292,False
+expanding_oos,2024,wf_exit,OOS 목표·기간 조정,29.031919420452688,False
+expanding_oos,2025,wf_exit,OOS 목표·기간 조정,53.27891407079797,False
+expanding_oos,2026,wf_exit,OOS 목표·기간 조정,47.905380261011764,True
+expanding_oos,2016,wf_selection,OOS 후보선정,21.670464350650853,False
+expanding_oos,2017,wf_selection,OOS 후보선정,26.240293852193552,False
+expanding_oos,2018,wf_selection,OOS 후보선정,12.039046297168476,False
+expanding_oos,2019,wf_selection,OOS 후보선정,38.004545816276725,False
+expanding_oos,2020,wf_selection,OOS 후보선정,67.24360328246162,False
+expanding_oos,2021,wf_selection,OOS 후보선정,10.846421678516949,False
+expanding_oos,2022,wf_selection,OOS 후보선정,-24.366014418102743,False
+expanding_oos,2023,wf_selection,OOS 후보선정,244.03191606702995,False
+expanding_oos,2024,wf_selection,OOS 후보선정,60.12212902427165,False
+expanding_oos,2025,wf_selection,OOS 후보선정,123.6033446890532,False
+expanding_oos,2026,wf_selection,OOS 후보선정,15.806525142261396,True
+expanding_oos,2016,wf_state,OOS 상태청산,31.45123646270531,False
+expanding_oos,2017,wf_state,OOS 상태청산,24.384906887456758,False
+expanding_oos,2018,wf_state,OOS 상태청산,-2.2590535045502236,False
+expanding_oos,2019,wf_state,OOS 상태청산,33.53312080769899,False
+expanding_oos,2020,wf_state,OOS 상태청산,55.52251966991324,False
+expanding_oos,2021,wf_state,OOS 상태청산,20.750603623172825,False
+expanding_oos,2022,wf_state,OOS 상태청산,-10.097425690523709,False
+expanding_oos,2023,wf_state,OOS 상태청산,55.6481178719278,False
+expanding_oos,2024,wf_state,OOS 상태청산,72.08660339482522,False
+expanding_oos,2025,wf_state,OOS 상태청산,60.82862453341258,False
+expanding_oos,2026,wf_state,OOS 상태청산,57.265710842312934,True
+expanding_oos,2016,wf_combined,OOS 단순결합,18.987712156781498,False
+expanding_oos,2017,wf_combined,OOS 단순결합,23.381501089203315,False
+expanding_oos,2018,wf_combined,OOS 단순결합,-0.4876849751885626,False
+expanding_oos,2019,wf_combined,OOS 단순결합,11.972099308086914,False
+expanding_oos,2020,wf_combined,OOS 단순결합,53.36447234613946,False
+expanding_oos,2021,wf_combined,OOS 단순결합,11.764723959701652,False
+expanding_oos,2022,wf_combined,OOS 단순결합,-31.67703689042186,False
+expanding_oos,2023,wf_combined,OOS 단순결합,115.71198988334959,False
+expanding_oos,2024,wf_combined,OOS 단순결합,85.50425911064849,False
+expanding_oos,2025,wf_combined,OOS 단순결합,133.75902089051942,False
+expanding_oos,2026,wf_combined,OOS 단순결합,33.288311145163064,True
+expanding_oos,2016,wf_ridge_combined,OOS Ridge 결합,65.26955178634688,False
+expanding_oos,2017,wf_ridge_combined,OOS Ridge 결합,18.05722523388664,False
+expanding_oos,2018,wf_ridge_combined,OOS Ridge 결합,-4.039677007965581,False
+expanding_oos,2019,wf_ridge_combined,OOS Ridge 결합,59.7282340586536,False
+expanding_oos,2020,wf_ridge_combined,OOS Ridge 결합,63.04477622770055,False
+expanding_oos,2021,wf_ridge_combined,OOS Ridge 결합,31.220735310151948,False
+expanding_oos,2022,wf_ridge_combined,OOS Ridge 결합,-42.1102367367496,False
+expanding_oos,2023,wf_ridge_combined,OOS Ridge 결합,193.8395079392697,False
+expanding_oos,2024,wf_ridge_combined,OOS Ridge 결합,50.010009551323975,False
+expanding_oos,2025,wf_ridge_combined,OOS Ridge 결합,110.78542402927849,False
+expanding_oos,2026,wf_ridge_combined,OOS Ridge 결합,26.922660668501443,True
+expanding_oos,2016,wf_hist_combined,OOS 비선형 결합,35.831951811962035,False
+expanding_oos,2017,wf_hist_combined,OOS 비선형 결합,15.083490216253548,False
+expanding_oos,2018,wf_hist_combined,OOS 비선형 결합,-6.740298878467977,False
+expanding_oos,2019,wf_hist_combined,OOS 비선형 결합,40.11689897716848,False
+expanding_oos,2020,wf_hist_combined,OOS 비선형 결합,52.518397884880756,False
+expanding_oos,2021,wf_hist_combined,OOS 비선형 결합,42.37095451522885,False
+expanding_oos,2022,wf_hist_combined,OOS 비선형 결합,-53.44037736199682,False
+expanding_oos,2023,wf_hist_combined,OOS 비선형 결합,123.24651635395547,False
+expanding_oos,2024,wf_hist_combined,OOS 비선형 결합,36.463795115815365,False
+expanding_oos,2025,wf_hist_combined,OOS 비선형 결합,117.23678019946738,False
+expanding_oos,2026,wf_hist_combined,OOS 비선형 결합,4.594365553833901,True

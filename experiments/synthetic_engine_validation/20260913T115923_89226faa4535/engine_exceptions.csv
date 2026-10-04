@@ -1,0 +1,1 @@
+date,ticker,signal_id,position_id,exception_type,details,action_taken,source_project,source_family,strategy_code,strategy_name,version,experiment_id,run_id,comparison_key,synthetic

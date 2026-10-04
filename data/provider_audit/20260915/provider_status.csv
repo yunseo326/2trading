@@ -1,0 +1,6 @@
+provider,status,reason,evidence
+Legacy Yahoo cache,BLOCKED_PRICE_CONTRACT,Adjusted OHLCV lacks raw and split history,data_fetch.py
+Yahoo new sample,VERIFIED_PRIMARY_PINNED,AAPL and TSLA split anchors plus SPY passed; current S&P 500 extraction produced 1451980 eligible rows for 501 symbols including SPY with FDXF HONA HUBB preserved as whole-security exceptions,data/snapshots/6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f/audit.json
+Alpha Vantage,BLOCKED_FREE_SCOPE,Full daily history and adjusted daily endpoint premium per official docs,https://www.alphavantage.co/documentation/
+Twelve Data,BLOCKED_ACCESS_VERIFICATION,Free endpoint entitlements and full history not sample-verified,https://twelvedata.com/fundamentals
+NYSE calendar,VERIFIED_2014_2025,3018 sessions including warmup matched pandas_market_calendars NYSE and exchange_calendars XNYS for dates and early closes; official closure and early-close anchors passed,data/snapshot_staging/primary_sample_20260915/audit.json

@@ -1,0 +1,85 @@
+ticker,date,category,strategy,version
+NVDA,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+MSFT,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+NVDA,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+MSFT,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+NVDA,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+MSFT,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+NVDA,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+MSFT,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+NVDA,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+MSFT,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+NVDA,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+MSFT,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,5D
+,2026-09-03,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,5D
+,2026-09-04,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,5D
+,2026-09-08,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,5D
+,2026-09-09,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,5D
+,2026-09-10,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,5D
+,2026-09-11,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,5D
+AAPL,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+MSFT,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+AAPL,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+MSFT,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+AAPL,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+MSFT,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+AAPL,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+MSFT,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+AAPL,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+MSFT,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+AAPL,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+MSFT,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,20D
+,2026-09-03,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,20D
+,2026-09-04,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,20D
+,2026-09-08,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,20D
+,2026-09-09,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,20D
+,2026-09-10,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,20D
+,2026-09-11,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,20D
+NVDA,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+AAPL,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-08-19,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+NVDA,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+AAPL,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-08-20,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+NVDA,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+AAPL,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-08-21,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+AAPL,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+NVDA,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-08-24,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+AAPL,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+NVDA,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-08-25,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+AAPL,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+NVDA,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-08-26,MISSING_EXECUTION_BAR,Sector Residual Reversal Ranking,Blend5D20D
+,2026-09-03,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,Blend5D20D
+,2026-09-04,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,Blend5D20D
+,2026-09-08,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,Blend5D20D
+,2026-09-09,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,Blend5D20D
+,2026-09-10,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,Blend5D20D
+,2026-09-11,OPEN_AT_DATA_END,Sector Residual Reversal Ranking,Blend5D20D
+MSFT,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM63
+AAPL,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM63
+NVDA,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM63
+,2026-08-31,OPEN_AT_DATA_END,Short Cross-sectional Momentum,MOM63
+MSFT,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM21
+AAPL,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM21
+NVDA,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM21
+,2026-08-31,OPEN_AT_DATA_END,Short Cross-sectional Momentum,MOM21
+AAPL,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM126
+MSFT,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM126
+NVDA,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM126
+,2026-08-31,OPEN_AT_DATA_END,Short Cross-sectional Momentum,MOM126

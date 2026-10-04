@@ -1,0 +1,19 @@
+{
+  "pipeline_id": "panel_sr_rmse2_ols60_core",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "panel",
+      "atoms": [
+        "sector_ols60_below_rmse2",
+        "sector_ols60_rmse2_lower_break"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/panel_sr_rmse2_ols60_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

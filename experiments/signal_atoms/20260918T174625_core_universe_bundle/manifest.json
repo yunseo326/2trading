@@ -1,0 +1,117 @@
+{
+  "profile": {
+    "profile_version": "CORE_ATOM_UNIVERSE_V1",
+    "snapshot": "data/snapshots/6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+    "snapshot_manifest_sha256": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+    "expected_tickers": 500,
+    "start_date": "2015-01-01",
+    "end_date": "2025-12-31",
+    "availability": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "survivorship_bias": "CURRENT_CONSTITUENTS_REPLAYED_HISTORICALLY",
+    "exception_policy": "NO_ALIAS_BACKFILL_OR_PRICE_REPAIR",
+    "historical_501_runs": "PRESERVED_AUDIT_ONLY_NOT_CORE_DEFAULT",
+    "panel_factor_contract": "AUXILIARY_LEGACY_AUTO_ADJUSTED_ETF_CACHE_HASHED_SEPARATELY"
+  },
+  "profile_sha256": "5099dc9a7d0b7a52366e9e2059f9762064789b683dd026b8647a0ca1c60f0f4a",
+  "runs": {
+    "basic": {
+      "run_id": "20260918T171457_ba5c9a201918",
+      "files": {
+        "manifest.json": "30c6655c1ecc3dc3ccb1cf13c5b7160c81bb710a628593991d9c18d7f32a3ac9",
+        "signals.parquet": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+      },
+      "signal_rows": 553071,
+      "signal_tickers": 500,
+      "exceptions": 3,
+      "factor_hashes": {}
+    },
+    "expanded": {
+      "run_id": "20260918T171424_66921a6fe530",
+      "files": {
+        "manifest.json": "95fd127cc1072c4e33007d7463ab885be1413caf40e70eb2abe1f9a5ec0821f4",
+        "signals.parquet": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23",
+        "atom_features.parquet": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a",
+        "external_atom_features.parquet": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+      },
+      "signal_rows": 1569718,
+      "signal_tickers": 500,
+      "exceptions": 3,
+      "factor_hashes": {},
+      "saved_component_parity": {
+        "run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530",
+        "oracle_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530",
+        "strategies": 32,
+        "exact_matches": 32,
+        "strategy_scoped_components": 63,
+        "scope": "ENTRY_KEY_PARITY_NOT_EXIT_FILL_OR_RETURN_PARITY",
+        "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+      }
+    },
+    "panel": {
+      "run_id": "20260918T174531_3860fcd4a165",
+      "files": {
+        "manifest.json": "3ca2e7bdbe9242b5489e3f124acee31de6dcc324a4bed546e64f5c5fff9d2939",
+        "signals.parquet": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee",
+        "panel_atom_features.parquet": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+      },
+      "signal_rows": 278509,
+      "signal_tickers": 500,
+      "exceptions": 3,
+      "factor_hashes": {
+        "SPY": "0b03e7c6b23ac1cf0adf3328ac2e9b49a169bb9541260a1c3d106769c99e80e4",
+        "XLC": "6ee6438749a0a94bc259f509a1c21e556aefd598a4ef19da041299d39298e5d5",
+        "XLY": "a93b697e5bfed842356be1fd962f238e86c4e64e60020c64034e833e49ee375d",
+        "XLP": "b9063a082a1ae08399575dd4cd3b3c7c1d730b5c49ed7c18c2c20a9536f65cbe",
+        "XLE": "9755ee99bf17231b59da7dbd0a68b5fed3dd6063940059ecc839bc54584814a7",
+        "XLF": "c78dee50fe5a07b0d5a02f795953db4fdda50103abca52d86bf2152c5878b1df",
+        "XLV": "254fb7a4f1c2aa6082459b7d1f922dcb05140b6cddb9605ddc4ce26d3b58585a",
+        "XLI": "52f791eeb040176ae9c4b064ddcdac4cf49d9ab5f1d019673f834975c3c9e3ae",
+        "XLK": "1690486ae13bc697c77002245776ca22242ac6fc4070f6a7e0062738a64343d0",
+        "XLB": "9a388ecdabf0006f623dbe271e2317056d4b782f297b10fe51fea31c470dad6c",
+        "XLRE": "ea8d3ec4d68cf947be54334c3144afea736aa6d18d037d8d7d37d0abd14e876f",
+        "XLU": "a7c99d48bbe6ab1fb3a33bf451bac61bee999b7d7b42f25d56c3ec22a65b7093"
+      }
+    }
+  },
+  "snapshot_file_hashes": {
+    "manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+    "sessions.csv": "01bec1482b152747f769a97e58befd895d8aa18d6ab64ecce88ca14eb8452fad",
+    "prices.csv": "1bf823edfd282d616a97d8f0a1d7009295612532052ee177b2bd88e2470233a4"
+  },
+  "code_hashes": {
+    "src/trading_signals/__init__.py": "4303380dff44938f4f614b24a26c4ba35bb3f2e61c776fe972dd74d2063520b6",
+    "src/trading_signals/atoms.py": "d347391c2a89502d665dbffe714b78c7e3d641727faa763f7ace7e8f8db79c55",
+    "src/trading_signals/expanded_replay.py": "c7202514495a4e2b92ad5667777095dc8d82c0c764f92a8e7c3d411da4777c6f",
+    "src/trading_signals/external_atomic.py": "41df2fe778fee2726b151f2cd9edd071b8a1d60972f42805ad8f694dd1bbb703",
+    "src/trading_signals/external_atomic_audit.py": "ede650d6634473f8a0ff724267ba9af186d39a73b716dbae8821752e57ea54ef",
+    "src/trading_signals/external_atomic_replay.py": "b4bd47b83f75db688ba3878e9ce9e99038d8681f9fffaf9ada73d3c63405bf08",
+    "src/trading_signals/external_code_parity.py": "824d3561c17ff6006fa036e90858f8d3cf051b026b6048b5a83b04e7cb8a63f2",
+    "src/trading_signals/external_components.py": "b78a6000951007a7b9335292bb7844377090be298f2c7aeb38c55ab28e4effbd",
+    "src/trading_signals/legacy_parity.py": "3e486fd59f84b1b2bf7e6e9c5734f7782569e2b0520d25d5517c2d5b6243af19",
+    "src/trading_signals/panel_parity.py": "f03a68d846a1ae367c45776e24e35dc6f83896611b21ccd06ddc767362655453",
+    "src/trading_signals/panel_replay.py": "fc27843f91b794e3e87a0789272cc23638134a6bca389f5da62b404ce928bb45",
+    "src/trading_signals/primitives/__init__.py": "6f05204dd80d827604a318fd420d4393f2c0df995338407ce2b34cbc067e23b1",
+    "src/trading_signals/primitives/bollinger.py": "0d73ebc008920d8f6515b141bacd1ec35c265163b92a467b9e7dba41e7bf2e82",
+    "src/trading_signals/primitives/channel.py": "b35712345d01245bf4d874583aa244b32a22d08bdfde2d52ef71dc2fc2cca390",
+    "src/trading_signals/primitives/config.py": "d208ab105100d521559ae9a8ed742bb336f49f13ea1e2cf6cf8a2fcda79610f9",
+    "src/trading_signals/primitives/fundamentals.py": "06488cbf8c6444db7cb50e3504b3ebd2ef77283782dd8ddfad235609ebf7a772",
+    "src/trading_signals/primitives/labels.py": "54f01a2546c7c4fd492b49bbddd069da540fcc6a3bbb0aae30ac2db6480df130",
+    "src/trading_signals/primitives/legacy_audit.py": "292633094917fa11983794a4bbebbb5c272170e3a3c39e26dda78360ed35b5a2",
+    "src/trading_signals/primitives/pattern_events.py": "14fa41f154e0c2bc2015311fc4bc79c4562af18168df54d72c2c72952a906563",
+    "src/trading_signals/primitives/patterns.py": "8e1d60859bd2aa2f497e5689b2d5adef3d4b8599c7829821e0d6c81c209af9b6",
+    "src/trading_signals/primitives/regression.py": "121e52c38f679266ab116a045fcb708d2426e8ae0faf1e93b31f06112042a669",
+    "src/trading_signals/primitives/research.py": "47d53055d68559a126bd147b0c6a2af2d715c0a0e1523088166c38da310fe20c",
+    "src/trading_signals/primitives/technical.py": "f941b8e584e12511c1700369a5dafa6c16406237e269016347d3b653b5c27028",
+    "src/trading_signals/primitives/trendlines.py": "2f0552354480f629b8fda960387cddee3f04e1709f2a9af02632a345a023adc7",
+    "src/trading_signals/replay.py": "99235f225daee94f86cecc8e0d72818fc86f5505dd914a225ba91f9923f4c8b4",
+    "src/trading_signals/universe_bundle.py": "6e36fd3d899386cf38cff5bef671a7b7f14cc15f625a0ab03a9274dd8c64c413",
+    "src/trading_signals/vendor/__init__.py": "6d9914b5ececf6e57a8dddbcedf0029efa00a877441d0ec4ca6198a83fd4577d",
+    "src/trading_signals/vendor/external_price_strategies/__init__.py": "38d5e7b25f5b047fd8e2db7f9b729863299d6a5322e108bc7d292dd8047ea995",
+    "src/trading_signals/vendor/external_price_strategies/indicators.py": "48b048bb59d3022860454d7b31a799caafa35ae80ebe85bdbc2057ad1308f512",
+    "src/trading_signals/vendor/external_price_strategies/strategies.py": "0d73e70c448eccf57edb0dd12348077dcf48482d44ed7a678ec27b24ec3550f0"
+  },
+  "source_exception_rows": 3,
+  "catalog_rows": 181,
+  "backtest_executed": false,
+  "historical_parity": "NOT_ASSERTED_ACROSS_DIFFERENT_SNAPSHOTS"
+}

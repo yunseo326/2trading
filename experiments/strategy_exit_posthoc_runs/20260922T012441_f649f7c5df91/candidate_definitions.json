@@ -1,0 +1,1976 @@
+{
+  "contract": "STRATEGY_EXIT_POSTHOC_V1",
+  "candidates": [
+    {
+      "strategy": "A1_volatility_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__donchian20_distance",
+          "op": ">=",
+          "value": 0.002749395370753027,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.03290092472361128,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__donchian20_distance",
+        "native__external_component__A1_volatility_breakout__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "A1_volatility_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.033002885616634794,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__donchian20_distance",
+        "native__external_component__A1_volatility_breakout__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "A1_volatility_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.032976883101833866,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__donchian20_distance",
+        "native__external_component__A1_volatility_breakout__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "A2_timeseries_momentum",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03485847542584111,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc90",
+        "native_raw__sma50_distance",
+        "native__external_component__A2_timeseries_momentum__roc_90",
+        "native__external_component__A2_timeseries_momentum__close_above_sma_50",
+        "native__external_component__A2_timeseries_momentum__rising_edge"
+      ]
+    },
+    {
+      "strategy": "A2_timeseries_momentum",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03481932731159719,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc90",
+        "native_raw__sma50_distance",
+        "native__external_component__A2_timeseries_momentum__roc_90",
+        "native__external_component__A2_timeseries_momentum__close_above_sma_50",
+        "native__external_component__A2_timeseries_momentum__rising_edge"
+      ]
+    },
+    {
+      "strategy": "A2_timeseries_momentum",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.034814281801368495,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc90",
+        "native_raw__sma50_distance",
+        "native__external_component__A2_timeseries_momentum__roc_90",
+        "native__external_component__A2_timeseries_momentum__close_above_sma_50",
+        "native__external_component__A2_timeseries_momentum__rising_edge"
+      ]
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi14",
+          "op": ">=",
+          "value": 25.492996423762804,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.05178433956396644,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native__external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ]
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi14",
+          "op": ">=",
+          "value": 25.49293869199764,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.05178702349029669,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native__external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ]
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi14",
+          "op": ">=",
+          "value": 25.49293869199764,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.05178702349029669,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native__external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ]
+    },
+    {
+      "strategy": "C2_support_resistance",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_return_5",
+          "op": ">=",
+          "value": 0.012919998523948761,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_low20_distance",
+        "native_raw__intraday_return",
+        "native__external_component__C2_support_resistance__prior_low_20_within_1pct",
+        "native__external_component__C2_support_resistance__bullish_bar"
+      ]
+    },
+    {
+      "strategy": "C2_support_resistance",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_low20_distance",
+          "op": "<=",
+          "value": 0.002064861186993739,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_5",
+          "op": ">=",
+          "value": -0.02073088832170189,
+          "quantile": 0.25,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_low20_distance",
+        "native_raw__intraday_return",
+        "native__external_component__C2_support_resistance__prior_low_20_within_1pct",
+        "native__external_component__C2_support_resistance__bullish_bar"
+      ]
+    },
+    {
+      "strategy": "C2_support_resistance",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_low20_distance",
+          "op": "<=",
+          "value": 0.002061771730253636,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__intraday_return",
+          "op": "<=",
+          "value": 0.006668034432345593,
+          "quantile": 0.75,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_low20_distance",
+        "native_raw__intraday_return",
+        "native__external_component__C2_support_resistance__prior_low_20_within_1pct",
+        "native__external_component__C2_support_resistance__bullish_bar"
+      ]
+    },
+    {
+      "strategy": "S1_gap_and_go",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__gap",
+          "op": ">=",
+          "value": 0.04393521946117951,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__rvol20",
+          "op": ">=",
+          "value": 4.825068734240643,
+          "quantile": 0.75,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__gap",
+        "native_raw__rvol20",
+        "native_raw__close_position",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__rvol20_2x",
+        "native__external_component__S1_gap_and_go__close_position_75pct"
+      ]
+    },
+    {
+      "strategy": "S1_gap_and_go",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.05618604578422635,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__gap",
+        "native_raw__rvol20",
+        "native_raw__close_position",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__rvol20_2x",
+        "native__external_component__S1_gap_and_go__close_position_75pct"
+      ]
+    },
+    {
+      "strategy": "S1_gap_and_go",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.05618604578422635,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__gap",
+        "native_raw__rvol20",
+        "native_raw__close_position",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__rvol20_2x",
+        "native__external_component__S1_gap_and_go__close_position_75pct"
+      ]
+    },
+    {
+      "strategy": "S2_vcp_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__sma50_distance",
+          "op": ">=",
+          "value": 0.027054266115988802,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__atr14_pct",
+          "op": ">=",
+          "value": 0.032991589797057484,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__sma50_distance",
+        "native_raw__sma150_distance",
+        "native_raw__atr14_pct",
+        "native_raw__atr14_pct_change20",
+        "native_raw__prior_high10_distance",
+        "native_raw__volume_multiple20_prior",
+        "native__external_component__S2_vcp_breakout__sma50_gt_sma150",
+        "native__external_component__S2_vcp_breakout__atr_pct_contraction20",
+        "native__external_component__S2_vcp_breakout__pivot10_break",
+        "native__external_component__S2_vcp_breakout__rvol20_1_5x"
+      ]
+    },
+    {
+      "strategy": "S2_vcp_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.032999893427602685,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__sma50_distance",
+        "native_raw__sma150_distance",
+        "native_raw__atr14_pct",
+        "native_raw__atr14_pct_change20",
+        "native_raw__prior_high10_distance",
+        "native_raw__volume_multiple20_prior",
+        "native__external_component__S2_vcp_breakout__sma50_gt_sma150",
+        "native__external_component__S2_vcp_breakout__atr_pct_contraction20",
+        "native__external_component__S2_vcp_breakout__pivot10_break",
+        "native__external_component__S2_vcp_breakout__rvol20_1_5x"
+      ]
+    },
+    {
+      "strategy": "S2_vcp_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__sma50_distance",
+          "op": ">=",
+          "value": 0.02705026213026347,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__atr14_pct",
+          "op": ">=",
+          "value": 0.032994357673905884,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__sma50_distance",
+        "native_raw__sma150_distance",
+        "native_raw__atr14_pct",
+        "native_raw__atr14_pct_change20",
+        "native_raw__prior_high10_distance",
+        "native_raw__volume_multiple20_prior",
+        "native__external_component__S2_vcp_breakout__sma50_gt_sma150",
+        "native__external_component__S2_vcp_breakout__atr_pct_contraction20",
+        "native__external_component__S2_vcp_breakout__pivot10_break",
+        "native__external_component__S2_vcp_breakout__rvol20_1_5x"
+      ]
+    },
+    {
+      "strategy": "S3_darvas_box",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_high20_distance",
+          "op": ">=",
+          "value": 0.0010543702367999063,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "sma20_distance",
+          "op": ">=",
+          "value": 0.1087990666691319,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native__external_component__S3_darvas_box__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "S3_darvas_box",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_high20_distance",
+          "op": ">=",
+          "value": 0.0027397197604435153,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03278920732908295,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native__external_component__S3_darvas_box__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "S3_darvas_box",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_high20_distance",
+          "op": ">=",
+          "value": 0.0027312797439006387,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03262877896864183,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native__external_component__S3_darvas_box__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "S4_rsi2_reversion",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03340244483187074,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S4_rsi2_reversion__rsi_2_below_5",
+        "native__external_component__S4_rsi2_reversion__close_above_sma_200",
+        "native__external_component__S4_rsi2_reversion__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S4_rsi2_reversion",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi2",
+          "op": ">=",
+          "value": 1.928672397656031,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03333109831926798,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S4_rsi2_reversion__rsi_2_below_5",
+        "native__external_component__S4_rsi2_reversion__close_above_sma_200",
+        "native__external_component__S4_rsi2_reversion__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S4_rsi2_reversion",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi2",
+          "op": ">=",
+          "value": 1.9293852524421071,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.033325705355619725,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S4_rsi2_reversion__rsi_2_below_5",
+        "native__external_component__S4_rsi2_reversion__close_above_sma_200",
+        "native__external_component__S4_rsi2_reversion__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S5_high_tight_flag",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.09536592659435794,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc20",
+        "native_raw__pullback10_from_high30",
+        "native_raw__prior_high10_distance",
+        "native__external_component__S5_high_tight_flag__pole20_30pct",
+        "native__external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+        "native__external_component__S5_high_tight_flag__flag_high_break"
+      ]
+    },
+    {
+      "strategy": "S5_high_tight_flag",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.05491646722239429,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc20",
+        "native_raw__pullback10_from_high30",
+        "native_raw__prior_high10_distance",
+        "native__external_component__S5_high_tight_flag__pole20_30pct",
+        "native__external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+        "native__external_component__S5_high_tight_flag__flag_high_break"
+      ]
+    },
+    {
+      "strategy": "S5_high_tight_flag",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.09536592659435794,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc20",
+        "native_raw__pullback10_from_high30",
+        "native_raw__prior_high10_distance",
+        "native__external_component__S5_high_tight_flag__pole20_30pct",
+        "native__external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+        "native__external_component__S5_high_tight_flag__flag_high_break"
+      ]
+    },
+    {
+      "strategy": "S6_new_high_momentum",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03165447749442375,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high252_distance",
+        "native_raw__rvol20",
+        "native__external_component__S6_new_high_momentum__prior_high_252_break",
+        "native__external_component__S6_new_high_momentum__rvol20_1_5x"
+      ]
+    },
+    {
+      "strategy": "S6_new_high_momentum",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.031635897220440135,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high252_distance",
+        "native_raw__rvol20",
+        "native__external_component__S6_new_high_momentum__prior_high_252_break",
+        "native__external_component__S6_new_high_momentum__rvol20_1_5x"
+      ]
+    },
+    {
+      "strategy": "S6_new_high_momentum",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.031617302314507365,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high252_distance",
+        "native_raw__rvol20",
+        "native__external_component__S6_new_high_momentum__prior_high_252_break",
+        "native__external_component__S6_new_high_momentum__rvol20_1_5x"
+      ]
+    },
+    {
+      "strategy": "S7_ttm_squeeze",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__bb_kc_upper_gap",
+          "op": ">=",
+          "value": -0.001839616421416447,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03364062896345487,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__bb_kc_upper_gap",
+        "native_raw__bb_kc_lower_gap",
+        "native_raw__momentum20",
+        "native_raw__momentum20_change",
+        "native__external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+        "native__external_component__S7_ttm_squeeze__positive_rising_momentum"
+      ]
+    },
+    {
+      "strategy": "S7_ttm_squeeze",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03364062896345487,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__bb_kc_upper_gap",
+        "native_raw__bb_kc_lower_gap",
+        "native_raw__momentum20",
+        "native_raw__momentum20_change",
+        "native__external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+        "native__external_component__S7_ttm_squeeze__positive_rising_momentum"
+      ]
+    },
+    {
+      "strategy": "S7_ttm_squeeze",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.033639051109689316,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__bb_kc_upper_gap",
+        "native_raw__bb_kc_lower_gap",
+        "native_raw__momentum20",
+        "native_raw__momentum20_change",
+        "native__external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+        "native__external_component__S7_ttm_squeeze__positive_rising_momentum"
+      ]
+    },
+    {
+      "strategy": "S8_lw_volatility_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_range_break_margin",
+          "op": ">=",
+          "value": 0.002413917495693268,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.055264555890310985,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_range_break_margin",
+        "native_raw__atr14_pct",
+        "native__external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+      ]
+    },
+    {
+      "strategy": "S8_lw_volatility_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_range_break_margin",
+          "op": ">=",
+          "value": 0.002411412550252211,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.055264555890310985,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_range_break_margin",
+        "native_raw__atr14_pct",
+        "native__external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+      ]
+    },
+    {
+      "strategy": "S8_lw_volatility_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_range_break_margin",
+          "op": ">=",
+          "value": 0.0024101529310524466,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.037513054329042735,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_range_break_margin",
+        "native_raw__atr14_pct",
+        "native__external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+      ]
+    },
+    {
+      "strategy": "S9_ema_pullback_continuation",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__roc63_prior",
+          "op": ">=",
+          "value": 0.3089825457965347,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__ema10_distance",
+          "op": "<=",
+          "value": -0.0090193356877874,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc63_prior",
+        "native_raw__ema10_distance",
+        "native_raw__ema20_distance",
+        "native_raw__ema50_distance",
+        "native__external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+        "native__external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+        "native__external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+      ]
+    },
+    {
+      "strategy": "S9_ema_pullback_continuation",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__roc63_prior",
+          "op": ">=",
+          "value": 0.3089894314649059,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__ema10_distance",
+          "op": "<=",
+          "value": -0.00896497983656812,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc63_prior",
+        "native_raw__ema10_distance",
+        "native_raw__ema20_distance",
+        "native_raw__ema50_distance",
+        "native__external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+        "native__external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+        "native__external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+      ]
+    },
+    {
+      "strategy": "S9_ema_pullback_continuation",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__roc63_prior",
+          "op": ">=",
+          "value": 0.3089804998022247,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__ema10_distance",
+          "op": "<=",
+          "value": -0.00886022288853887,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc63_prior",
+        "native_raw__ema10_distance",
+        "native_raw__ema20_distance",
+        "native_raw__ema50_distance",
+        "native__external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+        "native__external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+        "native__external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+      ]
+    },
+    {
+      "strategy": "S10_turtle_soup_reversal",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.08233912423335543,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_low20_distance",
+        "native_raw__low_vs_prior_low20",
+        "native__external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+      ]
+    },
+    {
+      "strategy": "S10_turtle_soup_reversal",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_low20_distance",
+          "op": ">=",
+          "value": 0.0012991486357615935,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.08233912423335543,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_low20_distance",
+        "native_raw__low_vs_prior_low20",
+        "native__external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+      ]
+    },
+    {
+      "strategy": "S10_turtle_soup_reversal",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_low20_distance",
+          "op": ">=",
+          "value": 0.0012991486357615935,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.08233912423335543,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_low20_distance",
+        "native_raw__low_vs_prior_low20",
+        "native__external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+      ]
+    },
+    {
+      "strategy": "S11_golden_cross",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__sma50_minus_sma200",
+          "op": ">=",
+          "value": 0.00016191977243145138,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03406146805796324,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__sma50_minus_sma200",
+        "native__external_component__S11_golden_cross__sma50_cross_above_sma200"
+      ]
+    },
+    {
+      "strategy": "S11_golden_cross",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03400425245518533,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__sma50_minus_sma200",
+        "native__external_component__S11_golden_cross__sma50_cross_above_sma200"
+      ]
+    },
+    {
+      "strategy": "S11_golden_cross",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__sma50_minus_sma200",
+          "op": ">=",
+          "value": 0.00016199029734929039,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03391807035645381,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__sma50_minus_sma200",
+        "native__external_component__S11_golden_cross__sma50_cross_above_sma200"
+      ]
+    },
+    {
+      "strategy": "S12_episodic_pivot",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__roc60_prior",
+          "op": "<=",
+          "value": -0.0712666458297726,
+          "quantile": 0.25,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc60_prior",
+        "native_raw__gap",
+        "native_raw__rvol20",
+        "native__external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+        "native__external_component__S12_episodic_pivot__gap10pct",
+        "native__external_component__S12_episodic_pivot__rvol20_2_5x"
+      ]
+    },
+    {
+      "strategy": "S12_episodic_pivot",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__roc60_prior",
+          "op": "<=",
+          "value": -0.07225022110825396,
+          "quantile": 0.25,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc60_prior",
+        "native_raw__gap",
+        "native_raw__rvol20",
+        "native__external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+        "native__external_component__S12_episodic_pivot__gap10pct",
+        "native__external_component__S12_episodic_pivot__rvol20_2_5x"
+      ]
+    },
+    {
+      "strategy": "S12_episodic_pivot",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__roc60_prior",
+          "op": "<",
+          "value": -0.07245913829135309,
+          "quantile": 0.25,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__roc60_prior",
+        "native_raw__gap",
+        "native_raw__rvol20",
+        "native__external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+        "native__external_component__S12_episodic_pivot__gap10pct",
+        "native__external_component__S12_episodic_pivot__rvol20_2_5x"
+      ]
+    },
+    {
+      "strategy": "S13_nr7_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.058583515904144345,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__range_vs_min7",
+        "native_raw__prior_high1_distance",
+        "native_raw__atr14_pct",
+        "native__external_component__S13_nr7_breakout__prior_nr7",
+        "native__external_component__S13_nr7_breakout__prior_high_break"
+      ]
+    },
+    {
+      "strategy": "S13_nr7_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.058583515904144345,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__range_vs_min7",
+        "native_raw__prior_high1_distance",
+        "native_raw__atr14_pct",
+        "native__external_component__S13_nr7_breakout__prior_nr7",
+        "native__external_component__S13_nr7_breakout__prior_high_break"
+      ]
+    },
+    {
+      "strategy": "S13_nr7_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__atr14_pct",
+          "op": ">=",
+          "value": 0.038393660686546795,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__range_vs_min7",
+        "native_raw__prior_high1_distance",
+        "native_raw__atr14_pct",
+        "native__external_component__S13_nr7_breakout__prior_nr7",
+        "native__external_component__S13_nr7_breakout__prior_high_break"
+      ]
+    },
+    {
+      "strategy": "S14_adx_trend_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.04761901972797178,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__adx14",
+        "native_raw__plus_di14",
+        "native_raw__minus_di14",
+        "native_raw__dmi_spread14",
+        "native__external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+        "native__external_component__S14_adx_trend_breakout__adx14_gt25"
+      ]
+    },
+    {
+      "strategy": "S14_adx_trend_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.04764243788080891,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__adx14",
+        "native_raw__plus_di14",
+        "native_raw__minus_di14",
+        "native_raw__dmi_spread14",
+        "native__external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+        "native__external_component__S14_adx_trend_breakout__adx14_gt25"
+      ]
+    },
+    {
+      "strategy": "S14_adx_trend_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03679719595495548,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__adx14",
+        "native_raw__plus_di14",
+        "native_raw__minus_di14",
+        "native_raw__dmi_spread14",
+        "native__external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+        "native__external_component__S14_adx_trend_breakout__adx14_gt25"
+      ]
+    },
+    {
+      "strategy": "S15_week52_low_reversal",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_volatility_20",
+          "op": ">",
+          "value": 0.03707268015346825,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__range252_position",
+        "native_raw__rsi14",
+        "native__external_component__S15_week52_low_reversal__range252_bottom10pct",
+        "native__external_component__S15_week52_low_reversal__rsi14_below30_cross"
+      ]
+    },
+    {
+      "strategy": "S15_week52_low_reversal",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "spy_volatility_20",
+          "op": ">",
+          "value": 0.03707268015346825,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__range252_position",
+        "native_raw__rsi14",
+        "native__external_component__S15_week52_low_reversal__range252_bottom10pct",
+        "native__external_component__S15_week52_low_reversal__rsi14_below30_cross"
+      ]
+    },
+    {
+      "strategy": "S15_week52_low_reversal",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "spy_volatility_20",
+          "op": ">",
+          "value": 0.03707268015346825,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__range252_position",
+        "native_raw__rsi14",
+        "native__external_component__S15_week52_low_reversal__range252_bottom10pct",
+        "native__external_component__S15_week52_low_reversal__rsi14_below30_cross"
+      ]
+    },
+    {
+      "strategy": "S16_turn_of_month",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_volatility_20",
+          "op": ">",
+          "value": 0.014700204204916745,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__days_to_month_end",
+        "native__external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+      ]
+    },
+    {
+      "strategy": "S16_turn_of_month",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03755274263404872,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__days_to_month_end",
+        "native__external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+      ]
+    },
+    {
+      "strategy": "S16_turn_of_month",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03756496217460587,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__days_to_month_end",
+        "native__external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+      ]
+    },
+    {
+      "strategy": "S17_fibonacci_retracement_bounce",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__fib_range_position50",
+          "op": ">=",
+          "value": 0.48613163595779707,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.06185905623882337,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__fib_range_position50",
+        "native_raw__fib618_distance",
+        "native_raw__intraday_return",
+        "native__external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+        "native__external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+      ]
+    },
+    {
+      "strategy": "S17_fibonacci_retracement_bounce",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.06185905623882337,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__fib_range_position50",
+        "native_raw__fib618_distance",
+        "native_raw__intraday_return",
+        "native__external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+        "native__external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+      ]
+    },
+    {
+      "strategy": "S17_fibonacci_retracement_bounce",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.06185905623882337,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__fib_range_position50",
+        "native_raw__fib618_distance",
+        "native_raw__intraday_return",
+        "native__external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+        "native__external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+      ]
+    },
+    {
+      "strategy": "S18_pre_holiday_effect",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.038296775582547425,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__next_calendar_gap_days",
+        "native__external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+      ]
+    },
+    {
+      "strategy": "S18_pre_holiday_effect",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__next_calendar_gap_days",
+          "op": ">=",
+          "value": 1.0,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03818779462543665,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__next_calendar_gap_days",
+        "native__external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+      ]
+    },
+    {
+      "strategy": "S18_pre_holiday_effect",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__next_calendar_gap_days",
+          "op": ">=",
+          "value": 1.0,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.0381590844738818,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__next_calendar_gap_days",
+        "native__external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+      ]
+    },
+    {
+      "strategy": "S19_double_bottom_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "sma20_distance",
+          "op": ">",
+          "value": 0.09010320330175063,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native_raw__atr14_pct",
+        "native_raw__range252_position",
+        "native__external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+      ]
+    },
+    {
+      "strategy": "S19_double_bottom_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "sma50_distance",
+          "op": ">",
+          "value": 0.0987611826262354,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native_raw__atr14_pct",
+        "native_raw__range252_position",
+        "native__external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+      ]
+    },
+    {
+      "strategy": "S19_double_bottom_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_high20_distance",
+          "op": "<=",
+          "value": -0.005095478196030179,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "sma50_distance",
+          "op": ">=",
+          "value": 0.06968490970099728,
+          "quantile": 0.75,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native_raw__atr14_pct",
+        "native_raw__range252_position",
+        "native__external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+      ]
+    },
+    {
+      "strategy": "S20_inverse_head_and_shoulders",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_high20_distance",
+          "op": ">=",
+          "value": -0.03604720710098832,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_volatility_20",
+          "op": ">=",
+          "value": 0.013906733352541355,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native_raw__atr14_pct",
+        "native_raw__range252_position",
+        "native__external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+      ]
+    },
+    {
+      "strategy": "S20_inverse_head_and_shoulders",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__prior_high20_distance",
+          "op": ">=",
+          "value": -0.03617271958236718,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_volatility_20",
+          "op": ">=",
+          "value": 0.01392471695856972,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native_raw__atr14_pct",
+        "native_raw__range252_position",
+        "native__external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+      ]
+    },
+    {
+      "strategy": "S20_inverse_head_and_shoulders",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "spy_volatility_20",
+          "op": ">=",
+          "value": 0.01392471695856972,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__prior_high20_distance",
+        "native_raw__atr14_pct",
+        "native_raw__range252_position",
+        "native__external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+      ]
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03344327052671317,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "native__external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03344327052671317,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "native__external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03344327052671317,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "native__external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S22_rsi_adx_ibs",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.1363963908977337,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__adx14",
+        "native_raw__plus_di14",
+        "native_raw__minus_di14",
+        "native_raw__ibs",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "native__external_component__S22_rsi_adx_ibs__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S22_rsi_adx_ibs",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.1363963908977337,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__adx14",
+        "native_raw__plus_di14",
+        "native_raw__minus_di14",
+        "native_raw__ibs",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "native__external_component__S22_rsi_adx_ibs__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S22_rsi_adx_ibs",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.1363963908977337,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__adx14",
+        "native_raw__plus_di14",
+        "native_raw__minus_di14",
+        "native_raw__ibs",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "native__external_component__S22_rsi_adx_ibs__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S25_macd_rsi_sma200",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "return_5",
+          "op": ">=",
+          "value": 0.06690522854787341,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__macd",
+        "native_raw__macd_signal",
+        "native_raw__macd_hist",
+        "native_raw__rsi14",
+        "native_raw__sma200_distance",
+        "native__external_component__S25_macd_rsi_sma200__macd_cross_up",
+        "native__external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+        "native__external_component__S25_macd_rsi_sma200__close_above_sma200"
+      ]
+    },
+    {
+      "strategy": "S25_macd_rsi_sma200",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "return_5",
+          "op": ">",
+          "value": 0.06690985365525381,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__macd",
+        "native_raw__macd_signal",
+        "native_raw__macd_hist",
+        "native_raw__rsi14",
+        "native_raw__sma200_distance",
+        "native__external_component__S25_macd_rsi_sma200__macd_cross_up",
+        "native__external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+        "native__external_component__S25_macd_rsi_sma200__close_above_sma200"
+      ]
+    },
+    {
+      "strategy": "S25_macd_rsi_sma200",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.025394110526028423,
+          "quantile": 0.75,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__macd",
+        "native_raw__macd_signal",
+        "native_raw__macd_hist",
+        "native_raw__rsi14",
+        "native_raw__sma200_distance",
+        "native__external_component__S25_macd_rsi_sma200__macd_cross_up",
+        "native__external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+        "native__external_component__S25_macd_rsi_sma200__close_above_sma200"
+      ]
+    },
+    {
+      "strategy": "S26_rsi14_sma200_dip",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct_change_5",
+          "op": ">",
+          "value": 0.4977520122620409,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native_raw__sma200_distance",
+        "native__external_component__S26_rsi14_sma200_dip__rsi14_below30",
+        "native__external_component__S26_rsi14_sma200_dip__close_above_sma200",
+        "native__external_component__S26_rsi14_sma200_dip__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S26_rsi14_sma200_dip",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi14",
+          "op": "<=",
+          "value": 26.0617784166959,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__sma200_distance",
+          "op": ">=",
+          "value": 0.013655563482890654,
+          "quantile": 0.25,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native_raw__sma200_distance",
+        "native__external_component__S26_rsi14_sma200_dip__rsi14_below30",
+        "native__external_component__S26_rsi14_sma200_dip__close_above_sma200",
+        "native__external_component__S26_rsi14_sma200_dip__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S26_rsi14_sma200_dip",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi14",
+          "op": "<=",
+          "value": 26.0617784166959,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_raw__sma200_distance",
+          "op": ">=",
+          "value": 0.013655563482890654,
+          "quantile": 0.25,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native_raw__sma200_distance",
+        "native__external_component__S26_rsi14_sma200_dip__rsi14_below30",
+        "native__external_component__S26_rsi14_sma200_dip__close_above_sma200",
+        "native__external_component__S26_rsi14_sma200_dip__rising_edge"
+      ]
+    }
+  ]
+}

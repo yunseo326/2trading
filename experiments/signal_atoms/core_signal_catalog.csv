@@ -1,0 +1,14 @@
+priority,atom,legacy_source,status,reason,next_action
+1,rmse2_lower_break,RMSE2,REPLAYED_ACTIVE_CORE,Active mean-reversion entry and requested RMSE decomposition,Test intersections using immutable keys
+2,s8_volatility_breakout,S8,REPLAYED_ACTIVE_CORE,Active continuation entry with the largest legacy candidate set,Test intersections using immutable keys
+3,s13_nr7_breakout,S13,REPLAYED_ACTIVE_CORE,Active contraction-breakout entry,Test intersections using immutable keys
+4,donchian20_breakout,S3 and A1,REPLAYED_SHARED_ATOM,S3 and A1 have the same entry condition and differ downstream,Keep one atom and vary exits later
+5,bollinger_lower_break,Bollinger Below,REPLAYED_CONTROL,Independent lower-band control for RMSE confirmation tests,Test overlap without embedding RMSE
+6,bollinger_upper_break,Bollinger Above,REPLAYED_CONTROL,Independent upper-band continuation control,Test overlap without embedding another breakout
+7,TKFIB components,TKFIB,REPLAYED_AS_WIDE_ATOMS,Tenkan-Kijun state and causal Fibonacci zone are independent daily columns,Join states later without restoring the legacy composite
+8,feature combination components,combo_00 through combo_61,REPLAYED_AS_WIDE_ATOMS,RSI cloud Tenkan-Kijun seasonality horizontal SR Fibonacci double patterns and earnings distance are independent columns,Test intersections from atom_features.parquet
+9,residual PCA and sector panel families,RES_MOM SR_MR SR_RMSE2 PCA_MR PCA_RMSE2 SR_REV SN_MOM,REPLAYED_PANEL_ATOMS,Implemented 19 causal event and selection atoms across 7 families,Review version-level parity before intersections
+10,channel variants,RANSAC RMSE and ATR,REPLAYED_PRIORITY_ATOMS,RMSE and ATR x1.5/x2.0 outside transitions and return-inside events are separate atoms,Use sparse signals and wide channel states
+11,RMSE touch and pattern components,S13P,REPLAYED_PRIORITY_ATOMS,RMSE x1.5 bounded lower touch is sparse while pullback and double patterns remain independent states,Join only in a later intersection experiment
+12,trend break and multiple-low retouch,TRENDBREAK and TREND_RET,REPLAYED_PRIORITY_ATOMS,Causal up/down breaks and OLS/robust retouch entries are separate events,Keep execution and exits outside signal generation
+13,external price strategies,A1-A3 C1-C3 S1-S26 excluding S27,INTERNALIZED_PARITY_100,All 28 single-name and 4 panel price strategies run without the legacy folder and match preserved source keys exactly,Use vendored source hashes and external_code_signal_parity.csv

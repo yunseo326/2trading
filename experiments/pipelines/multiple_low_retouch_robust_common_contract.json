@@ -1,0 +1,18 @@
+{
+  "pipeline_id": "multiple_low_retouch_robust_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "multiple_low_retouch_robust"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/multiple_low_retouch_robust_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

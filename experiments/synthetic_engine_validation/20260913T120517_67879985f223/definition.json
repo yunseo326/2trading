@@ -1,0 +1,37 @@
+{
+  "source_project": "2trading",
+  "source_family": "engine_validation",
+  "strategy_code": "RMSE_DOUBLE",
+  "strategy_name": "합성 RMSE + 패턴 조건 검증",
+  "version": "v1",
+  "experiment_id": "synthetic_engine_validation",
+  "hypothesis": "당일 종가 이후에 알려진 패턴은 다음 세션부터 사용되어야 한다",
+  "changes": "RMSE threshold 2에서 4로 상향. 같은 피처 입력 재사용",
+  "stage": "BASELINE",
+  "validation_plan": "진입 2026-09-09, 청산 2026-09-10, 완료 거래 1건을 기대",
+  "required_lookback_sessions": 1,
+  "parameters": {
+    "entry": {
+      "all": [
+        {
+          "feature": "rmse",
+          "op": "ge",
+          "value": 4
+        },
+        {
+          "feature": "double",
+          "op": "eq",
+          "value": 1
+        }
+      ]
+    },
+    "max_holding_sessions": 1,
+    "rank_feature": "rmse",
+    "feature_max_age_sessions": 1
+  },
+  "backtest": {
+    "start_date": "2026-09-08",
+    "end_date": "2026-09-10"
+  },
+  "variant": "stronger_rmse"
+}

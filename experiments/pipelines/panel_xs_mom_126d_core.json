@@ -1,0 +1,18 @@
+{
+  "pipeline_id": "panel_xs_mom_126d_core",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "panel",
+      "atoms": [
+        "cross_sectional_momentum_top10_126d"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/panel_xs_mom_126d_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

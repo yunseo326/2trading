@@ -1,0 +1,221 @@
+{
+  "contract": "ATOM_EXIT_POSTHOC_V1",
+  "candidates": [
+    {
+      "atom": "bollinger_lower_break",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.04190750850973507,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "bollinger_lower_break",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.041956954026161654,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "bollinger_lower_break",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.04198167678437494,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "channel_atr_1_5_above_break",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "sma20_distance",
+          "op": ">=",
+          "value": 0.07010612169306768,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "channel_atr_1_5_above_break",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 0.024517930869213212,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "channel_atr_1_5_above_break",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 0.024517930869213212,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "donchian20_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_signal_score",
+          "op": ">",
+          "value": 0.03115705897640765,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "donchian20_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 0.03116018031872706,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "donchian20_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.031161428855654826,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "trendbreak_up@signals.parquet",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "spy_return_5",
+          "op": ">",
+          "value": 0.03517458820925401,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "trendbreak_up@signals.parquet",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03355666974494094,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    },
+    {
+      "atom": "trendbreak_up@signals.parquet",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03355953841230313,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ]
+    }
+  ]
+}

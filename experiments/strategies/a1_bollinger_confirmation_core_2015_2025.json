@@ -1,0 +1,31 @@
+{
+  "source_project": "2trading",
+  "source_family": "Atomic signal combinations",
+  "strategy_code": "A1_BBUP_CONFIRM_BBLOW_EXIT_CORE",
+  "strategy_name": "A1 Donchian20 AND Bollinger upper breakout — Bollinger lower/max-hold exit",
+  "version": "v1_close_fee002_hold20",
+  "experiment_id": "a1_bollinger_confirmation_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Requiring a same-session Bollinger upper break can filter A1 entries while the lower-band exit or 20-session cap supplies a fully declarative exit",
+  "changes": "Pipeline-managed Donchian20 AND Bollinger upper entry; Bollinger lower break OR 20-session maximum exit; Donchian score ranking; fixed 10 lots; same-day close execution; 0.2% round-trip cost",
+  "validation_plan": "Verify exact same-session AND semantics, confirm feature exits and maximum-hold exits independently, and compare with the explicit combination baseline",
+  "required_lookback_sessions": 20,
+  "parameters": {
+    "entry": {"all": [{"atom": "donchian20_breakout"}, {"atom": "bollinger_upper_break"}]},
+    "exit": {"atom": "bollinger_lower_break"},
+    "rank_atom": "donchian20_breakout",
+    "rank_sign": 1,
+    "max_holding_sessions": 20,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  }
+}

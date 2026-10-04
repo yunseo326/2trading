@@ -1,0 +1,5 @@
+run_id,status,atom_count,universe_count,completed_units,expected_units,run_path
+20260922T061721_6aba421e6fcc,COMPLETED,5,12,15,15,C:\Users\SAMSUNG\2trading\experiments\atom_exit_posthoc_runs\20260922T061721_6aba421e6fcc
+20260922T062543_84ccd56cca37,COMPLETED,5,12,15,15,C:\Users\SAMSUNG\2trading\experiments\atom_exit_posthoc_runs\20260922T062543_84ccd56cca37
+20260922T064042_fb864db6fcac,FAILED,181,167,3,543,C:\Users\SAMSUNG\2trading\experiments\atom_exit_posthoc_runs\20260922T064042_fb864db6fcac
+20260922T065123_48fe6ae5b6d1,COMPLETED,118,167,354,354,C:\Users\SAMSUNG\2trading\experiments\atom_exit_posthoc_runs\20260922T065123_48fe6ae5b6d1

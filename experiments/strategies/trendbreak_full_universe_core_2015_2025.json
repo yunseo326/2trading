@@ -1,0 +1,31 @@
+{
+  "source_project": "2trading",
+  "source_family": "Trendline independent trades",
+  "strategy_code": "TRENDBREAK_TREND_CORE_FULL_UNIVERSE_NO_STOP",
+  "strategy_name": "Trendlines with Breaks — full-universe close execution, no stop",
+  "version": "v1_close_fee002_full500",
+  "experiment_id": "trendbreak_full_universe_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Causal trendbreak-up entries and trendbreak-down exits can be evaluated over the frozen 500-stock universe under the active Core execution contract",
+  "changes": "Pipeline-managed causal up/down break atoms; maximum 10 positions; no duplicate ticker; same-day close; 0.2% round-trip cost; no intraday ATR stop",
+  "validation_plan": "Reuse exact expanded atoms on the Core snapshot, verify full-universe execution and compare trade and holding metrics with the explicit A1 baseline",
+  "required_lookback_sessions": 60,
+  "parameters": {
+    "entry": {"atom": "trendbreak_up"},
+    "exit": {"atom": "trendbreak_down"},
+    "rank_atom": "trendbreak_up",
+    "rank_sign": 1,
+    "max_holding_sessions": 10000,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  }
+}

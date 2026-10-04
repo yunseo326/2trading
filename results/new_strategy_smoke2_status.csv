@@ -1,0 +1,7 @@
+strategy,version,status,reason
+PEAD + Estimate Revision,PEAD_Only,DATA_BLOCKED,POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE
+PEAD + Estimate Revision,Revision_Only,DATA_BLOCKED,POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE
+PEAD + Estimate Revision,PEAD_Plus_Revision,DATA_BLOCKED,POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE
+Short Cross-sectional Momentum,MOM63,COMPLETED,
+Short Cross-sectional Momentum,MOM21,COMPLETED,
+Short Cross-sectional Momentum,MOM126,COMPLETED,

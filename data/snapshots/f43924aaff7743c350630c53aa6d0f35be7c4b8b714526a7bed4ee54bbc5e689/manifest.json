@@ -1,0 +1,9 @@
+{
+  "provider": "synthetic_fixture",
+  "synthetic": true,
+  "calendar_source": "SYNTHETIC",
+  "price_basis": "RAW_AND_SPLIT_ONLY",
+  "universe_name": "SYNTHETIC_TEST_ONLY",
+  "universe_as_of_date": "2026-09-08",
+  "universe_symbols": ["AAA"]
+}

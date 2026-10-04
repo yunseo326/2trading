@@ -1,0 +1,48 @@
+[
+  {
+    "ticker": "AAPL",
+    "rows": 12,
+    "columns": [
+      "Open",
+      "High",
+      "Low",
+      "Close",
+      "Adj Close",
+      "Volume",
+      "Dividends",
+      "Stock Splits"
+    ],
+    "status": "RECEIVED_UNVERIFIED"
+  },
+  {
+    "ticker": "TSLA",
+    "rows": 12,
+    "columns": [
+      "Open",
+      "High",
+      "Low",
+      "Close",
+      "Adj Close",
+      "Volume",
+      "Dividends",
+      "Stock Splits"
+    ],
+    "status": "RECEIVED_UNVERIFIED"
+  },
+  {
+    "ticker": "SPY",
+    "rows": 12,
+    "columns": [
+      "Open",
+      "High",
+      "Low",
+      "Close",
+      "Adj Close",
+      "Volume",
+      "Dividends",
+      "Stock Splits",
+      "Capital Gains"
+    ],
+    "status": "RECEIVED_UNVERIFIED"
+  }
+]

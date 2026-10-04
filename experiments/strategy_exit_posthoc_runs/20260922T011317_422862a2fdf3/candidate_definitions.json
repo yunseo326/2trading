@@ -1,0 +1,190 @@
+{
+  "contract": "STRATEGY_EXIT_POSTHOC_V1",
+  "candidates": [
+    {
+      "strategy": "A1_volatility_breakout",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "native_raw__donchian20_distance",
+          "op": ">=",
+          "value": 0.000931704096867625,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03115705897640765,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__donchian20_distance",
+        "native__external_component__A1_volatility_breakout__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "A1_volatility_breakout",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.031161428855654826,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__donchian20_distance",
+        "native__external_component__A1_volatility_breakout__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "A1_volatility_breakout",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.031169857913143924,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__donchian20_distance",
+        "native__external_component__A1_volatility_breakout__donchian_high_20"
+      ]
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "dollar_liquidity_20",
+          "op": "<=",
+          "value": 46641221.877954006,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native__external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ]
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "native_raw__rsi14",
+          "op": ">=",
+          "value": 24.98811291913067,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.137579406487942,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native__external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ]
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "dollar_liquidity_20",
+          "op": "<=",
+          "value": 46641221.877954006,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi14",
+        "native__external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ]
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "r_multiple": 1.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.0323034862088237,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "native__external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "r_multiple": 2.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.0323034862088237,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "native__external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ]
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "r_multiple": 3.0,
+      "predicates": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.0323034862088237,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "score",
+        "native_raw__rsi2",
+        "native_raw__sma200_distance",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "native__external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "native__external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ]
+    }
+  ]
+}

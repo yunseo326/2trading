@@ -1,0 +1,33 @@
+{
+  "analysis_contract": "S8_POSTHOC_ENTRY_CONDITIONS_V1",
+  "analysis_run_id": "20260920T062404_f209b1d18ec0",
+  "status": "COMPLETED",
+  "created_at": "2026-09-20T06:24:04.056262+00:00",
+  "source_core_run_id": "20260919T103518_2141df3e7607",
+  "source_core_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\s8_common_contract_core\\20260919T103518_2141df3e7607",
+  "scope": "POSTHOC_EXPLANATORY_NOT_EDA_NOT_BACKTEST_NOT_OOS",
+  "analysis_code_sha256": "730f218f726b702778de7f59ab871b6770abfdb0516f4781e04343e9a5a68fbf",
+  "finished_at": "2026-09-20T06:24:24.848298+00:00",
+  "source_files": {
+    "run_config.json": "cd0396a908be58d9e831575925d855347e85edd857c869154cb99e43122cbfc3",
+    "trades.parquet": "1a83f71847dc35dd46adadb79a68c5ad2fe2e4fd20f14d9a57bbb6e9fc803197",
+    "signal_journal.parquet": "8b2b4144db400be04ebf35d65bcee4d4a2540f0076fc61bfb2a6082b0909604c"
+  },
+  "snapshot_files": {
+    "prices.csv": "1bf823edfd282d616a97d8f0a1d7009295612532052ee177b2bd88e2470233a4",
+    "manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26"
+  },
+  "output_files": {
+    "concentration.csv": "3599c72af03b3e458aa0c09b704097101cfb4d78dd06545db26e5f2e0db9575c",
+    "feature_group_profiles.csv": "cabc51678e7589aa1576dbedf00e9be5b4d73310a101959c11d96fd62b8b5c39",
+    "feature_bins.csv": "c6e483c44eeba7f2f739d64f48bf307ee1dae6f43d0ef3cf060b1cdf604b9582",
+    "condition_rules.csv": "13075a32ff38967e1a854dfe68fb2ac2225f29c7653104fab72ab5ede6b5a93b",
+    "condition_year_stability.csv": "c6eced1143c51a0e32d3affefe89a98f7175f679c4ec06ae9eba3af6b8c2fd56",
+    "ticker_contribution.csv": "a77216110fe5699b59fbd663f824b906e96e03cf248c54fc185e96f28cc79f63",
+    "year_contribution.csv": "5bfbd3aa959e999ed00a3481b8d3f25a8f3c82acd5a00fd6a0a839b0f3f5d488",
+    "top_success_trades.csv": "b64225953dc97a66b653979fa4657c668443c83b7fdb4f8703a06219d5468568",
+    "enriched_trades.parquet": "d2d44971c469c06031aca2b12d72679aaff63ef5bdc86abbe02f9c1f8b92165c",
+    "summary.json": "26f9759e213629392fe5d9f9fe94377fda9e1d3831ada6f93c8cef9fdb7a4797",
+    "analysis_report.html": "b045a5c88455b759f40b7ae79e3a0bf0627ec99f4f13a85b0887bae7d11ca676"
+  }
+}

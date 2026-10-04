@@ -1,0 +1,3 @@
+ticker,category,details
+FDXF,SOURCE_DATA_EXCEPTION,"$FDXF: Data doesn't exist for startDate = 1388552400, endDate = 1767243600"
+HONA,SOURCE_DATA_EXCEPTION,"$HONA: Data doesn't exist for startDate = 1388552400, endDate = 1767243600"

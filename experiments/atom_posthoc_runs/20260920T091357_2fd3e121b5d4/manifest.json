@@ -1,0 +1,1530 @@
+{
+  "posthoc_contract": "ATOM_POSTHOC_V1",
+  "run_id": "20260920T091357_2fd3e121b5d4",
+  "status": "COMPLETED",
+  "created_at": "2026-09-20T09:13:57.039951+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_posthoc_v1.json",
+  "definition_sha256": "af376f4e291c2b63af596a58a15a4bf291f69186bb2ae3a0cfdf4898dbbc1493",
+  "requested_atoms": [
+    "bollinger_lower_break",
+    "bollinger_upper_break",
+    "donchian20_breakout",
+    "rmse2_lower_break",
+    "s13_nr7_breakout",
+    "s8_volatility_breakout",
+    "channel_atr_1_5_above_break",
+    "channel_atr_1_5_above_return_inside",
+    "channel_atr_1_5_below_break",
+    "channel_atr_1_5_below_return_inside",
+    "channel_atr_2_0_above_break",
+    "channel_atr_2_0_above_return_inside",
+    "channel_atr_2_0_below_break",
+    "channel_atr_2_0_below_return_inside",
+    "channel_rmse_1_5_above_break",
+    "channel_rmse_1_5_above_return_inside",
+    "channel_rmse_1_5_below_break",
+    "channel_rmse_1_5_below_return_inside",
+    "channel_rmse_2_0_above_break",
+    "channel_rmse_2_0_above_return_inside",
+    "channel_rmse_2_0_below_break",
+    "channel_rmse_2_0_below_return_inside",
+    "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20",
+    "external_component__C3_low_volatility__cross_sectional_realized_vol_20_bottom5_every20",
+    "external_component__S23_momentum_12_1__monthly_cross_sectional_12_1_return_top25pct",
+    "external_component__S24_week52_high_proximity__monthly_close_5_to10pct_below_high252",
+    "multiple_low_retouch_ols@signals.parquet",
+    "multiple_low_retouch_robust@signals.parquet",
+    "rmse_1_5_below_touch",
+    "trendbreak_down@signals.parquet",
+    "trendbreak_up@signals.parquet",
+    "rsi_14",
+    "rsi_bucket",
+    "cloud_state",
+    "tenkan_kijun_state",
+    "month",
+    "quarter",
+    "day_of_week",
+    "support_level",
+    "resistance_level",
+    "dist_to_support_pct",
+    "dist_to_resistance_pct",
+    "fib_pct_120",
+    "fib_zone_120",
+    "fib_pullback_38_2_61_8",
+    "near_double_bottom",
+    "near_double_top",
+    "days_since_earnings",
+    "channel_rmse_1_5_state",
+    "channel_rmse_1_5_lower",
+    "channel_rmse_1_5_upper",
+    "channel_rmse_2_0_state",
+    "channel_rmse_2_0_lower",
+    "channel_rmse_2_0_upper",
+    "channel_atr_1_5_state",
+    "channel_atr_1_5_lower",
+    "channel_atr_1_5_upper",
+    "channel_atr_2_0_state",
+    "channel_atr_2_0_lower",
+    "channel_atr_2_0_upper",
+    "trendbreak_up@atom_features.parquet",
+    "trendbreak_down@atom_features.parquet",
+    "multiple_low_retouch_ols@atom_features.parquet",
+    "multiple_low_retouch_robust@atom_features.parquet",
+    "external_component__A1_volatility_breakout__donchian_high_20",
+    "external_component__S3_darvas_box__donchian_high_20",
+    "external_component__A2_timeseries_momentum__roc_90",
+    "external_component__A2_timeseries_momentum__close_above_sma_50",
+    "external_component__A2_timeseries_momentum__rising_edge",
+    "external_component__C1_mean_reversion__rsi_14_below_30_cross",
+    "external_component__C2_support_resistance__prior_low_20_within_1pct",
+    "external_component__C2_support_resistance__bullish_bar",
+    "external_component__S1_gap_and_go__gap_up_4pct",
+    "external_component__S1_gap_and_go__rvol20_2x",
+    "external_component__S1_gap_and_go__close_position_75pct",
+    "external_component__S2_vcp_breakout__sma50_gt_sma150",
+    "external_component__S2_vcp_breakout__atr_pct_contraction20",
+    "external_component__S2_vcp_breakout__pivot10_break",
+    "external_component__S2_vcp_breakout__rvol20_1_5x",
+    "external_component__S4_rsi2_reversion__rsi_2_below_5",
+    "external_component__S4_rsi2_reversion__close_above_sma_200",
+    "external_component__S4_rsi2_reversion__rising_edge",
+    "external_component__S5_high_tight_flag__pole20_30pct",
+    "external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+    "external_component__S5_high_tight_flag__flag_high_break",
+    "external_component__S6_new_high_momentum__prior_high_252_break",
+    "external_component__S6_new_high_momentum__rvol20_1_5x",
+    "external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+    "external_component__S7_ttm_squeeze__positive_rising_momentum",
+    "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range",
+    "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+    "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+    "external_component__S9_ema_pullback_continuation__ema20_touch_bounce",
+    "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim",
+    "external_component__S11_golden_cross__sma50_cross_above_sma200",
+    "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+    "external_component__S12_episodic_pivot__gap10pct",
+    "external_component__S12_episodic_pivot__rvol20_2_5x",
+    "external_component__S13_nr7_breakout__prior_nr7",
+    "external_component__S13_nr7_breakout__prior_high_break",
+    "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+    "external_component__S14_adx_trend_breakout__adx14_gt25",
+    "external_component__S15_week52_low_reversal__range252_bottom10pct",
+    "external_component__S15_week52_low_reversal__rsi14_below30_cross",
+    "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4",
+    "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+    "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8",
+    "external_component__S18_pre_holiday_effect__session_before_preholiday_session",
+    "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break",
+    "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break",
+    "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+    "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+    "external_component__S21_rsi2_sma200_connors_exit__rising_edge",
+    "external_component__S22_rsi_adx_ibs__rsi2_below10",
+    "external_component__S22_rsi_adx_ibs__adx14_below20",
+    "external_component__S22_rsi_adx_ibs__ibs_below0_2",
+    "external_component__S22_rsi_adx_ibs__rising_edge",
+    "external_component__S25_macd_rsi_sma200__macd_cross_up",
+    "external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+    "external_component__S25_macd_rsi_sma200__close_above_sma200",
+    "external_component__S26_rsi14_sma200_dip__rsi14_below30",
+    "external_component__S26_rsi14_sma200_dip__close_above_sma200",
+    "external_component__S26_rsi14_sma200_dip__rising_edge",
+    "pca120_k3_rmse2_lower_break",
+    "pca120_k3_z60_below_neg2",
+    "pca60_k3_rmse2_lower_break",
+    "pca60_k3_z60_below_neg2",
+    "pca60_k5_rmse2_lower_break",
+    "pca60_k5_z60_below_neg2",
+    "sector_neutral_momentum_top10_12_1",
+    "sector_neutral_momentum_top10_12_2",
+    "sector_neutral_momentum_top10_9_1",
+    "sector_ols120_rmse2_lower_break",
+    "sector_ols120_z60_below_neg2",
+    "sector_ols60_rmse2_lower_break",
+    "sector_ols60_z60_below_neg2",
+    "sector_residual_momentum_top10_126d",
+    "sector_residual_momentum_top10_21d",
+    "sector_residual_momentum_top10_63d",
+    "sector_reversal_bottom10_20d",
+    "sector_reversal_bottom10_5d",
+    "sector_reversal_bottom10_blend5d20d",
+    "sector_ols60_residual",
+    "sector_ols120_residual",
+    "pca60_k3_residual",
+    "pca120_k3_residual",
+    "pca60_k5_residual",
+    "sector_ols60_level",
+    "sector_ols60_trend",
+    "sector_ols60_rmse",
+    "sector_ols60_below_rmse2",
+    "sector_ols60_z60",
+    "sector_ols120_level",
+    "sector_ols120_trend",
+    "sector_ols120_rmse",
+    "sector_ols120_below_rmse2",
+    "sector_ols120_z60",
+    "pca60_k3_level",
+    "pca60_k3_trend",
+    "pca60_k3_rmse",
+    "pca60_k3_below_rmse2",
+    "pca60_k3_z60",
+    "pca120_k3_level",
+    "pca120_k3_trend",
+    "pca120_k3_rmse",
+    "pca120_k3_below_rmse2",
+    "pca120_k3_z60",
+    "pca60_k5_level",
+    "pca60_k5_trend",
+    "pca60_k5_rmse",
+    "pca60_k5_below_rmse2",
+    "pca60_k5_z60",
+    "sector_relative_5d",
+    "sector_relative_20d",
+    "sector_relative_blend_rank",
+    "sector_neutral_momentum_12_1",
+    "sector_neutral_momentum_9_1",
+    "sector_neutral_momentum_12_2",
+    "residual_momentum_21d",
+    "residual_momentum_63d",
+    "residual_momentum_126d"
+  ],
+  "horizons_sessions": [
+    1,
+    5,
+    20
+  ],
+  "input_hashes": {
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_posthoc_v1.json": "af376f4e291c2b63af596a58a15a4bf291f69186bb2ae3a0cfdf4898dbbc1493",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174625_core_universe_bundle\\atom_catalog.json": "cf1104786dcf0a3a74b287139b3a5206072f681dc4b05b59e0dd6e766d19a5a2",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_universe_v1.json": "5099dc9a7d0b7a52366e9e2059f9762064789b683dd026b8647a0ca1c60f0f4a",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\prices.csv": "1bf823edfd282d616a97d8f0a1d7009295612532052ee177b2bd88e2470233a4",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\sessions.csv": "01bec1482b152747f769a97e58befd895d8aa18d6ab64ecce88ca14eb8452fad",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\atom_posthoc.py": "4f2beaab10e42fd6f6a99f7558c5f6f6f233574820e58d6e31fe0858b8c1126b",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\__main__.py": "fff98486bbd2795f4d72eff7c787623a2f9856d582c48674fb112338984fe065",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\regime.py": "88effca837f0263e265754efee1fc7609555bdae6c96888dd1a2031dcccc2ae0",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\manifest.json": "95fd127cc1072c4e33007d7463ab885be1413caf40e70eb2abe1f9a5ec0821f4",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\manifest.json": "30c6655c1ecc3dc3ccb1cf13c5b7160c81bb710a628593991d9c18d7f32a3ac9",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\manifest.json": "3ca2e7bdbe9242b5489e3f124acee31de6dcc324a4bed546e64f5c5fff9d2939"
+  },
+  "price_basis": "SPLIT_ADJUSTED_CLOSE_NO_DIVIDENDS_NO_COSTS",
+  "scope": "FULL_PERIOD_POSTHOC_NOT_OOS_NOT_BACKTEST",
+  "seed": 20260920,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "hostname": "DESKTOP-913F3L4",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.0"
+  },
+  "atom_sources": [
+    {
+      "selector": "bollinger_lower_break",
+      "run_id": "20260918T171457_ba5c9a201918",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet",
+      "source_sha256": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+    },
+    {
+      "selector": "bollinger_upper_break",
+      "run_id": "20260918T171457_ba5c9a201918",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet",
+      "source_sha256": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+    },
+    {
+      "selector": "donchian20_breakout",
+      "run_id": "20260918T171457_ba5c9a201918",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet",
+      "source_sha256": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+    },
+    {
+      "selector": "rmse2_lower_break",
+      "run_id": "20260918T171457_ba5c9a201918",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet",
+      "source_sha256": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+    },
+    {
+      "selector": "s13_nr7_breakout",
+      "run_id": "20260918T171457_ba5c9a201918",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet",
+      "source_sha256": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+    },
+    {
+      "selector": "s8_volatility_breakout",
+      "run_id": "20260918T171457_ba5c9a201918",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171457_ba5c9a201918\\signals.parquet",
+      "source_sha256": "63e0caa1247edc5b94afe69a74795db4859d06ace5c9440efcb85492de9a729a"
+    },
+    {
+      "selector": "channel_atr_1_5_above_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_1_5_above_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_1_5_below_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_1_5_below_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_2_0_above_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_2_0_above_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_2_0_below_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_atr_2_0_below_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_1_5_above_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_1_5_above_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_1_5_below_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_1_5_below_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_2_0_above_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_2_0_above_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_2_0_below_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "channel_rmse_2_0_below_return_inside",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "external_component__C3_low_volatility__cross_sectional_realized_vol_20_bottom5_every20",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "external_component__S23_momentum_12_1__monthly_cross_sectional_12_1_return_top25pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "external_component__S24_week52_high_proximity__monthly_close_5_to10pct_below_high252",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "multiple_low_retouch_ols@signals.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "multiple_low_retouch_robust@signals.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "rmse_1_5_below_touch",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "trendbreak_down@signals.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "trendbreak_up@signals.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet",
+      "source_sha256": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23"
+    },
+    {
+      "selector": "rsi_14",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "rsi_bucket",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "cloud_state",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "tenkan_kijun_state",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "month",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "quarter",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "day_of_week",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "support_level",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "resistance_level",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "dist_to_support_pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "dist_to_resistance_pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "fib_pct_120",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "fib_zone_120",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "fib_pullback_38_2_61_8",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "near_double_bottom",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "near_double_top",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "days_since_earnings",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_rmse_1_5_state",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_rmse_1_5_lower",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_rmse_1_5_upper",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_rmse_2_0_state",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_rmse_2_0_lower",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_rmse_2_0_upper",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_atr_1_5_state",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_atr_1_5_lower",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_atr_1_5_upper",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_atr_2_0_state",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_atr_2_0_lower",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "channel_atr_2_0_upper",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "trendbreak_up@atom_features.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "trendbreak_down@atom_features.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "multiple_low_retouch_ols@atom_features.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "multiple_low_retouch_robust@atom_features.parquet",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\atom_features.parquet",
+      "source_sha256": "fd9e83d1f09fe499341d8829df7c72266a8de27ba46b30ec73e31455a7e85a0a"
+    },
+    {
+      "selector": "external_component__A1_volatility_breakout__donchian_high_20",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S3_darvas_box__donchian_high_20",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__A2_timeseries_momentum__roc_90",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__A2_timeseries_momentum__close_above_sma_50",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__A2_timeseries_momentum__rising_edge",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__C1_mean_reversion__rsi_14_below_30_cross",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__C2_support_resistance__prior_low_20_within_1pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__C2_support_resistance__bullish_bar",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S1_gap_and_go__gap_up_4pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S1_gap_and_go__rvol20_2x",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S1_gap_and_go__close_position_75pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S2_vcp_breakout__sma50_gt_sma150",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S2_vcp_breakout__atr_pct_contraction20",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S2_vcp_breakout__pivot10_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S2_vcp_breakout__rvol20_1_5x",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S4_rsi2_reversion__rsi_2_below_5",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S4_rsi2_reversion__close_above_sma_200",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S4_rsi2_reversion__rising_edge",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S5_high_tight_flag__pole20_30pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S5_high_tight_flag__flag_high_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S6_new_high_momentum__prior_high_252_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S6_new_high_momentum__rvol20_1_5x",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S7_ttm_squeeze__positive_rising_momentum",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S9_ema_pullback_continuation__ema20_touch_bounce",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S11_golden_cross__sma50_cross_above_sma200",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S12_episodic_pivot__gap10pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S12_episodic_pivot__rvol20_2_5x",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S13_nr7_breakout__prior_nr7",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S13_nr7_breakout__prior_high_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S14_adx_trend_breakout__adx14_gt25",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S15_week52_low_reversal__range252_bottom10pct",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S15_week52_low_reversal__rsi14_below30_cross",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S18_pre_holiday_effect__session_before_preholiday_session",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S21_rsi2_sma200_connors_exit__rising_edge",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S22_rsi_adx_ibs__rsi2_below10",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S22_rsi_adx_ibs__adx14_below20",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S22_rsi_adx_ibs__ibs_below0_2",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S22_rsi_adx_ibs__rising_edge",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S25_macd_rsi_sma200__macd_cross_up",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S25_macd_rsi_sma200__close_above_sma200",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S26_rsi14_sma200_dip__rsi14_below30",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S26_rsi14_sma200_dip__close_above_sma200",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "external_component__S26_rsi14_sma200_dip__rising_edge",
+      "run_id": "20260918T171424_66921a6fe530",
+      "storage": "external_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_atom_features.parquet",
+      "source_sha256": "099bd962a7b533550a665993f049a128df2deeca1aa8f2f97f3c4d2f0da3d4de"
+    },
+    {
+      "selector": "pca120_k3_rmse2_lower_break",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "pca120_k3_z60_below_neg2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "pca60_k3_rmse2_lower_break",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "pca60_k3_z60_below_neg2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "pca60_k5_rmse2_lower_break",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "pca60_k5_z60_below_neg2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_neutral_momentum_top10_12_1",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_neutral_momentum_top10_12_2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_neutral_momentum_top10_9_1",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_ols120_rmse2_lower_break",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_ols120_z60_below_neg2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_ols60_rmse2_lower_break",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_ols60_z60_below_neg2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_residual_momentum_top10_126d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_residual_momentum_top10_21d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_residual_momentum_top10_63d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_reversal_bottom10_20d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_reversal_bottom10_5d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_reversal_bottom10_blend5d20d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "signals.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\signals.parquet",
+      "source_sha256": "3fddc972e5712c7311ec592ce6efca8dd8750f34613589e2c0456fa38cdbb3ee"
+    },
+    {
+      "selector": "sector_ols60_residual",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols120_residual",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k3_residual",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca120_k3_residual",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k5_residual",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols60_level",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols60_trend",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols60_rmse",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols60_below_rmse2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols60_z60",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols120_level",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols120_trend",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols120_rmse",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols120_below_rmse2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_ols120_z60",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k3_level",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k3_trend",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k3_rmse",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k3_below_rmse2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k3_z60",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca120_k3_level",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca120_k3_trend",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca120_k3_rmse",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca120_k3_below_rmse2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca120_k3_z60",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k5_level",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k5_trend",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k5_rmse",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k5_below_rmse2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "pca60_k5_z60",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_relative_5d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_relative_20d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_relative_blend_rank",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_neutral_momentum_12_1",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_neutral_momentum_9_1",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "sector_neutral_momentum_12_2",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "residual_momentum_21d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "residual_momentum_63d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    },
+    {
+      "selector": "residual_momentum_126d",
+      "run_id": "20260918T174531_3860fcd4a165",
+      "storage": "panel_atom_features.parquet",
+      "source_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174531_3860fcd4a165\\panel_atom_features.parquet",
+      "source_sha256": "e0840cea547a4baf4de35f399f2152c2aa3be82774d8a703c6195ed24e99b0c3"
+    }
+  ],
+  "progress": {
+    "stage": "COMPLETED",
+    "completed_units": 543,
+    "expected_units": 543,
+    "success": 543,
+    "insufficient_sample": 0,
+    "data_blocked": 0,
+    "errors": 0,
+    "last_updated_at": "2026-09-20T13:05:18.222319+00:00",
+    "current_unit": null
+  },
+  "finished_at": "2026-09-20T13:05:18.222319+00:00",
+  "runtime": {
+    "elapsed_seconds": 13885.845675899996,
+    "peak_memory_note": "measure process externally; pandas tables are processed one atom at a time"
+  },
+  "output_hashes": {
+    "summary.csv": "91c33681ff2a772a6834a15c085a4d7f33fe7a4c39d3db8b5491475ed8a387aa",
+    "regime_metrics.csv": "e9e90661d8bc89d02efc6001a5d0d761e27ba7059d1f786e85e2fe26f806253d",
+    "time_metrics.csv": "963fe5299a2ed45d2652d2f95eb6da9000d70f0cefb55eeceb89e5096af2a4c7",
+    "feature_bins.csv": "25f366db88bbb970fd09914f671e1860576531887a09c797f0b75d138b2c8f34",
+    "feature_importance.csv": "7b83b2406b6ffd263157c30e4acd98639fb7e433e1c47ddc657ce7a659abadb3",
+    "candidate_rules.csv": "b050da6b5b855c0f545426cd78a0fcb94e0cadf0a323df02a186201619fe54e8",
+    "candidate_stability.csv": "1d459a3b536ab5ecf87116fe2598eeedde1198618af1c3ab283589f6f3c8aba6",
+    "top_bottom_examples.csv": "6641b5421fd8a6d73d1c2f7a1c73823260a56435f9c8dc91844d5c4f99fde80a",
+    "concentration.csv": "b2d98e9694295a883c94599deb0fac4d15bbdbf2fe160fc54145cc66b8c9a37c",
+    "data_quality.csv": "95e3ae74f4aa5dbc8f8ab4405014bcd8034a5de11059b767402101201ffb0237",
+    "model_diagnostics.csv": "753777484b6a5e8993a190610a0b8e24ed03014a7ac132ebaddff6478518c48a",
+    "fold_assignments.csv": "855c4e26c3cbd7963c69a6d861a806808e024d301ae50862e48371f490ab26c7",
+    "rule_search_audit.csv": "d724b8eea09532d006cc862b95c9503b8da47a4f5c54bc049ef5c3c08b93c46c",
+    "feature_specifications.csv": "f511ddd23c889337914c6c083f08d9631e1ddfb631bd344a24fbd0d742f89d01",
+    "candidate_definitions.json": "7d0addde17069b75288860b8ef605b38fabd56312cfef2db39d8fac1c7fd7330",
+    "analysis_report.html": "6ac03482a3986e89f737ab540c81bf4d564a72367e68c83ab67c757601b75091"
+  }
+}

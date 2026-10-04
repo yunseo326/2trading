@@ -1,0 +1,13 @@
+﻿strategy_index,strategy_or_version,status,reason
+S03-S04,Trendlines with Breaks v1 realtime,INCLUDED,Closed trades directly persisted; signal date restored as the prior trading session.
+S20,Best5 max-CAGR v2 accepted portfolios,INCLUDED,Only accepted closed trades; data-cutoff open positions excluded because no actual sell occurred.
+S22,S8/S3 ATR replacement v1,INCLUDED,"Entry and exit actions paired within each persisted policy, period, and cost mode."
+S23,Best5 rotation + stop grid v1,INCLUDED,Entry and exit actions paired within each persisted strategy/config ledger.
+S24,S8 reverse design baseline,ALIAS_NOT_DUPLICATED,The persisted baseline ledger is the same authoritative no-rotation path already present in ATR replacement net baseline.
+S01,ML Regression Trend monthly,NO_TRADES,Screener output only; no entry/exit portfolio rules existed.
+S02,Trendlines backpaint v0,NO_TRADES,Look-ahead visualization was abandoned before a valid execution record.
+S05-S13,Channel/Bollinger and feature event paths,CANDIDATES_NOT_SELECTED,"Files contain every signal's hypothetical path. Portfolio outputs retain NAV only, so actual selected trades cannot be proven."
+S14-S19,Top5 raw paths and channel combinations,CANDIDATES_NOT_SELECTED,Raw path tables are not slot-selected ledgers; included only where Best5 accepted journal or rotation ledger proves selection.
+S25,S8 continuous exit walk-forward,SUMMARY_ONLY,"Selections and aggregate results remain, but its completed trade ledger was not persisted."
+S26,S8 AI ranking overlays,SUMMARY_ONLY,"Portfolio checks and model outputs remain, but selected buy/sell ledger was not persisted."
+S27,S8 + S3 overlap portfolios,SUMMARY_ONLY,"Aggregate NAV/annual results remain, but selected buy/sell ledger was not persisted."

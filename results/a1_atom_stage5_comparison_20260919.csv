@@ -1,0 +1,3 @@
+strategy,run_id,entry_rule,exit_rule,completed_trades,open_positions,mean_trade_return,median_trade_return,win_rate,mean_holding_sessions,rejected_entry_events,fixed_2000_completed_pnl
+A1 single,20260919T030758_64f162b3b012,donchian20_breakout,max_hold_20,1370,6,0.0210506205870582,0.009938511649998816,0.5408759124087591,20.0,100710,57678.700409
+A1 AND Bollinger,20260919T035227_f06558e11141,donchian20_breakout AND bollinger_upper_break,bollinger_lower_break OR max_hold_20,1433,9,0.014963735568880625,0.010462845833845602,0.5478018143754362,18.80460572226099,28367,42886.066140

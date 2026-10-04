@@ -1,0 +1,13 @@
+ticker,date,category,strategy,version
+MSFT,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM63
+AAPL,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM63
+NVDA,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM63
+,2026-08-31,OPEN_AT_DATA_END,Short Cross-sectional Momentum,MOM63
+MSFT,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM21
+AAPL,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM21
+NVDA,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM21
+,2026-08-31,OPEN_AT_DATA_END,Short Cross-sectional Momentum,MOM21
+AAPL,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM126
+MSFT,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM126
+NVDA,2026-07-31,MISSING_EXECUTION_BAR,Short Cross-sectional Momentum,MOM126
+,2026-08-31,OPEN_AT_DATA_END,Short Cross-sectional Momentum,MOM126

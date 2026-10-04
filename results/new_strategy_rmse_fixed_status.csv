@@ -1,0 +1,6 @@
+strategy,version,status,reason
+Sector Residual RMSE2,OLS60,COMPLETED,
+Sector Residual RMSE2,OLS120,COMPLETED,
+PCA Residual RMSE2,PCA60_K3,COMPLETED,
+PCA Residual RMSE2,PCA120_K3,COMPLETED,
+PCA Residual RMSE2,PCA60_K5,COMPLETED,

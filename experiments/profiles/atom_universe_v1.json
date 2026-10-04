@@ -1,0 +1,13 @@
+{
+  "profile_version": "CORE_ATOM_UNIVERSE_V1",
+  "snapshot": "data/snapshots/6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "snapshot_manifest_sha256": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+  "expected_tickers": 500,
+  "start_date": "2015-01-01",
+  "end_date": "2025-12-31",
+  "availability": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+  "survivorship_bias": "CURRENT_CONSTITUENTS_REPLAYED_HISTORICALLY",
+  "exception_policy": "NO_ALIAS_BACKFILL_OR_PRICE_REPAIR",
+  "historical_501_runs": "PRESERVED_AUDIT_ONLY_NOT_CORE_DEFAULT",
+  "panel_factor_contract": "AUXILIARY_LEGACY_AUTO_ADJUSTED_ETF_CACHE_HASHED_SEPARATELY"
+}

@@ -1,0 +1,7 @@
+atom,signal_count,ticker_count,first_date,last_date
+bollinger_lower_break,36200,500,2015-01-02,2025-12-31
+bollinger_upper_break,38105,500,2015-01-02,2025-12-30
+donchian20_breakout,105581,500,2015-01-02,2025-12-30
+rmse2_lower_break,18105,498,2015-01-02,2025-12-31
+s13_nr7_breakout,70883,501,2015-01-02,2025-12-30
+s8_volatility_breakout,285331,501,2015-01-02,2025-12-31

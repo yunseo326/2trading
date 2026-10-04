@@ -1,0 +1,4 @@
+ticker,category,details
+,PCA_UNIVERSE_TOO_SMALL,pca60_k3:2014-03-31 00:00:00:eligible=0 minimum=100
+,PCA_UNIVERSE_TOO_SMALL,pca120_k3:2014-06-25 00:00:00:eligible=0 minimum=100
+,PCA_UNIVERSE_TOO_SMALL,pca60_k5:2014-03-31 00:00:00:eligible=0 minimum=100

@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-10-04T14:56:23.3265172+09:00",
+  "finished_at": "2026-10-04T14:56:28.4313504+09:00",
+  "success": true,
+  "exit_code": 0,
+  "log_path": "C:\\Users\\SAMSUNG\\2trading\\logs\\daily_update\\daily_update_2026-10-04_14-56-23.log",
+  "dashboard_url": "https://yunseo326.github.io/breakout-report/reports/best5-daily-dashboard.html",
+  "notification_enabled": false,
+  "notification_sent": false,
+  "notification_error": null,
+  "latest_report_path": "C:\\Users\\SAMSUNG\\2trading\\logs\\daily_update\\latest_status.md",
+  "no_op": true
+}

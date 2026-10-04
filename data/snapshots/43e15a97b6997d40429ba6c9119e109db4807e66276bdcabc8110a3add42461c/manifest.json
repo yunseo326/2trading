@@ -1,0 +1,18 @@
+{
+  "provider": "Yahoo Finance via yfinance 1.7.0",
+  "calendar_source": "NYSE",
+  "universe_name": "Representative TrendBreak AAPL/NVDA",
+  "universe_as_of_date": "2026-09-15",
+  "universe_symbols": [
+    "AAPL",
+    "NVDA"
+  ],
+  "price_basis": "RAW_AND_SPLIT_ONLY",
+  "synthetic": false,
+  "exceptions_file": "exceptions.csv",
+  "audit_file": "audit.json",
+  "parent_snapshot": "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "whole_security_exclusions": [
+    "HUBB"
+  ]
+}

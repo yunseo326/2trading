@@ -1,0 +1,54 @@
+{
+  "pipeline_id": "panel_sr_rev_blend5d20d_core",
+  "pipeline_run_id": "20260919T172902_3617bb4efd22",
+  "created_at": "2026-09-19T17:29:02.384132+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipelines\\panel_sr_rev_blend5d20d_core.json",
+  "final_status": "COMPLETED",
+  "snapshot_id": "6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "reused_atom_run_ids": [
+    "20260918T174531_3860fcd4a165"
+  ],
+  "generated_atom_run_ids": [],
+  "effective_strategy_definition": "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T172902_3617bb4efd22\\effective_strategy_definition.json",
+  "backtest_run_id": "20260919T172905_0f3a2d0cf6c2",
+  "baseline_run_id": "20260919T030758_64f162b3b012",
+  "analysis_outputs": [
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T172902_3617bb4efd22\\analysis\\analysis_report.html",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T172902_3617bb4efd22\\analysis\\analysis_summary.json",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T172902_3617bb4efd22\\analysis\\comparison.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T172902_3617bb4efd22\\analysis\\holding_analysis.csv",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\pipeline_runs\\20260919T172902_3617bb4efd22\\analysis\\trade_analysis.csv"
+  ],
+  "stages": {
+    "snapshot": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T17:29:02.453397+00:00"
+    },
+    "atoms": {
+      "status": "REUSED",
+      "families": {
+        "panel": {
+          "status": "REUSED",
+          "run_id": "20260918T174531_3860fcd4a165",
+          "requested_atoms": [
+            "sector_reversal_bottom10_blend5d20d"
+          ]
+        }
+      },
+      "finished_at": "2026-09-19T17:29:05.288805+00:00"
+    },
+    "backtest": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T17:33:21.440091+00:00"
+    },
+    "analysis": {
+      "status": "COMPLETED",
+      "finished_at": "2026-09-19T17:33:21.705716+00:00"
+    }
+  },
+  "snapshot_manifest_sha256": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+  "strategy_name": "SR_REV Blend5D20D — Core pipeline",
+  "backtest_run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\panel_sr_rev_blend5d20d_core\\20260919T172905_0f3a2d0cf6c2",
+  "comparison_status": "COMPARABLE",
+  "finished_at": "2026-09-19T17:33:21.705716+00:00"
+}

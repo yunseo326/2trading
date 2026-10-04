@@ -1,0 +1,12 @@
+﻿section,metric,value,final_capital,cagr_pct,max_dd_pct,calmar
+signal_overlap,s8_unique_ticker_days,273458.0,,,,
+signal_overlap,s3_unique_ticker_days,103026.0,,,,
+signal_overlap,shared_ticker_days,63060.0,,,,
+signal_overlap,s3_signals_also_s8_pct,61.20785044551861,,,,
+signal_overlap,jaccard_pct,20.119710041349737,,,,
+dependence,daily_return_correlation,0.6389808082509666,,,,
+dependence,both_negative_days_pct,33.02063789868668,,,,
+dependence,joint_loss_given_either_loss_pct,57.70491803278689,,,,
+portfolio,S8,,5437995.011056639,45.79684737622023,-45.93988997513563,0.9968863095015504
+portfolio,S3,,2724775.4657797785,36.593897038668224,-36.13316315603781,1.0127509977645959
+portfolio,S8_S3_daily_rebalanced_50_50,,4255450.28231154,42.4622863497645,-40.930681984579984,1.037419468499487

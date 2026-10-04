@@ -1,0 +1,30 @@
+{
+  "source_project": "2trading",
+  "source_family": "Atomic signal strategies",
+  "strategy_code": "S13_COMMON_CONTRACT_CORE",
+  "strategy_name": "S13 NR7 breakout — common 20-session Core contract",
+  "version": "v1_close_fee002_hold20",
+  "experiment_id": "s13_common_contract_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "The S13 NR7-breakout entry atom can be compared with A1 under the same holding, capacity, execution and cost contract",
+  "changes": "Pipeline-managed S13 entry; stored atom score ranking; maximum hold 20 sessions; no duplicate ticker; 10 positions; same-day close; 0.2% round-trip cost",
+  "validation_plan": "Reuse the exact frozen S13 atom, execute the 2015-2025 Core snapshot, and compare trade and holding metrics with the explicit A1 baseline",
+  "required_lookback_sessions": 20,
+  "parameters": {
+    "entry": {"atom": "s13_nr7_breakout"},
+    "rank_atom": "s13_nr7_breakout",
+    "rank_sign": 1,
+    "max_holding_sessions": 20,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pipeline_id": "external_c2_support_resistance_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__C2_support_resistance__bullish_bar",
+        "external_component__C2_support_resistance__prior_low_20_within_1pct"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_c2_support_resistance_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

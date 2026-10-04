@@ -1,0 +1,21 @@
+{
+  "pipeline_id": "external_s22_rsi_adx_ibs_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__S22_rsi_adx_ibs__adx14_below20",
+        "external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "external_component__S22_rsi_adx_ibs__rising_edge",
+        "external_component__S22_rsi_adx_ibs__rsi2_below10"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_s22_rsi_adx_ibs_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

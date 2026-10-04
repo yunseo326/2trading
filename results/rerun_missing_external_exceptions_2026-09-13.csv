@@ -1,0 +1,2 @@
+﻿strategy_name,market,stage,error
+ALL,KR,universe,RuntimeError('historical KR cached universe unavailable')

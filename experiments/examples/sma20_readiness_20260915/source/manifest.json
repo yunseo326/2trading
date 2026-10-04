@@ -1,0 +1,1 @@
+{"provider": "synthetic_readiness_test", "synthetic": true, "calendar_source": "SYNTHETIC", "universe_name": "Synthetic two symbols", "universe_as_of_date": "2024-01-02", "universe_symbols": ["AAA", "BBB"], "price_basis": "RAW_AND_SPLIT_ONLY"}

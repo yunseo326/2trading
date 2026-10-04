@@ -1,0 +1,718 @@
+{
+  "contract": "ATOM_POSTHOC_V1",
+  "candidates": [
+    {
+      "atom": "s8_volatility_breakout",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high252_distance",
+          "op": "<=",
+          "value": -0.29739296286450356,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 284782,
+      "candidate_count": 28254,
+      "improvement": 0.0012680337080373707,
+      "risk_change": {
+        "p10": -0.012426746765054505,
+        "cvar10": -0.02144692566370067,
+        "mae": -0.006100067820998896
+      },
+      "evidence_features": [
+        "sma50_distance",
+        "return_60",
+        "sma200_distance",
+        "high252_distance",
+        "spy_volatility_20",
+        "atr14_pct",
+        "atr14_pct_change_5",
+        "prior_range",
+        "intraday_return"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "s8_volatility_breakout",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.0553190705075286,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 284447,
+      "candidate_count": 28302,
+      "improvement": 0.008531826155337824,
+      "risk_change": {
+        "p10": -0.007880842233387024,
+        "cvar10": -0.02100491995800792,
+        "mae": -0.009528561710863283
+      },
+      "evidence_features": [
+        "sma50_distance",
+        "spy_return_60",
+        "return_60",
+        "atr14_pct_change_5",
+        "return_20",
+        "atr14_pct",
+        "prior_range",
+        "intraday_return",
+        "high252_distance",
+        "spy_volatility_20"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "s8_volatility_breakout",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.05535343779585278,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 282875,
+      "candidate_count": 28284,
+      "improvement": 0.04068142716336652,
+      "risk_change": {
+        "p10": 0.016400598455650173,
+        "cvar10": 0.019545261503070774,
+        "mae": -0.005977149556727783
+      },
+      "evidence_features": [
+        "return_20",
+        "spy_return_60",
+        "sma50_distance",
+        "atr14_pct",
+        "volume_multiple_20",
+        "atr14_pct_change_5",
+        "prior_range",
+        "intraday_return",
+        "high252_distance",
+        "spy_volatility_20"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__A2_timeseries_momentum__rising_edge",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "sma50_distance",
+          "op": ">=",
+          "value": 0.07452661800020444,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 42911,
+      "candidate_count": 4292,
+      "improvement": 0.0011760387196501868,
+      "risk_change": {
+        "p10": -0.0029095267662331593,
+        "cvar10": -0.0038493737968550157,
+        "mae": -0.0016945919398437433
+      },
+      "evidence_features": [
+        "atr14_pct",
+        "volume_multiple_20",
+        "sma20_distance",
+        "prior_range",
+        "spy_return_5",
+        "return_20",
+        "return_60",
+        "sma50_distance",
+        "market_regime"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__A2_timeseries_momentum__rising_edge",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03539664295769954,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 42887,
+      "candidate_count": 4289,
+      "improvement": 0.0034917357488169322,
+      "risk_change": {
+        "p10": -0.03301574774190532,
+        "cvar10": -0.04702353948335056,
+        "mae": -0.020945574235554383
+      },
+      "evidence_features": [
+        "atr14_pct",
+        "spy_volatility_20",
+        "spy_return_60",
+        "market_regime",
+        "sma200_distance",
+        "return_20",
+        "return_60",
+        "sma50_distance"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__A2_timeseries_momentum__rising_edge",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.04385546240291116,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.027800461766422712,
+          "quantile": 0.75,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 42681,
+      "candidate_count": 2245,
+      "improvement": 0.023538845086260043,
+      "risk_change": {
+        "p10": -0.012934090462357134,
+        "cvar10": -0.015517686458129176,
+        "mae": -0.016820678814113664
+      },
+      "evidence_features": [
+        "spy_return_60",
+        "atr14_pct",
+        "market_regime",
+        "spy_volatility_20",
+        "return_20",
+        "return_60",
+        "sma50_distance"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "rsi_14",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "sma20_distance",
+          "op": "<=",
+          "value": -0.04896856475172895,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 36.36023578788088,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1333176,
+      "candidate_count": 91471,
+      "improvement": 0.0012285224550234045,
+      "risk_change": {
+        "p10": -0.010130694053212541,
+        "cvar10": -0.022854574980503625,
+        "mae": -0.006044009121095845
+      },
+      "evidence_features": [
+        "atr14_pct_change_5",
+        "dollar_liquidity_20",
+        "sma20_distance",
+        "high20_distance",
+        "sma50_distance",
+        "return_5",
+        "return_20",
+        "atr14_pct",
+        "market_regime",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "rsi_14",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.11739273251873844,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 52.48469803733144,
+          "quantile": 0.5,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1331176,
+      "candidate_count": 130496,
+      "improvement": 0.004982745072488963,
+      "risk_change": {
+        "p10": -0.025235318771006987,
+        "cvar10": -0.05290680599345356,
+        "mae": -0.0178277963495946
+      },
+      "evidence_features": [
+        "return_20",
+        "dollar_liquidity_20",
+        "high20_distance",
+        "sma20_distance",
+        "atr14_pct_change_5",
+        "return_5",
+        "atr14_pct",
+        "market_regime",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "rsi_14",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.11753862115904301,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 68.00884365398416,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1323676,
+      "candidate_count": 132250,
+      "improvement": 0.019896066050809826,
+      "risk_change": {
+        "p10": -0.03292120000035112,
+        "cvar10": -0.06282195292277176,
+        "mae": -0.029180297362272248
+      },
+      "evidence_features": [
+        "return_20",
+        "dollar_liquidity_20",
+        "high20_distance",
+        "sma20_distance",
+        "atr14_pct_change_5",
+        "return_5",
+        "atr14_pct",
+        "market_regime",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "cloud_state",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05966884601839528,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "below",
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1331628,
+      "candidate_count": 70782,
+      "improvement": 0.0032474752973572084,
+      "risk_change": {
+        "p10": -0.014548138173123028,
+        "cvar10": -0.03189811438337003,
+        "mae": -0.00802929600355586
+      },
+      "evidence_features": [
+        "spy_return_60",
+        "high252_distance",
+        "atr14_pct",
+        "return_60",
+        "spy_return_5",
+        "sma20_distance",
+        "sma50_distance",
+        "sma200_distance",
+        "market_regime",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "cloud_state",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05966884601839528,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "below",
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1329632,
+      "candidate_count": 70782,
+      "improvement": 0.014224732122035805,
+      "risk_change": {
+        "p10": -0.015411084082266976,
+        "cvar10": -0.04647995206018446,
+        "mae": -0.01576223252859154
+      },
+      "evidence_features": [
+        "spy_return_60",
+        "atr14_pct",
+        "return_60",
+        "high252_distance",
+        "sma200_distance",
+        "sma20_distance",
+        "sma50_distance",
+        "market_regime",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "cloud_state",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05990191971861247,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "below",
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1322147,
+      "candidate_count": 70314,
+      "improvement": 0.04897771808972298,
+      "risk_change": {
+        "p10": 0.009862338695077202,
+        "cvar10": 0.008842316960868679,
+        "mae": -0.014116021353106273
+      },
+      "evidence_features": [
+        "spy_return_60",
+        "atr14_pct",
+        "return_60",
+        "high252_distance",
+        "sma200_distance",
+        "sma20_distance",
+        "sma50_distance",
+        "market_regime",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "month",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "return_5",
+          "op": "<=",
+          "value": 0.024482880808608054,
+          "quantile": 0.75,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "11",
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1333764,
+      "candidate_count": 73908,
+      "improvement": 0.0016514562535590081,
+      "risk_change": {
+        "p10": 0.002096577989617633,
+        "cvar10": 0.003915512341873477,
+        "mae": 0.0016951422357068223
+      },
+      "evidence_features": [
+        "return_5",
+        "spy_return_60",
+        "sma50_distance",
+        "atr14_pct",
+        "high252_distance",
+        "market_regime",
+        "spy_return_20",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "month",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "prior_range",
+          "op": ">=",
+          "value": 0.01387423580620167,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "11",
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1331764,
+      "candidate_count": 83464,
+      "improvement": 0.00626143462687003,
+      "risk_change": {
+        "p10": 0.001743817978457976,
+        "cvar10": 0.005863154595110179,
+        "mae": 0.0011946363122131397
+      },
+      "evidence_features": [
+        "gap",
+        "prior_range",
+        "return_5",
+        "spy_return_60",
+        "sma50_distance",
+        "market_regime",
+        "spy_return_20",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "month",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": 0.037094209682153156,
+          "quantile": 0.5,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "10",
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 1324264,
+      "candidate_count": 78857,
+      "improvement": 0.023200405539337166,
+      "risk_change": {
+        "p10": 0.01524327857242841,
+        "cvar10": 0.02208728035728623,
+        "mae": 0.005550840655679963
+      },
+      "evidence_features": [
+        "spy_return_60",
+        "atr14_pct",
+        "return_20",
+        "sma20_distance",
+        "high20_distance",
+        "market_regime",
+        "spy_return_20",
+        "atom_value"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_reversal_bottom10_5d",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high252_distance",
+          "op": "<=",
+          "value": -0.5213437192971924,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.06967850317244276,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 27650,
+      "candidate_count": 1438,
+      "improvement": 0.004709643846896114,
+      "risk_change": {
+        "p10": -0.04306525866028861,
+        "cvar10": -0.08706543531508967,
+        "mae": -0.02605975686230737
+      },
+      "evidence_features": [
+        "high252_distance",
+        "sma20_distance",
+        "atr14_pct",
+        "sma200_distance",
+        "prior_range",
+        "return_5",
+        "return_20",
+        "spy_return_5",
+        "market_regime"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_reversal_bottom10_5d",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.021852481139578495,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05926793411531406,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 27610,
+      "candidate_count": 2735,
+      "improvement": 0.029111547197046225,
+      "risk_change": {
+        "p10": -0.012005613820480779,
+        "cvar10": -0.051848259355714146,
+        "mae": -0.017474008236638014
+      },
+      "evidence_features": [
+        "atr14_pct",
+        "sma20_distance",
+        "spy_return_60",
+        "high252_distance",
+        "high20_distance",
+        "return_5",
+        "return_20",
+        "spy_return_5",
+        "market_regime"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_reversal_bottom10_5d",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.021834148038659906,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05969230844556572,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "population": "original evaluable atom occurrences at signal-day close",
+      "original_count": 27460,
+      "candidate_count": 2716,
+      "improvement": 0.07307248169727623,
+      "risk_change": {
+        "p10": 0.014418395374106358,
+        "cvar10": 0.0011705894178617449,
+        "mae": -0.0159693069508286
+      },
+      "evidence_features": [
+        "atr14_pct",
+        "spy_return_60",
+        "sma20_distance",
+        "high20_distance",
+        "high252_distance",
+        "return_5",
+        "return_20",
+        "spy_return_5",
+        "market_regime"
+      ],
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    }
+  ]
+}

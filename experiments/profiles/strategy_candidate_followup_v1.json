@@ -1,0 +1,14 @@
+{
+  "contract": "STRATEGY_CANDIDATE_FOLLOWUP_V1",
+  "parent_run": "experiments/posthoc_all_universe_runs/20260922T124005_f7f0f168034c",
+  "snapshot": "data/snapshots/6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+  "output_root": "experiments/strategy_candidate_followup_runs",
+  "research_questions": [
+    "S22 plus high20_distance <= -13.64%, 1R",
+    "S21 AND S10 with S21 and S10 native exit contracts",
+    "S12 gap >= 15%",
+    "S9 ROC63 >= 40%"
+  ],
+  "round_trip_cost_rate": 0.002,
+  "warning": "Fixed follow-up to a post-hoc discovery; BASE_167 is discovery-like and REMAINING_333 is a cross-sectional holdout, not independent time OOS"
+}

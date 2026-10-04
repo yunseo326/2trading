@@ -1,0 +1,17 @@
+{
+  "completed_trades": 1380,
+  "winning_trades": 772,
+  "losing_trades": 608,
+  "win_rate": 0.5594202898550724,
+  "net_return_sum_fixed_notional_units": 42.892616329228005,
+  "positive_return_sum": 98.24946670275901,
+  "negative_return_sum": -55.356850373531024,
+  "largest_trades_whose_sum_equals_total_net": 119,
+  "largest_trade_fraction_whose_sum_equals_total_net": 0.08623188405797101,
+  "largest_winners_for_half_positive_profit": 148,
+  "winner_fraction_for_half_positive_profit": 0.19170984455958548,
+  "elite_definition": "TOP_5_PERCENT_OF_ALL_COMPLETED_TRADES_BY_NET_RETURN",
+  "elite_trade_count": 69,
+  "elite_minimum_trade_return": 0.2926850724777683,
+  "interpretation": "POSTHOC_ASSOCIATION_ONLY_REQUIRES_TEMPORAL_VALIDATION"
+}

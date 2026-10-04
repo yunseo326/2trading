@@ -1,0 +1,122 @@
+<!doctype html><html lang='ko'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap'><style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f5f7fb; --ink:#16213e; --mut:#5b6788; --line:#d9dee8;
+  --accent:#a8531c; --accent-ink:#7a3c14; --channel:#166e63; --breakout:#a8531c;
+  --pos:#1a7a4c; --neg:#b23b3b; --warn-bg:#fdf3df; --warn-line:#d9b667;
+  --note-bg:#f2f6ff; --note-line:#c7d6f5;
+  --serif:"Noto Serif KR",Georgia,serif; --sans:"Noto Sans KR",-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Noto Sans KR",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1320; --surface:#171d2c; --surface-2:#1c2335; --ink:#e8ecf6; --mut:#94a1c2; --line:#2a3348;
+    --accent:#e0904f; --accent-ink:#f0a86a; --channel:#4fb6a6; --breakout:#e0904f;
+    --pos:#52d38b; --neg:#f5807f; --warn-bg:#2a2412; --warn-line:#5c4a1d;
+    --note-bg:#182238; --note-line:#2d4470;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1320; --surface:#171d2c; --surface-2:#1c2335; --ink:#e8ecf6; --mut:#94a1c2; --line:#2a3348;
+  --accent:#e0904f; --accent-ink:#f0a86a; --channel:#4fb6a6; --breakout:#e0904f;
+  --pos:#52d38b; --neg:#f5807f; --warn-bg:#2a2412; --warn-line:#5c4a1d;
+  --note-bg:#182238; --note-line:#2d4470;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+.page{max-width:1320px;margin:0 auto;padding:36px 20px 100px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
+@media (max-width:980px){.page{grid-template-columns:1fr}}
+.page.narrow{display:block;max-width:1180px}
+.toc{position:sticky;top:24px;align-self:start;font-size:12.5px;display:flex;flex-direction:column;gap:2px}
+@media (max-width:980px){.toc{position:static;flex-direction:row;overflow-x:auto;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}}
+.toc a{color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:6px;white-space:nowrap;border-left:2px solid transparent}
+.toc a:hover{color:var(--ink);background:var(--surface)}
+@media (min-width:981px){.toc a{border-left:2px solid var(--line)}}
+main{min-width:0}
+nav.top{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px;font-size:12.5px}
+nav.top a{color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:7px;border:1px solid transparent}
+nav.top a:hover{color:var(--ink);background:var(--surface);border-color:var(--line)}
+.eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+h1{font:700 30px/1.25 var(--serif);letter-spacing:-.01em;margin:10px 0 8px;text-wrap:balance}
+.dek{color:var(--mut);max-width:66ch;margin:0 0 22px}
+.statbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.stat{background:var(--surface);padding:14px 16px}
+.stat b{display:block;font:600 20px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--mut)}
+h2{font:700 21px/1.3 var(--serif);margin:52px 0 14px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}
+h2 small{font:400 13px var(--sans);color:var(--mut);margin-left:6px}
+h3{font:600 14.5px/1.4 var(--sans);margin:26px 0 10px;color:var(--mut);display:flex;align-items:center;gap:8px}
+p{margin:10px 0;max-width:74ch}
+.mut{color:var(--mut)}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;margin-bottom:6px}
+.findings{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.key{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px 16px 14px 52px;position:relative}
+.key .n{position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font:600 12.5px var(--mono);color:var(--accent-ink)}
+.key b{display:block;font:600 14.5px/1.4 var(--sans);margin-bottom:3px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:11px;padding:14px 18px;margin:14px 0}
+.note{background:var(--note-bg);border:1px solid var(--note-line);border-radius:11px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right}
+th{background:var(--surface-2);position:sticky;top:0;font:600 11.5px var(--sans);color:var(--mut);
+  text-transform:uppercase;letter-spacing:.03em}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+td.num,td.labelcell{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px}
+td:first-child,td:nth-child(2){font-family:var(--sans)}
+td.num.pos{color:var(--pos)}
+td.num.neg{color:var(--neg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;flex:none}
+.dot.breakout{background:var(--breakout)}
+.dot.channel{background:var(--channel)}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--mut);margin:2px 0 16px}
+.legend span{display:flex;align-items:center}
+ul{margin:10px 0 10px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+li{padding-left:18px;position:relative;max-width:74ch}
+li::before{content:"–";position:absolute;left:0;color:var(--mut)}
+code{background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font:12px var(--mono)}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.price-pct{color:var(--mut);font-size:11px}
+.dup{display:inline-block;background:var(--surface-2);color:var(--accent-ink);border:1px solid var(--line);
+  border-radius:999px;padding:1px 7px;font-size:10px;font-weight:600;margin-left:5px}
+.sort-col button{border:0;background:transparent;padding:0;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.sort-col button:hover,.sort-col button:focus{color:var(--accent-ink)}
+.sort-col span{display:inline-block;min-width:12px;color:var(--mut)}
+details.guide{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 18px;margin:14px 0}
+details.guide summary{cursor:pointer;font-weight:600;color:var(--mut);padding:4px 0}
+details.guide p{font-size:13px}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pos);margin-right:6px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--pos) 22%,transparent)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;
+  transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{margin:0 0 6px;color:var(--accent-ink);font:600 14.5px/1.4 var(--sans)}
+.card p{margin:0 0 10px;font-size:12.5px;color:var(--ink);max-width:none}
+.card .meta{margin-top:auto;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;
+  text-decoration:none;padding:9px 16px;border-radius:8px;font:600 13px var(--sans);white-space:nowrap}
+.btn:hover{background:var(--accent-ink)}
+
+svg{width:100%;height:54px;color:var(--channel)} .card p{margin-top:8px}</style>
+<title>신규 잔차·추세선·모멘텀 전략 백테스트</title></head><body>
+<div class='page narrow'><main><div class='eyebrow'>CAUSAL STRATEGY RESEARCH</div>
+<h1>신규 잔차·추세선·모멘텀 전략 백테스트</h1>
+<p class='dek'>2016-01-01~2026-09-11 · 현재 S&amp;P 500 스냅샷 · gross · 최대 10 lot · lot당 NAV 10%</p>
+<div class='warn'>현재 구성종목을 과거 전체에 적용하므로 생존편향이 있습니다. 상장폐지·티커 변경은 복원하지 않았고,
+ETF 상장 전·결측·마지막 미체결은 예외 파일에 보존했습니다.</div>
+<div class='statbar'><div class='stat'><b>3</b><span>완료 버전</span></div>
+<div class='stat'><b>3</b><span>차단/예외/실패</span></div>
+<div class='stat'><b>12</b><span>데이터 예외</span></div></div>
+<h2>성과 요약</h2><div class='scroll'><table><thead><tr><th>strategy</th><th>version</th><th>status</th><th>n_accepted</th><th>cagr_pct</th><th>max_dd_pct</th><th>sharpe</th><th>calmar</th><th>win_rate_pct</th><th>annual_turnover_pct</th><th>max_concurrent_positions</th><th>spy_cagr_pct</th></tr></thead><tbody><tr><td>Short Cross-sectional Momentum</td><td>MOM63</td><td>COMPLETED</td><td class='num pos'>378</td><td class='num pos'>12.28</td><td class='num neg'>-13.79</td><td class='num pos'>1.35</td><td class='num pos'>0.89</td><td class='num pos'>64.29</td><td class='num pos'>704.06</td><td class='num pos'>3</td><td class='num pos'>15.14</td></tr><tr><td>Short Cross-sectional Momentum</td><td>MOM21</td><td>COMPLETED</td><td class='num pos'>378</td><td class='num pos'>12.28</td><td class='num neg'>-13.79</td><td class='num pos'>1.35</td><td class='num pos'>0.89</td><td class='num pos'>64.29</td><td class='num pos'>704.06</td><td class='num pos'>3</td><td class='num pos'>15.14</td></tr><tr><td>Short Cross-sectional Momentum</td><td>MOM126</td><td>COMPLETED</td><td class='num pos'>378</td><td class='num pos'>12.28</td><td class='num neg'>-13.79</td><td class='num pos'>1.35</td><td class='num pos'>0.89</td><td class='num pos'>64.29</td><td class='num pos'>704.06</td><td class='num pos'>3</td><td class='num pos'>15.14</td></tr></tbody></table></div>
+<h2>버전별 NAV</h2><div class='card-grid'><div class='card'><h3>Short Cross-sectional Momentum · MOM63</h3><svg viewBox='0 0 250 54' role='img' aria-label='NAV curve'><polyline points='0.0,51.0 1.4,50.9 2.8,50.7 4.2,50.3 5.6,50.4 7.0,50.3 8.4,49.9 9.8,50.1 11.2,49.5 12.6,48.9 14.0,48.8 15.4,48.5 16.8,48.5 18.2,48.3 19.6,47.5 20.9,47.3 22.3,47.1 23.7,46.6 25.1,46.5 26.5,46.5 27.9,46.2 29.3,46.3 30.7,45.3 32.1,44.9 33.5,45.0 34.9,44.6 36.3,44.4 37.7,44.4 39.1,44.0 40.5,44.0 41.9,43.2 43.3,43.0 44.7,43.3 46.1,42.9 47.5,42.3 48.9,42.3 50.3,42.0 51.7,42.8 53.1,42.5 54.5,41.6 55.9,41.3 57.3,41.9 58.7,41.3 60.1,41.0 61.5,40.5 62.8,40.5 64.2,40.4 65.6,41.5 67.0,42.7 68.4,42.8 69.8,43.6 71.2,43.3 72.6,42.6 74.0,42.2 75.4,41.4 76.8,40.9 78.2,41.8 79.6,42.1 81.0,41.4 82.4,40.8 83.8,41.2 85.2,40.9 86.6,40.2 88.0,40.2 89.4,39.5 90.8,38.9 92.2,38.7 93.6,37.9 95.0,37.3 96.4,36.3 97.8,38.2 99.2,37.9 100.6,37.0 102.0,35.8 103.4,35.4 104.7,34.3 106.1,33.6 107.5,32.7 108.9,31.6 110.3,32.1 111.7,31.8 113.1,31.6 114.5,31.4 115.9,31.5 117.3,30.9 118.7,30.5 120.1,29.8 121.5,31.7 122.9,31.1 124.3,29.5 125.7,30.2 127.1,29.8 128.5,28.7 129.9,27.5 131.3,27.4 132.7,26.7 134.1,26.7 135.5,27.4 136.9,25.9 138.3,24.4 139.7,23.4 141.1,23.4 142.5,25.3 143.9,24.8 145.3,25.5 146.6,24.3 148.0,26.1 149.4,26.8 150.8,27.5 152.2,28.6 153.6,28.3 155.0,26.5 156.4,26.6 157.8,28.4 159.2,28.6 160.6,28.4 162.0,27.7 163.4,27.8 164.8,29.0 166.2,27.4 167.6,25.5 169.0,25.2 170.4,23.9 171.8,23.6 173.2,22.7 174.6,20.5 176.0,19.5 177.4,19.4 178.8,18.9 180.2,19.7 181.6,19.6 183.0,20.0 184.4,19.9 185.8,18.1 187.2,18.4 188.5,17.9 189.9,16.5 191.3,15.1 192.7,14.5 194.1,13.9 195.5,14.5 196.9,13.8 198.3,11.8 199.7,9.7 201.1,9.0 202.5,10.8 203.9,10.0 205.3,10.5 206.7,10.6 208.1,9.3 209.5,9.2 210.9,8.5 212.3,8.4 213.7,9.4 215.1,9.6 216.5,10.5 217.9,10.7 219.3,11.8 220.7,11.0 222.1,9.3 223.5,8.9 224.9,7.3 226.3,6.9 227.7,6.2 229.1,5.9 230.4,4.8 231.8,4.6 233.2,4.4 234.6,4.8 236.0,4.6 237.4,6.0 238.8,5.6 240.2,6.2 241.6,7.1 243.0,5.3 244.4,4.3 245.8,3.5 247.2,4.5 248.6,4.1 250.0,3.0' fill='none' stroke='currentColor' stroke-width='2'/></svg><p>CAGR 12.28% · MDD -13.79% · 거래 378건</p></div><div class='card'><h3>Short Cross-sectional Momentum · MOM21</h3><svg viewBox='0 0 250 54' role='img' aria-label='NAV curve'><polyline points='0.0,51.0 1.4,50.9 2.8,50.7 4.2,50.3 5.6,50.4 7.0,50.3 8.4,49.9 9.8,50.1 11.2,49.5 12.6,48.9 14.0,48.8 15.4,48.5 16.8,48.5 18.2,48.3 19.6,47.5 20.9,47.3 22.3,47.1 23.7,46.6 25.1,46.5 26.5,46.5 27.9,46.2 29.3,46.3 30.7,45.3 32.1,44.9 33.5,45.0 34.9,44.6 36.3,44.4 37.7,44.4 39.1,44.0 40.5,44.0 41.9,43.2 43.3,43.0 44.7,43.3 46.1,42.9 47.5,42.3 48.9,42.3 50.3,42.0 51.7,42.8 53.1,42.5 54.5,41.6 55.9,41.3 57.3,41.9 58.7,41.3 60.1,41.0 61.5,40.5 62.8,40.5 64.2,40.4 65.6,41.5 67.0,42.7 68.4,42.8 69.8,43.6 71.2,43.3 72.6,42.6 74.0,42.2 75.4,41.4 76.8,40.9 78.2,41.8 79.6,42.1 81.0,41.4 82.4,40.8 83.8,41.2 85.2,40.9 86.6,40.2 88.0,40.2 89.4,39.5 90.8,38.9 92.2,38.7 93.6,37.9 95.0,37.3 96.4,36.3 97.8,38.2 99.2,37.9 100.6,37.0 102.0,35.8 103.4,35.4 104.7,34.3 106.1,33.6 107.5,32.7 108.9,31.6 110.3,32.1 111.7,31.8 113.1,31.6 114.5,31.4 115.9,31.5 117.3,30.9 118.7,30.5 120.1,29.8 121.5,31.7 122.9,31.1 124.3,29.5 125.7,30.2 127.1,29.8 128.5,28.7 129.9,27.5 131.3,27.4 132.7,26.7 134.1,26.7 135.5,27.4 136.9,25.9 138.3,24.4 139.7,23.4 141.1,23.4 142.5,25.3 143.9,24.8 145.3,25.5 146.6,24.3 148.0,26.1 149.4,26.8 150.8,27.5 152.2,28.6 153.6,28.3 155.0,26.5 156.4,26.6 157.8,28.4 159.2,28.6 160.6,28.4 162.0,27.7 163.4,27.8 164.8,29.0 166.2,27.4 167.6,25.5 169.0,25.2 170.4,23.9 171.8,23.6 173.2,22.7 174.6,20.5 176.0,19.5 177.4,19.4 178.8,18.9 180.2,19.7 181.6,19.6 183.0,20.0 184.4,19.9 185.8,18.1 187.2,18.4 188.5,17.9 189.9,16.5 191.3,15.1 192.7,14.5 194.1,13.9 195.5,14.5 196.9,13.8 198.3,11.8 199.7,9.7 201.1,9.0 202.5,10.8 203.9,10.0 205.3,10.5 206.7,10.6 208.1,9.3 209.5,9.2 210.9,8.5 212.3,8.4 213.7,9.4 215.1,9.6 216.5,10.5 217.9,10.7 219.3,11.8 220.7,11.0 222.1,9.3 223.5,8.9 224.9,7.3 226.3,6.9 227.7,6.2 229.1,5.9 230.4,4.8 231.8,4.6 233.2,4.4 234.6,4.8 236.0,4.6 237.4,6.0 238.8,5.6 240.2,6.2 241.6,7.1 243.0,5.3 244.4,4.3 245.8,3.5 247.2,4.5 248.6,4.1 250.0,3.0' fill='none' stroke='currentColor' stroke-width='2'/></svg><p>CAGR 12.28% · MDD -13.79% · 거래 378건</p></div><div class='card'><h3>Short Cross-sectional Momentum · MOM126</h3><svg viewBox='0 0 250 54' role='img' aria-label='NAV curve'><polyline points='0.0,51.0 1.4,50.9 2.8,50.7 4.2,50.3 5.6,50.4 7.0,50.3 8.4,49.9 9.8,50.1 11.2,49.5 12.6,48.9 14.0,48.8 15.4,48.5 16.8,48.5 18.2,48.3 19.6,47.5 20.9,47.3 22.3,47.1 23.7,46.6 25.1,46.5 26.5,46.5 27.9,46.2 29.3,46.3 30.7,45.3 32.1,44.9 33.5,45.0 34.9,44.6 36.3,44.4 37.7,44.4 39.1,44.0 40.5,44.0 41.9,43.2 43.3,43.0 44.7,43.3 46.1,42.9 47.5,42.3 48.9,42.3 50.3,42.0 51.7,42.8 53.1,42.5 54.5,41.6 55.9,41.3 57.3,41.9 58.7,41.3 60.1,41.0 61.5,40.5 62.8,40.5 64.2,40.4 65.6,41.5 67.0,42.7 68.4,42.8 69.8,43.6 71.2,43.3 72.6,42.6 74.0,42.2 75.4,41.4 76.8,40.9 78.2,41.8 79.6,42.1 81.0,41.4 82.4,40.8 83.8,41.2 85.2,40.9 86.6,40.2 88.0,40.2 89.4,39.5 90.8,38.9 92.2,38.7 93.6,37.9 95.0,37.3 96.4,36.3 97.8,38.2 99.2,37.9 100.6,37.0 102.0,35.8 103.4,35.4 104.7,34.3 106.1,33.6 107.5,32.7 108.9,31.6 110.3,32.1 111.7,31.8 113.1,31.6 114.5,31.4 115.9,31.5 117.3,30.9 118.7,30.5 120.1,29.8 121.5,31.7 122.9,31.1 124.3,29.5 125.7,30.2 127.1,29.8 128.5,28.7 129.9,27.5 131.3,27.4 132.7,26.7 134.1,26.7 135.5,27.4 136.9,25.9 138.3,24.4 139.7,23.4 141.1,23.4 142.5,25.3 143.9,24.8 145.3,25.5 146.6,24.3 148.0,26.1 149.4,26.8 150.8,27.5 152.2,28.6 153.6,28.3 155.0,26.5 156.4,26.6 157.8,28.4 159.2,28.6 160.6,28.4 162.0,27.7 163.4,27.8 164.8,29.0 166.2,27.4 167.6,25.5 169.0,25.2 170.4,23.9 171.8,23.6 173.2,22.7 174.6,20.5 176.0,19.5 177.4,19.4 178.8,18.9 180.2,19.7 181.6,19.6 183.0,20.0 184.4,19.9 185.8,18.1 187.2,18.4 188.5,17.9 189.9,16.5 191.3,15.1 192.7,14.5 194.1,13.9 195.5,14.5 196.9,13.8 198.3,11.8 199.7,9.7 201.1,9.0 202.5,10.8 203.9,10.0 205.3,10.5 206.7,10.6 208.1,9.3 209.5,9.2 210.9,8.5 212.3,8.4 213.7,9.4 215.1,9.6 216.5,10.5 217.9,10.7 219.3,11.8 220.7,11.0 222.1,9.3 223.5,8.9 224.9,7.3 226.3,6.9 227.7,6.2 229.1,5.9 230.4,4.8 231.8,4.6 233.2,4.4 234.6,4.8 236.0,4.6 237.4,6.0 238.8,5.6 240.2,6.2 241.6,7.1 243.0,5.3 244.4,4.3 245.8,3.5 247.2,4.5 248.6,4.1 250.0,3.0' fill='none' stroke='currentColor' stroke-width='2'/></svg><p>CAGR 12.28% · MDD -13.79% · 거래 378건</p></div></div>
+<h2>상태와 차단 사유</h2><div class='scroll'><table><thead><tr><th>strategy</th><th>version</th><th>status</th><th>reason</th></tr></thead><tbody><tr><td>PEAD + Estimate Revision</td><td>PEAD_Only</td><td>DATA_BLOCKED</td><td>POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE</td></tr><tr><td>PEAD + Estimate Revision</td><td>Revision_Only</td><td>DATA_BLOCKED</td><td>POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE</td></tr><tr><td>PEAD + Estimate Revision</td><td>PEAD_Plus_Revision</td><td>DATA_BLOCKED</td><td>POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE</td></tr><tr><td>Short Cross-sectional Momentum</td><td>MOM63</td><td>COMPLETED</td><td></td></tr><tr><td>Short Cross-sectional Momentum</td><td>MOM21</td><td>COMPLETED</td><td></td></tr><tr><td>Short Cross-sectional Momentum</td><td>MOM126</td><td>COMPLETED</td><td></td></tr></tbody></table></div>
+<h2>해석 주의</h2><ul><li>모든 신호는 종가 확정 후 다음 거래일 시가에 체결했습니다.</li>
+<li>PCA와 요인 회귀는 현재 관측치가 아닌 직전 거래일까지의 창으로만 적합했습니다.</li>
+<li>거래비용과 슬리피지는 포함하지 않은 gross 결과입니다.</li></ul>
+<footer>Generated 2026-09-13 · research only</footer></main></div></body></html>

@@ -1,0 +1,4338 @@
+[
+  {
+    "id": "bollinger_lower_break",
+    "family": "basic",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171457_ba5c9a201918",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "ba5c9a201918440075b9f9863b3c63747f94ae073ad2144c8235ae607dfed9f9",
+    "version": [
+      "legacy_bollinger20_v1_atom_v1"
+    ],
+    "parameters": [
+      "{\"mult\":2.0,\"period\":20,\"space\":\"log\"}"
+    ],
+    "signal_rows": 36123,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {
+        "period": 20,
+        "mult": 2.0,
+        "space": "log"
+      },
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/atoms.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "bollinger_upper_break",
+    "family": "basic",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171457_ba5c9a201918",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "ba5c9a201918440075b9f9863b3c63747f94ae073ad2144c8235ae607dfed9f9",
+    "version": [
+      "legacy_bollinger20_v1_atom_v1"
+    ],
+    "parameters": [
+      "{\"mult\":2.0,\"period\":20,\"space\":\"log\"}"
+    ],
+    "signal_rows": 38020,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {
+        "period": 20,
+        "mult": 2.0,
+        "space": "log"
+      },
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/atoms.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "donchian20_breakout",
+    "family": "basic",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171457_ba5c9a201918",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "ba5c9a201918440075b9f9863b3c63747f94ae073ad2144c8235ae607dfed9f9",
+    "version": [
+      "legacy_a1_s3_shared_entry_atom_v1"
+    ],
+    "parameters": [
+      "{\"break_reference\":\"prior_high\",\"lookback\":20}"
+    ],
+    "signal_rows": 105337,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {
+        "lookback": 20,
+        "break_reference": "prior_high"
+      },
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/atoms.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "rmse2_lower_break",
+    "family": "basic",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171457_ba5c9a201918",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "ba5c9a201918440075b9f9863b3c63747f94ae073ad2144c8235ae607dfed9f9",
+    "version": [
+      "legacy_rmse2_entry_v3_atom_v1"
+    ],
+    "parameters": [
+      "{\"mult\":2.0,\"refit_every\":21,\"space\":\"log\",\"window\":250}"
+    ],
+    "signal_rows": 18085,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {
+        "window": 250,
+        "refit_every": 21,
+        "mult": 2.0,
+        "space": "log"
+      },
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/atoms.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "s13_nr7_breakout",
+    "family": "basic",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171457_ba5c9a201918",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "ba5c9a201918440075b9f9863b3c63747f94ae073ad2144c8235ae607dfed9f9",
+    "version": [
+      "legacy_s13_entry_atom_v1"
+    ],
+    "parameters": [
+      "{\"break_reference\":\"prior_high\",\"range_window\":7}"
+    ],
+    "signal_rows": 70722,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {
+        "range_window": 7,
+        "break_reference": "prior_high"
+      },
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/atoms.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "s8_volatility_breakout",
+    "family": "basic",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171457_ba5c9a201918",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "ba5c9a201918440075b9f9863b3c63747f94ae073ad2144c8235ae607dfed9f9",
+    "version": [
+      "legacy_s8_entry_atom_v1"
+    ],
+    "parameters": [
+      "{\"atr_period\":14,\"k\":0.5}"
+    ],
+    "signal_rows": 284784,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {
+        "k": 0.5,
+        "atr_period": 14
+      },
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/atoms.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_above_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"atr\", \"mult\": 1.5, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 24931,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_above_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 24969,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_below_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"atr\", \"mult\": 1.5, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 27034,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_below_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 26928,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_above_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"atr\", \"mult\": 2.0, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 23055,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_above_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 23127,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_below_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"atr\", \"mult\": 2.0, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 25749,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_below_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 25609,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_above_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"rmse\", \"mult\": 1.5, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 14943,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_above_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 14993,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_below_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"rmse\", \"mult\": 1.5, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 20850,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_below_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 20800,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_above_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"rmse\", \"mult\": 2.0, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 11528,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_above_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 11548,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_below_break",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"rmse\", \"mult\": 2.0, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 18067,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_below_return_inside",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 18054,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "external_components_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 690,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": {
+      "strategy": "A3_cross_sectional_momentum",
+      "label": "cross_sectional_return_90_rank_top5_every20"
+    },
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__C3_low_volatility__cross_sectional_realized_vol_20_bottom5_every20",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "external_components_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 690,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": {
+      "strategy": "C3_low_volatility",
+      "label": "cross_sectional_realized_vol_20_bottom5_every20"
+    },
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S23_momentum_12_1__monthly_cross_sectional_12_1_return_top25pct",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "external_components_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 15829,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": {
+      "strategy": "S23_momentum_12_1",
+      "label": "monthly_cross_sectional_12_1_return_top25pct"
+    },
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S24_week52_high_proximity__monthly_close_5_to10pct_below_high252",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "external_components_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 12719,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": {
+      "strategy": "S24_week52_high_proximity",
+      "label": "monthly_close_5_to10pct_below_high252"
+    },
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "multiple_low_retouch_ols",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 7010,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "multiple_low_retouch_robust",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 7914,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "rmse_1_5_below_touch",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{\"family\": \"rmse\", \"max_overshoot_pct\": 10.0, \"mult\": 1.5, \"refit_every\": 21, \"window\": 250}"
+    ],
+    "signal_rows": 20502,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "trendbreak_down",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 21250,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "trendbreak_up",
+    "family": "expanded",
+    "storage": "signals.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "version": [
+      "priority_atoms_v1"
+    ],
+    "parameters": [
+      "{}"
+    ],
+    "signal_rows": 24777,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "rsi_14",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "rsi_bucket",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "large_string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "cloud_state",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "tenkan_kijun_state",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "large_string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "month",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "int8",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "quarter",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "int8",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "day_of_week",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "int8",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "support_level",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "resistance_level",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "dist_to_support_pct",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "dist_to_resistance_pct",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "fib_pct_120",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "fib_zone_120",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "fib_pullback_38_2_61_8",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "near_double_bottom",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "near_double_top",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "days_since_earnings",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_state",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "large_string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_lower",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_1_5_upper",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_state",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "large_string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_lower",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_rmse_2_0_upper",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_state",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "large_string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_lower",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_1_5_upper",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_state",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "large_string",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_lower",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "channel_atr_2_0_upper",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "double",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "trendbreak_up",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "trendbreak_down",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "multiple_low_retouch_ols",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "multiple_low_retouch_robust",
+    "family": "expanded",
+    "storage": "atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/expanded_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__A1_volatility_breakout__donchian_high_20",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "A1_volatility_breakout",
+      "label": "donchian_high_20"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S3_darvas_box__donchian_high_20",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S3_darvas_box",
+      "label": "donchian_high_20"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__A2_timeseries_momentum__roc_90",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "A2_timeseries_momentum",
+      "label": "roc_90"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__A2_timeseries_momentum__close_above_sma_50",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "A2_timeseries_momentum",
+      "label": "close_above_sma_50"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__A2_timeseries_momentum__rising_edge",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "A2_timeseries_momentum",
+      "label": "rising_edge"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__C1_mean_reversion__rsi_14_below_30_cross",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "C1_mean_reversion",
+      "label": "rsi_14_below_30_cross"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__C2_support_resistance__prior_low_20_within_1pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "C2_support_resistance",
+      "label": "prior_low_20_within_1pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__C2_support_resistance__bullish_bar",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "C2_support_resistance",
+      "label": "bullish_bar"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S1_gap_and_go__gap_up_4pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S1_gap_and_go",
+      "label": "gap_up_4pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S1_gap_and_go__rvol20_2x",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S1_gap_and_go",
+      "label": "rvol20_2x"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S1_gap_and_go__close_position_75pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S1_gap_and_go",
+      "label": "close_position_75pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S2_vcp_breakout__sma50_gt_sma150",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S2_vcp_breakout",
+      "label": "sma50_gt_sma150"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S2_vcp_breakout__atr_pct_contraction20",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S2_vcp_breakout",
+      "label": "atr_pct_contraction20"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S2_vcp_breakout__pivot10_break",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S2_vcp_breakout",
+      "label": "pivot10_break"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S2_vcp_breakout__rvol20_1_5x",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S2_vcp_breakout",
+      "label": "rvol20_1_5x"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S4_rsi2_reversion__rsi_2_below_5",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S4_rsi2_reversion",
+      "label": "rsi_2_below_5"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S4_rsi2_reversion__close_above_sma_200",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S4_rsi2_reversion",
+      "label": "close_above_sma_200"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S4_rsi2_reversion__rising_edge",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S4_rsi2_reversion",
+      "label": "rising_edge"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S5_high_tight_flag__pole20_30pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S5_high_tight_flag",
+      "label": "pole20_30pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S5_high_tight_flag",
+      "label": "flag10_pullback_le25pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S5_high_tight_flag__flag_high_break",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S5_high_tight_flag",
+      "label": "flag_high_break"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S6_new_high_momentum__prior_high_252_break",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S6_new_high_momentum",
+      "label": "prior_high_252_break"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S6_new_high_momentum__rvol20_1_5x",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S6_new_high_momentum",
+      "label": "rvol20_1_5x"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S7_ttm_squeeze",
+      "label": "bb20_inside_kc20_release"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S7_ttm_squeeze__positive_rising_momentum",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S7_ttm_squeeze",
+      "label": "positive_rising_momentum"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S8_lw_volatility_breakout",
+      "label": "close_gt_open_plus_half_prior_range"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S9_ema_pullback_continuation",
+      "label": "roc63_prior_ge30pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S9_ema_pullback_continuation",
+      "label": "ema10_gt20_gt50"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S9_ema_pullback_continuation__ema20_touch_bounce",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S9_ema_pullback_continuation",
+      "label": "ema20_touch_bounce"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S10_turtle_soup_reversal",
+      "label": "prior_low20_undercut_and_reclaim"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S11_golden_cross__sma50_cross_above_sma200",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S11_golden_cross",
+      "label": "sma50_cross_above_sma200"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S12_episodic_pivot",
+      "label": "prior_roc60_abs_le15pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S12_episodic_pivot__gap10pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S12_episodic_pivot",
+      "label": "gap10pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S12_episodic_pivot__rvol20_2_5x",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S12_episodic_pivot",
+      "label": "rvol20_2_5x"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S13_nr7_breakout__prior_nr7",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S13_nr7_breakout",
+      "label": "prior_nr7"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S13_nr7_breakout__prior_high_break",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S13_nr7_breakout",
+      "label": "prior_high_break"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S14_adx_trend_breakout",
+      "label": "plus_di_cross_minus_di"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S14_adx_trend_breakout__adx14_gt25",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S14_adx_trend_breakout",
+      "label": "adx14_gt25"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S15_week52_low_reversal__range252_bottom10pct",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S15_week52_low_reversal",
+      "label": "range252_bottom10pct"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S15_week52_low_reversal__rsi14_below30_cross",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S15_week52_low_reversal",
+      "label": "rsi14_below30_cross"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S16_turn_of_month",
+      "label": "calendar_day_equals_month_end_minus4"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S17_fibonacci_retracement_bounce",
+      "label": "fib50_38_2_to61_8"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S17_fibonacci_retracement_bounce",
+      "label": "bullish_reclaim61_8"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S18_pre_holiday_effect__session_before_preholiday_session",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S18_pre_holiday_effect",
+      "label": "session_before_preholiday_session"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S19_double_bottom_breakout",
+      "label": "causal_double_bottom_neckline_break"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S20_inverse_head_and_shoulders",
+      "label": "causal_inverse_head_shoulders_neckline_break"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "label": "rsi2_below5"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "label": "close_above_sma200"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S21_rsi2_sma200_connors_exit__rising_edge",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "label": "rising_edge"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S22_rsi_adx_ibs__rsi2_below10",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S22_rsi_adx_ibs",
+      "label": "rsi2_below10"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S22_rsi_adx_ibs__adx14_below20",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S22_rsi_adx_ibs",
+      "label": "adx14_below20"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S22_rsi_adx_ibs__ibs_below0_2",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S22_rsi_adx_ibs",
+      "label": "ibs_below0_2"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S22_rsi_adx_ibs__rising_edge",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S22_rsi_adx_ibs",
+      "label": "rising_edge"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S25_macd_rsi_sma200__macd_cross_up",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S25_macd_rsi_sma200",
+      "label": "macd_cross_up"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S25_macd_rsi_sma200",
+      "label": "rsi14_50_to70"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S25_macd_rsi_sma200__close_above_sma200",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S25_macd_rsi_sma200",
+      "label": "close_above_sma200"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S26_rsi14_sma200_dip__rsi14_below30",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S26_rsi14_sma200_dip",
+      "label": "rsi14_below30"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S26_rsi14_sma200_dip__close_above_sma200",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S26_rsi14_sma200_dip",
+      "label": "close_above_sma200"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "external_component__S26_rsi14_sma200_dip__rising_edge",
+    "family": "expanded",
+    "storage": "external_atom_features.parquet",
+    "run_id": "20260918T171424_66921a6fe530",
+    "kind": "bool",
+    "definition_hash": "66921a6fe5301dca1011ce1703a33fe9be63baef3a5943ffb537fb4ba2bba59a",
+    "external_rule": {
+      "strategy": "S26_rsi14_sma200_dip",
+      "label": "rising_edge"
+    },
+    "version": "WIDE_CAUSAL_ATOM_FEATURES_V1",
+    "parameters": {},
+    "calculation_config": {},
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/external_atomic.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "cross_sectional_momentum_top10_126d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"lookback\": 126, \"rebalance\": \"monthly\", \"top_n\": 10}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_rmse2_lower_break",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"channel_window\": 250, \"mult\": 2.0, \"refit_every\": 21}"
+    ],
+    "signal_rows": 13568,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_z60_below_neg2",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"threshold\": -2.0, \"z_window\": 60}"
+    ],
+    "signal_rows": 24094,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_rmse2_lower_break",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"channel_window\": 250, \"mult\": 2.0, \"refit_every\": 21}"
+    ],
+    "signal_rows": 13360,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_z60_below_neg2",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"threshold\": -2.0, \"z_window\": 60}"
+    ],
+    "signal_rows": 23270,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_rmse2_lower_break",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"channel_window\": 250, \"mult\": 2.0, \"refit_every\": 21}"
+    ],
+    "signal_rows": 13247,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_z60_below_neg2",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"threshold\": -2.0, \"z_window\": 60}"
+    ],
+    "signal_rows": 23310,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_neutral_momentum_top10_12_1",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"rebalance\": \"monthly\", \"top_n\": 10, \"version\": \"12_1\"}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_neutral_momentum_top10_12_2",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"rebalance\": \"monthly\", \"top_n\": 10, \"version\": \"12_2\"}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_neutral_momentum_top10_9_1",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"rebalance\": \"monthly\", \"top_n\": 10, \"version\": \"9_1\"}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_rmse2_lower_break",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"channel_window\": 250, \"mult\": 2.0, \"refit_every\": 21}"
+    ],
+    "signal_rows": 13482,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_z60_below_neg2",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"threshold\": -2.0, \"z_window\": 60}"
+    ],
+    "signal_rows": 24712,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_rmse2_lower_break",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"channel_window\": 250, \"mult\": 2.0, \"refit_every\": 21}"
+    ],
+    "signal_rows": 14248,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_z60_below_neg2",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"threshold\": -2.0, \"z_window\": 60}"
+    ],
+    "signal_rows": 24318,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_residual_momentum_top10_126d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"factor_window\": 60, \"lookback\": 126, \"rebalance\": \"monthly\", \"top_n\": 10}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_residual_momentum_top10_21d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"factor_window\": 60, \"lookback\": 21, \"rebalance\": \"monthly\", \"top_n\": 10}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_residual_momentum_top10_63d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"factor_window\": 60, \"lookback\": 63, \"rebalance\": \"monthly\", \"top_n\": 10}"
+    ],
+    "signal_rows": 1320,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_reversal_bottom10_20d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"bottom_n\": 10, \"lookback\": 20}"
+    ],
+    "signal_rows": 27660,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_reversal_bottom10_5d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"bottom_n\": 10, \"lookback\": 5}"
+    ],
+    "signal_rows": 27660,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_reversal_bottom10_blend5d20d",
+    "family": "panel",
+    "storage": "signals.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "SPARSE_EVENT_OR_SELECTION",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "version": [
+      "causal_panel_atoms_v1"
+    ],
+    "parameters": [
+      "{\"bottom_n\": 10, \"lookbacks\": [5, 20], \"weights\": [0.5, 0.5]}"
+    ],
+    "signal_rows": 27660,
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": {
+      "parameters": {},
+      "policy": "RULE_SPECIFIC; NO_FILL_BEFORE_VALID_OBSERVATION"
+    },
+    "external_rule": null,
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_residual",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_residual",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_residual",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_residual",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_residual",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_level",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_trend",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_rmse",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_below_rmse2",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "bool",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols60_z60",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_level",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_trend",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_rmse",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_below_rmse2",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "bool",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_ols120_z60",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_level",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_trend",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_rmse",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_below_rmse2",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "bool",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k3_z60",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_level",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_trend",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_rmse",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_below_rmse2",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "bool",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca120_k3_z60",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_level",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_trend",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_rmse",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_below_rmse2",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "bool",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "pca60_k5_z60",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_relative_5d",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_relative_20d",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_relative_blend_rank",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_neutral_momentum_12_1",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_neutral_momentum_9_1",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "sector_neutral_momentum_12_2",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "residual_momentum_21d",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "residual_momentum_63d",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "residual_momentum_126d",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  },
+  {
+    "id": "cross_sectional_momentum_126d",
+    "family": "panel",
+    "storage": "panel_atom_features.parquet",
+    "run_id": "20260924T052726_40fc950a0e13",
+    "kind": "double",
+    "definition_hash": "40fc950a0e13a370a5d54b058663b7b8bcd109bd0b0662adb55a3105f6521979",
+    "external_rule": null,
+    "version": "WIDE_CAUSAL_PANEL_ATOMS_V1",
+    "parameters": {},
+    "calculation_config": {
+      "factor_windows": [
+        60,
+        120
+      ],
+      "pca_configs": [
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          60,
+          5
+        ]
+      ],
+      "factor_price_contract": "legacy_auto_adjusted_cache",
+      "stock_price_contract": "primary_split_adjusted_snapshot"
+    },
+    "available_at": "NYSE_SESSION_CLOSE_NO_FORWARD_FILL",
+    "warmup": "RULE_SPECIFIC; RETAIN_NULL_AND_UNAVAILABLE",
+    "rule_source": "src/trading_signals/panel_replay.py",
+    "status": "GENERATED_ON_CORE_SNAPSHOT"
+  }
+]

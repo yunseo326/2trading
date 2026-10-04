@@ -1,0 +1,19 @@
+{
+  "pipeline_id": "external_s17_fibonacci_retracement_bounce_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8",
+        "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_s17_fibonacci_retracement_bounce_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

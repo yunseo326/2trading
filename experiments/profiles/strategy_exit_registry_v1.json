@@ -1,0 +1,866 @@
+{
+  "contract": "STRATEGY_EXIT_REGISTRY_V1",
+  "version": 1,
+  "source_run_id": "20260918T171424_66921a6fe530",
+  "strategies": [
+    {
+      "strategy": "A1_volatility_breakout",
+      "entry_atom": "external__A1_volatility_breakout",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "A1_volatility_breakout",
+      "entry_parity_function": "A1_volatility_breakout",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__A1_volatility_breakout__donchian_high_20"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "A2_timeseries_momentum",
+      "entry_atom": "external__A2_timeseries_momentum",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "A2_timeseries_momentum",
+      "entry_parity_function": "A2_timeseries_momentum",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__A2_timeseries_momentum__roc_90",
+        "external_component__A2_timeseries_momentum__close_above_sma_50",
+        "external_component__A2_timeseries_momentum__rising_edge"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "C1_mean_reversion",
+      "entry_atom": "external__C1_mean_reversion",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "C1b_mean_reversion_custom_exit",
+      "entry_parity_function": "C1b_mean_reversion_custom_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "C2_support_resistance",
+      "entry_atom": "external__C2_support_resistance",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "C2b_support_resistance_custom_exit",
+      "entry_parity_function": "C2b_support_resistance_custom_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__C2_support_resistance__prior_low_20_within_1pct",
+        "external_component__C2_support_resistance__bullish_bar"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S1_gap_and_go",
+      "entry_atom": "external__S1_gap_and_go",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S1_gap_and_go",
+      "entry_parity_function": "S1_gap_and_go",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S1_gap_and_go__gap_up_4pct",
+        "external_component__S1_gap_and_go__rvol20_2x",
+        "external_component__S1_gap_and_go__close_position_75pct"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S2_vcp_breakout",
+      "entry_atom": "external__S2_vcp_breakout",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S2_vcp_breakout",
+      "entry_parity_function": "S2_vcp_breakout",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S2_vcp_breakout__sma50_gt_sma150",
+        "external_component__S2_vcp_breakout__atr_pct_contraction20",
+        "external_component__S2_vcp_breakout__pivot10_break",
+        "external_component__S2_vcp_breakout__rvol20_1_5x"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S3_darvas_box",
+      "entry_atom": "external__S3_darvas_box",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S3_darvas_box",
+      "entry_parity_function": "S3_darvas_box",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S3_darvas_box__donchian_high_20"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S4_rsi2_reversion",
+      "entry_atom": "external__S4_rsi2_reversion",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S4_rsi2_reversion",
+      "entry_parity_function": "S4_rsi2_reversion",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S4_rsi2_reversion__rsi_2_below_5",
+        "external_component__S4_rsi2_reversion__close_above_sma_200",
+        "external_component__S4_rsi2_reversion__rising_edge"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S5_high_tight_flag",
+      "entry_atom": "external__S5_high_tight_flag",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S5_high_tight_flag",
+      "entry_parity_function": "S5_high_tight_flag",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S5_high_tight_flag__pole20_30pct",
+        "external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+        "external_component__S5_high_tight_flag__flag_high_break"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S6_new_high_momentum",
+      "entry_atom": "external__S6_new_high_momentum",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S6_new_high_momentum",
+      "entry_parity_function": "S6_new_high_momentum",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S6_new_high_momentum__prior_high_252_break",
+        "external_component__S6_new_high_momentum__rvol20_1_5x"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S7_ttm_squeeze",
+      "entry_atom": "external__S7_ttm_squeeze",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S7_ttm_squeeze",
+      "entry_parity_function": "S7_ttm_squeeze",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+        "external_component__S7_ttm_squeeze__positive_rising_momentum"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S8_lw_volatility_breakout",
+      "entry_atom": "external__S8_lw_volatility_breakout",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S8_lw_volatility_breakout",
+      "entry_parity_function": "S8_lw_volatility_breakout",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S9_ema_pullback_continuation",
+      "entry_atom": "external__S9_ema_pullback_continuation",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S9_ema_pullback_continuation",
+      "entry_parity_function": "S9_ema_pullback_continuation",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+        "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+        "external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S10_turtle_soup_reversal",
+      "entry_atom": "external__S10_turtle_soup_reversal",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S10b_turtle_soup_custom_exit",
+      "entry_parity_function": "S10b_turtle_soup_custom_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S11_golden_cross",
+      "entry_atom": "external__S11_golden_cross",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S11_golden_cross",
+      "entry_parity_function": "S11_golden_cross",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S11_golden_cross__sma50_cross_above_sma200"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S12_episodic_pivot",
+      "entry_atom": "external__S12_episodic_pivot",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S12_episodic_pivot",
+      "entry_parity_function": "S12_episodic_pivot",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+        "external_component__S12_episodic_pivot__gap10pct",
+        "external_component__S12_episodic_pivot__rvol20_2_5x"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S13_nr7_breakout",
+      "entry_atom": "external__S13_nr7_breakout",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S13_nr7_breakout",
+      "entry_parity_function": "S13_nr7_breakout",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S13_nr7_breakout__prior_nr7",
+        "external_component__S13_nr7_breakout__prior_high_break"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S14_adx_trend_breakout",
+      "entry_atom": "external__S14_adx_trend_breakout",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S14_adx_trend_breakout",
+      "entry_parity_function": "S14_adx_trend_breakout",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+        "external_component__S14_adx_trend_breakout__adx14_gt25"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S15_week52_low_reversal",
+      "entry_atom": "external__S15_week52_low_reversal",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S15b_week52_low_reversal_custom_exit",
+      "entry_parity_function": "S15b_week52_low_reversal_custom_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S15_week52_low_reversal__range252_bottom10pct",
+        "external_component__S15_week52_low_reversal__rsi14_below30_cross"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S16_turn_of_month",
+      "entry_atom": "external__S16_turn_of_month",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S16_turn_of_month",
+      "entry_parity_function": "S16_turn_of_month",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S17_fibonacci_retracement_bounce",
+      "entry_atom": "external__S17_fibonacci_retracement_bounce",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S17b_fibonacci_bounce_custom_exit",
+      "entry_parity_function": "S17b_fibonacci_bounce_custom_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+        "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S18_pre_holiday_effect",
+      "entry_atom": "external__S18_pre_holiday_effect",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S18_pre_holiday_effect",
+      "entry_parity_function": "S18_pre_holiday_effect",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S19_double_bottom_breakout",
+      "entry_atom": "external__S19_double_bottom_breakout",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S19_double_bottom_breakout",
+      "entry_parity_function": "S19_double_bottom_breakout",
+      "custom_exit": false,
+      "component_atoms": [
+        "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": null,
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S20_inverse_head_and_shoulders",
+      "entry_atom": "external__S20_inverse_head_and_shoulders",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S20b_inverse_head_and_shoulders_custom_exit",
+      "entry_parity_function": "S20b_inverse_head_and_shoulders_custom_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S21_rsi2_sma200_connors_exit",
+      "entry_atom": "external__S21_rsi2_sma200_connors_exit",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S21_rsi2_sma200_connors_exit",
+      "entry_parity_function": "S21_rsi2_sma200_connors_exit",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+        "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+        "external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": 5,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S22_rsi_adx_ibs",
+      "entry_atom": "external__S22_rsi_adx_ibs",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S22_rsi_adx_ibs",
+      "entry_parity_function": "S22_rsi_adx_ibs",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "external_component__S22_rsi_adx_ibs__adx14_below20",
+        "external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "external_component__S22_rsi_adx_ibs__rising_edge"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S25_macd_rsi_sma200",
+      "entry_atom": "external__S25_macd_rsi_sma200",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S25_macd_rsi_sma200",
+      "entry_parity_function": "S25_macd_rsi_sma200",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S25_macd_rsi_sma200__macd_cross_up",
+        "external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+        "external_component__S25_macd_rsi_sma200__close_above_sma200"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    },
+    {
+      "strategy": "S26_rsi14_sma200_dip",
+      "entry_atom": "external__S26_rsi14_sma200_dip",
+      "source_run_id": "20260918T171424_66921a6fe530",
+      "signal_function": "S26_rsi14_sma200_dip",
+      "entry_parity_function": "S26_rsi14_sma200_dip",
+      "custom_exit": true,
+      "component_atoms": [
+        "external_component__S26_rsi14_sma200_dip__rsi14_below30",
+        "external_component__S26_rsi14_sma200_dip__close_above_sma200",
+        "external_component__S26_rsi14_sma200_dip__rising_edge"
+      ],
+      "stop": "SOURCE_STOP_PRICE",
+      "targets_r": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rule_exit": "SOURCE_EXIT_SIGNAL",
+      "max_holding_sessions": null,
+      "same_bar_priority": [
+        "STOP",
+        "TARGET",
+        "RULE_EXIT",
+        "MAX_HOLD"
+      ],
+      "entry_execution": "STORED_SIGNAL_DAY_CLOSE",
+      "exit_execution": "INTRADAY_STOP_OR_TARGET_LEVEL_GAP_AWARE_ELSE_SESSION_CLOSE"
+    }
+  ],
+  "resolved_assumptions": [
+    {
+      "code": "CUSTOM_EXIT_PRIORITY",
+      "strategies": [
+        "C1_mean_reversion",
+        "C2_support_resistance",
+        "S10_turtle_soup_reversal",
+        "S15_week52_low_reversal",
+        "S17_fibonacci_retracement_bounce",
+        "S20_inverse_head_and_shoulders"
+      ],
+      "resolution": "Use the custom-exit variant while preserving its entry parity."
+    },
+    {
+      "code": "S22_NO_TIME_CAP",
+      "strategies": [
+        "S22_rsi_adx_ibs"
+      ],
+      "resolution": "No arbitrary fixed holding cap; IBS exit, stop, target, or end-of-period open."
+    },
+    {
+      "code": "S10_APPROXIMATE_CAP_OMITTED",
+      "strategies": [
+        "S10_turtle_soup_reversal"
+      ],
+      "resolution": "The custom source note suggests an approximate 10-session safety cap, not a published rule. Omit it under the no-arbitrary-fixed-hold contract; use stop, 1/2/3R, and range-mid rule exit."
+    },
+    {
+      "code": "CROSS_SECTIONAL_EXCLUDED",
+      "strategies": [
+        "A3_cross_sectional_momentum",
+        "C3_low_volatility",
+        "S23_momentum_12_1",
+        "S24_week52_high_proximity"
+      ],
+      "resolution": "Excluded from the single-name 1R/2R/3R pilot."
+    },
+    {
+      "code": "SAME_BAR_COLLISION",
+      "strategies": [
+        "A1_volatility_breakout",
+        "A2_timeseries_momentum",
+        "C1_mean_reversion",
+        "C2_support_resistance",
+        "S1_gap_and_go",
+        "S2_vcp_breakout",
+        "S3_darvas_box",
+        "S4_rsi2_reversion",
+        "S5_high_tight_flag",
+        "S6_new_high_momentum",
+        "S7_ttm_squeeze",
+        "S8_lw_volatility_breakout",
+        "S9_ema_pullback_continuation",
+        "S10_turtle_soup_reversal",
+        "S11_golden_cross",
+        "S12_episodic_pivot",
+        "S13_nr7_breakout",
+        "S14_adx_trend_breakout",
+        "S15_week52_low_reversal",
+        "S16_turn_of_month",
+        "S17_fibonacci_retracement_bounce",
+        "S18_pre_holiday_effect",
+        "S19_double_bottom_breakout",
+        "S20_inverse_head_and_shoulders",
+        "S21_rsi2_sma200_connors_exit",
+        "S22_rsi_adx_ibs",
+        "S25_macd_rsi_sma200",
+        "S26_rsi14_sma200_dip"
+      ],
+      "resolution": "Conservative STOP before TARGET; intraday levels before close-only rule exits."
+    }
+  ]
+}

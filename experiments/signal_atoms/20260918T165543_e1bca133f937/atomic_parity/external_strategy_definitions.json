@@ -1,0 +1,1162 @@
+[
+  {
+    "strategy": "A1_volatility_breakout",
+    "composite_atom": "external__A1_volatility_breakout",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "donchian_high_20",
+        "atom": "external_component__A1_volatility_breakout__donchian_high_20"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__A1_volatility_breakout__donchian_high_20"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__A1_volatility_breakout",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__A1_volatility_breakout__donchian_high_20"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "A2_timeseries_momentum",
+    "composite_atom": "external__A2_timeseries_momentum",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "roc_90",
+        "atom": "external_component__A2_timeseries_momentum__roc_90"
+      },
+      {
+        "label": "close_above_sma_50",
+        "atom": "external_component__A2_timeseries_momentum__close_above_sma_50"
+      },
+      {
+        "label": "rising_edge",
+        "atom": "external_component__A2_timeseries_momentum__rising_edge"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__A2_timeseries_momentum__roc_90"
+        },
+        {
+          "atom": "external_component__A2_timeseries_momentum__close_above_sma_50"
+        },
+        {
+          "atom": "external_component__A2_timeseries_momentum__rising_edge"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__A2_timeseries_momentum",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__A2_timeseries_momentum__roc_90",
+            "external_component__A2_timeseries_momentum__close_above_sma_50",
+            "external_component__A2_timeseries_momentum__rising_edge"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "A3_cross_sectional_momentum",
+    "composite_atom": "external__A3_cross_sectional_momentum",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "cross_sectional_return_90_rank_top5_every20",
+        "atom": "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__A3_cross_sectional_momentum",
+    "input_selection": {
+      "atoms": [
+        "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20"
+      ]
+    }
+  },
+  {
+    "strategy": "C1_mean_reversion",
+    "composite_atom": "external__C1_mean_reversion",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "rsi_14_below_30_cross",
+        "atom": "external_component__C1_mean_reversion__rsi_14_below_30_cross"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__C1_mean_reversion__rsi_14_below_30_cross"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__C1_mean_reversion",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__C1_mean_reversion__rsi_14_below_30_cross"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "C2_support_resistance",
+    "composite_atom": "external__C2_support_resistance",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "prior_low_20_within_1pct",
+        "atom": "external_component__C2_support_resistance__prior_low_20_within_1pct"
+      },
+      {
+        "label": "bullish_bar",
+        "atom": "external_component__C2_support_resistance__bullish_bar"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__C2_support_resistance__prior_low_20_within_1pct"
+        },
+        {
+          "atom": "external_component__C2_support_resistance__bullish_bar"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__C2_support_resistance",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__C2_support_resistance__prior_low_20_within_1pct",
+            "external_component__C2_support_resistance__bullish_bar"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "C3_low_volatility",
+    "composite_atom": "external__C3_low_volatility",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "cross_sectional_realized_vol_20_bottom5_every20",
+        "atom": "external_component__C3_low_volatility__cross_sectional_realized_vol_20_bottom5_every20"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__C3_low_volatility__cross_sectional_realized_vol_20_bottom5_every20"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__C3_low_volatility",
+    "input_selection": {
+      "atoms": [
+        "external_component__C3_low_volatility__cross_sectional_realized_vol_20_bottom5_every20"
+      ]
+    }
+  },
+  {
+    "strategy": "S1_gap_and_go",
+    "composite_atom": "external__S1_gap_and_go",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "gap_up_4pct",
+        "atom": "external_component__S1_gap_and_go__gap_up_4pct"
+      },
+      {
+        "label": "rvol20_2x",
+        "atom": "external_component__S1_gap_and_go__rvol20_2x"
+      },
+      {
+        "label": "close_position_75pct",
+        "atom": "external_component__S1_gap_and_go__close_position_75pct"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S1_gap_and_go__gap_up_4pct"
+        },
+        {
+          "atom": "external_component__S1_gap_and_go__rvol20_2x"
+        },
+        {
+          "atom": "external_component__S1_gap_and_go__close_position_75pct"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S1_gap_and_go",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S1_gap_and_go__gap_up_4pct",
+            "external_component__S1_gap_and_go__rvol20_2x",
+            "external_component__S1_gap_and_go__close_position_75pct"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S2_vcp_breakout",
+    "composite_atom": "external__S2_vcp_breakout",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "sma50_gt_sma150",
+        "atom": "external_component__S2_vcp_breakout__sma50_gt_sma150"
+      },
+      {
+        "label": "atr_pct_contraction20",
+        "atom": "external_component__S2_vcp_breakout__atr_pct_contraction20"
+      },
+      {
+        "label": "pivot10_break",
+        "atom": "external_component__S2_vcp_breakout__pivot10_break"
+      },
+      {
+        "label": "rvol20_1_5x",
+        "atom": "external_component__S2_vcp_breakout__rvol20_1_5x"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S2_vcp_breakout__sma50_gt_sma150"
+        },
+        {
+          "atom": "external_component__S2_vcp_breakout__atr_pct_contraction20"
+        },
+        {
+          "atom": "external_component__S2_vcp_breakout__pivot10_break"
+        },
+        {
+          "atom": "external_component__S2_vcp_breakout__rvol20_1_5x"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S2_vcp_breakout",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S2_vcp_breakout__sma50_gt_sma150",
+            "external_component__S2_vcp_breakout__atr_pct_contraction20",
+            "external_component__S2_vcp_breakout__pivot10_break",
+            "external_component__S2_vcp_breakout__rvol20_1_5x"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S3_darvas_box",
+    "composite_atom": "external__S3_darvas_box",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "donchian_high_20",
+        "atom": "external_component__S3_darvas_box__donchian_high_20"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S3_darvas_box__donchian_high_20"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S3_darvas_box",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S3_darvas_box__donchian_high_20"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S4_rsi2_reversion",
+    "composite_atom": "external__S4_rsi2_reversion",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "rsi_2_below_5",
+        "atom": "external_component__S4_rsi2_reversion__rsi_2_below_5"
+      },
+      {
+        "label": "close_above_sma_200",
+        "atom": "external_component__S4_rsi2_reversion__close_above_sma_200"
+      },
+      {
+        "label": "rising_edge",
+        "atom": "external_component__S4_rsi2_reversion__rising_edge"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S4_rsi2_reversion__rsi_2_below_5"
+        },
+        {
+          "atom": "external_component__S4_rsi2_reversion__close_above_sma_200"
+        },
+        {
+          "atom": "external_component__S4_rsi2_reversion__rising_edge"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S4_rsi2_reversion",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S4_rsi2_reversion__rsi_2_below_5",
+            "external_component__S4_rsi2_reversion__close_above_sma_200",
+            "external_component__S4_rsi2_reversion__rising_edge"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S5_high_tight_flag",
+    "composite_atom": "external__S5_high_tight_flag",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "pole20_30pct",
+        "atom": "external_component__S5_high_tight_flag__pole20_30pct"
+      },
+      {
+        "label": "flag10_pullback_le25pct",
+        "atom": "external_component__S5_high_tight_flag__flag10_pullback_le25pct"
+      },
+      {
+        "label": "flag_high_break",
+        "atom": "external_component__S5_high_tight_flag__flag_high_break"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S5_high_tight_flag__pole20_30pct"
+        },
+        {
+          "atom": "external_component__S5_high_tight_flag__flag10_pullback_le25pct"
+        },
+        {
+          "atom": "external_component__S5_high_tight_flag__flag_high_break"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S5_high_tight_flag",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S5_high_tight_flag__pole20_30pct",
+            "external_component__S5_high_tight_flag__flag10_pullback_le25pct",
+            "external_component__S5_high_tight_flag__flag_high_break"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S6_new_high_momentum",
+    "composite_atom": "external__S6_new_high_momentum",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "prior_high_252_break",
+        "atom": "external_component__S6_new_high_momentum__prior_high_252_break"
+      },
+      {
+        "label": "rvol20_1_5x",
+        "atom": "external_component__S6_new_high_momentum__rvol20_1_5x"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S6_new_high_momentum__prior_high_252_break"
+        },
+        {
+          "atom": "external_component__S6_new_high_momentum__rvol20_1_5x"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S6_new_high_momentum",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S6_new_high_momentum__prior_high_252_break",
+            "external_component__S6_new_high_momentum__rvol20_1_5x"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S7_ttm_squeeze",
+    "composite_atom": "external__S7_ttm_squeeze",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "bb20_inside_kc20_release",
+        "atom": "external_component__S7_ttm_squeeze__bb20_inside_kc20_release"
+      },
+      {
+        "label": "positive_rising_momentum",
+        "atom": "external_component__S7_ttm_squeeze__positive_rising_momentum"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S7_ttm_squeeze__bb20_inside_kc20_release"
+        },
+        {
+          "atom": "external_component__S7_ttm_squeeze__positive_rising_momentum"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S7_ttm_squeeze",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S7_ttm_squeeze__bb20_inside_kc20_release",
+            "external_component__S7_ttm_squeeze__positive_rising_momentum"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S8_lw_volatility_breakout",
+    "composite_atom": "external__S8_lw_volatility_breakout",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "close_gt_open_plus_half_prior_range",
+        "atom": "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S8_lw_volatility_breakout",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S8_lw_volatility_breakout__close_gt_open_plus_half_prior_range"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S9_ema_pullback_continuation",
+    "composite_atom": "external__S9_ema_pullback_continuation",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "roc63_prior_ge30pct",
+        "atom": "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct"
+      },
+      {
+        "label": "ema10_gt20_gt50",
+        "atom": "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50"
+      },
+      {
+        "label": "ema20_touch_bounce",
+        "atom": "external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct"
+        },
+        {
+          "atom": "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50"
+        },
+        {
+          "atom": "external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S9_ema_pullback_continuation",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S9_ema_pullback_continuation__roc63_prior_ge30pct",
+            "external_component__S9_ema_pullback_continuation__ema10_gt20_gt50",
+            "external_component__S9_ema_pullback_continuation__ema20_touch_bounce"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S10_turtle_soup_reversal",
+    "composite_atom": "external__S10_turtle_soup_reversal",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "prior_low20_undercut_and_reclaim",
+        "atom": "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S10_turtle_soup_reversal",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S10_turtle_soup_reversal__prior_low20_undercut_and_reclaim"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S11_golden_cross",
+    "composite_atom": "external__S11_golden_cross",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "sma50_cross_above_sma200",
+        "atom": "external_component__S11_golden_cross__sma50_cross_above_sma200"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S11_golden_cross__sma50_cross_above_sma200"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S11_golden_cross",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S11_golden_cross__sma50_cross_above_sma200"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S12_episodic_pivot",
+    "composite_atom": "external__S12_episodic_pivot",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "prior_roc60_abs_le15pct",
+        "atom": "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct"
+      },
+      {
+        "label": "gap10pct",
+        "atom": "external_component__S12_episodic_pivot__gap10pct"
+      },
+      {
+        "label": "rvol20_2_5x",
+        "atom": "external_component__S12_episodic_pivot__rvol20_2_5x"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct"
+        },
+        {
+          "atom": "external_component__S12_episodic_pivot__gap10pct"
+        },
+        {
+          "atom": "external_component__S12_episodic_pivot__rvol20_2_5x"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S12_episodic_pivot",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+            "external_component__S12_episodic_pivot__gap10pct",
+            "external_component__S12_episodic_pivot__rvol20_2_5x"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S13_nr7_breakout",
+    "composite_atom": "external__S13_nr7_breakout",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "prior_nr7",
+        "atom": "external_component__S13_nr7_breakout__prior_nr7"
+      },
+      {
+        "label": "prior_high_break",
+        "atom": "external_component__S13_nr7_breakout__prior_high_break"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S13_nr7_breakout__prior_nr7"
+        },
+        {
+          "atom": "external_component__S13_nr7_breakout__prior_high_break"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S13_nr7_breakout",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S13_nr7_breakout__prior_nr7",
+            "external_component__S13_nr7_breakout__prior_high_break"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S14_adx_trend_breakout",
+    "composite_atom": "external__S14_adx_trend_breakout",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "plus_di_cross_minus_di",
+        "atom": "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di"
+      },
+      {
+        "label": "adx14_gt25",
+        "atom": "external_component__S14_adx_trend_breakout__adx14_gt25"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di"
+        },
+        {
+          "atom": "external_component__S14_adx_trend_breakout__adx14_gt25"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S14_adx_trend_breakout",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S14_adx_trend_breakout__plus_di_cross_minus_di",
+            "external_component__S14_adx_trend_breakout__adx14_gt25"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S15_week52_low_reversal",
+    "composite_atom": "external__S15_week52_low_reversal",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "range252_bottom10pct",
+        "atom": "external_component__S15_week52_low_reversal__range252_bottom10pct"
+      },
+      {
+        "label": "rsi14_below30_cross",
+        "atom": "external_component__S15_week52_low_reversal__rsi14_below30_cross"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S15_week52_low_reversal__range252_bottom10pct"
+        },
+        {
+          "atom": "external_component__S15_week52_low_reversal__rsi14_below30_cross"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S15_week52_low_reversal",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S15_week52_low_reversal__range252_bottom10pct",
+            "external_component__S15_week52_low_reversal__rsi14_below30_cross"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S16_turn_of_month",
+    "composite_atom": "external__S16_turn_of_month",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "calendar_day_equals_month_end_minus4",
+        "atom": "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S16_turn_of_month",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S16_turn_of_month__calendar_day_equals_month_end_minus4"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S17_fibonacci_retracement_bounce",
+    "composite_atom": "external__S17_fibonacci_retracement_bounce",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "fib50_38_2_to61_8",
+        "atom": "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8"
+      },
+      {
+        "label": "bullish_reclaim61_8",
+        "atom": "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8"
+        },
+        {
+          "atom": "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S17_fibonacci_retracement_bounce",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S17_fibonacci_retracement_bounce__fib50_38_2_to61_8",
+            "external_component__S17_fibonacci_retracement_bounce__bullish_reclaim61_8"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S18_pre_holiday_effect",
+    "composite_atom": "external__S18_pre_holiday_effect",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "session_before_preholiday_session",
+        "atom": "external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S18_pre_holiday_effect",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S18_pre_holiday_effect__session_before_preholiday_session"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S19_double_bottom_breakout",
+    "composite_atom": "external__S19_double_bottom_breakout",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "causal_double_bottom_neckline_break",
+        "atom": "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S19_double_bottom_breakout",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S19_double_bottom_breakout__causal_double_bottom_neckline_break"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S20_inverse_head_and_shoulders",
+    "composite_atom": "external__S20_inverse_head_and_shoulders",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "causal_inverse_head_shoulders_neckline_break",
+        "atom": "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S20_inverse_head_and_shoulders",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S20_inverse_head_and_shoulders__causal_inverse_head_shoulders_neckline_break"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S21_rsi2_sma200_connors_exit",
+    "composite_atom": "external__S21_rsi2_sma200_connors_exit",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "rsi2_below5",
+        "atom": "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5"
+      },
+      {
+        "label": "close_above_sma200",
+        "atom": "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200"
+      },
+      {
+        "label": "rising_edge",
+        "atom": "external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5"
+        },
+        {
+          "atom": "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200"
+        },
+        {
+          "atom": "external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S21_rsi2_sma200_connors_exit",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S21_rsi2_sma200_connors_exit__rsi2_below5",
+            "external_component__S21_rsi2_sma200_connors_exit__close_above_sma200",
+            "external_component__S21_rsi2_sma200_connors_exit__rising_edge"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S22_rsi_adx_ibs",
+    "composite_atom": "external__S22_rsi_adx_ibs",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "rsi2_below10",
+        "atom": "external_component__S22_rsi_adx_ibs__rsi2_below10"
+      },
+      {
+        "label": "adx14_below20",
+        "atom": "external_component__S22_rsi_adx_ibs__adx14_below20"
+      },
+      {
+        "label": "ibs_below0_2",
+        "atom": "external_component__S22_rsi_adx_ibs__ibs_below0_2"
+      },
+      {
+        "label": "rising_edge",
+        "atom": "external_component__S22_rsi_adx_ibs__rising_edge"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S22_rsi_adx_ibs__rsi2_below10"
+        },
+        {
+          "atom": "external_component__S22_rsi_adx_ibs__adx14_below20"
+        },
+        {
+          "atom": "external_component__S22_rsi_adx_ibs__ibs_below0_2"
+        },
+        {
+          "atom": "external_component__S22_rsi_adx_ibs__rising_edge"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S22_rsi_adx_ibs",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S22_rsi_adx_ibs__rsi2_below10",
+            "external_component__S22_rsi_adx_ibs__adx14_below20",
+            "external_component__S22_rsi_adx_ibs__ibs_below0_2",
+            "external_component__S22_rsi_adx_ibs__rising_edge"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S23_momentum_12_1",
+    "composite_atom": "external__S23_momentum_12_1",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "monthly_cross_sectional_12_1_return_top25pct",
+        "atom": "external_component__S23_momentum_12_1__monthly_cross_sectional_12_1_return_top25pct"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S23_momentum_12_1__monthly_cross_sectional_12_1_return_top25pct"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S23_momentum_12_1",
+    "input_selection": {
+      "atoms": [
+        "external_component__S23_momentum_12_1__monthly_cross_sectional_12_1_return_top25pct"
+      ]
+    }
+  },
+  {
+    "strategy": "S24_week52_high_proximity",
+    "composite_atom": "external__S24_week52_high_proximity",
+    "operator": "ATOM",
+    "components": [
+      {
+        "label": "monthly_close_5_to10pct_below_high252",
+        "atom": "external_component__S24_week52_high_proximity__monthly_close_5_to10pct_below_high252"
+      }
+    ],
+    "entry_rule": {
+      "atom": "external_component__S24_week52_high_proximity__monthly_close_5_to10pct_below_high252"
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S24_week52_high_proximity",
+    "input_selection": {
+      "atoms": [
+        "external_component__S24_week52_high_proximity__monthly_close_5_to10pct_below_high252"
+      ]
+    }
+  },
+  {
+    "strategy": "S25_macd_rsi_sma200",
+    "composite_atom": "external__S25_macd_rsi_sma200",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "macd_cross_up",
+        "atom": "external_component__S25_macd_rsi_sma200__macd_cross_up"
+      },
+      {
+        "label": "rsi14_50_to70",
+        "atom": "external_component__S25_macd_rsi_sma200__rsi14_50_to70"
+      },
+      {
+        "label": "close_above_sma200",
+        "atom": "external_component__S25_macd_rsi_sma200__close_above_sma200"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S25_macd_rsi_sma200__macd_cross_up"
+        },
+        {
+          "atom": "external_component__S25_macd_rsi_sma200__rsi14_50_to70"
+        },
+        {
+          "atom": "external_component__S25_macd_rsi_sma200__close_above_sma200"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S25_macd_rsi_sma200",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S25_macd_rsi_sma200__macd_cross_up",
+            "external_component__S25_macd_rsi_sma200__rsi14_50_to70",
+            "external_component__S25_macd_rsi_sma200__close_above_sma200"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  },
+  {
+    "strategy": "S26_rsi14_sma200_dip",
+    "composite_atom": "external__S26_rsi14_sma200_dip",
+    "operator": "ALL",
+    "components": [
+      {
+        "label": "rsi14_below30",
+        "atom": "external_component__S26_rsi14_sma200_dip__rsi14_below30"
+      },
+      {
+        "label": "close_above_sma200",
+        "atom": "external_component__S26_rsi14_sma200_dip__close_above_sma200"
+      },
+      {
+        "label": "rising_edge",
+        "atom": "external_component__S26_rsi14_sma200_dip__rising_edge"
+      }
+    ],
+    "entry_rule": {
+      "all": [
+        {
+          "atom": "external_component__S26_rsi14_sma200_dip__rsi14_below30"
+        },
+        {
+          "atom": "external_component__S26_rsi14_sma200_dip__close_above_sma200"
+        },
+        {
+          "atom": "external_component__S26_rsi14_sma200_dip__rising_edge"
+        }
+      ]
+    },
+    "component_status": "EXACT_ENTRY_KEY_PARITY",
+    "parity_oracle": "external__S26_rsi14_sma200_dip",
+    "input_selection": {
+      "wide": [
+        {
+          "file": "external_atom_features.parquet",
+          "columns": [
+            "external_component__S26_rsi14_sma200_dip__rsi14_below30",
+            "external_component__S26_rsi14_sma200_dip__close_above_sma200",
+            "external_component__S26_rsi14_sma200_dip__rising_edge"
+          ],
+          "kind": "atom"
+        }
+      ]
+    }
+  }
+]

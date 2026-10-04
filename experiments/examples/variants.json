@@ -1,0 +1,18 @@
+[
+  {
+    "name": "stronger_rmse",
+    "changes": "RMSE threshold 2에서 4로 상향. 같은 피처 입력 재사용",
+    "parameters": {
+      "entry": {"all": [{"feature": "rmse", "op": "ge", "value": 4}, {"feature": "double", "op": "eq", "value": 1}]},
+      "max_holding_sessions": 1, "rank_feature": "rmse", "feature_max_age_sessions": 1
+    }
+  },
+  {
+    "name": "remove_pattern",
+    "changes": "패턴 조건 제거. RMSE 단독 ablation",
+    "parameters": {
+      "entry": {"feature": "rmse", "op": "ge", "value": 2},
+      "max_holding_sessions": 1, "rank_feature": "rmse", "feature_max_age_sessions": 1
+    }
+  }
+]

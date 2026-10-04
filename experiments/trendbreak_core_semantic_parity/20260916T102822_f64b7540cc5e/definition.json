@@ -1,0 +1,33 @@
+{
+  "source_project": "2trading",
+  "source_family": "Trendline independent trades",
+  "strategy_code": "TRENDBREAK_TREND_CORE_CLOSE_PROXY",
+  "strategy_name": "Trendlines with Breaks trend — Core close proxy",
+  "version": "v1_core_close_proxy",
+  "experiment_id": "trendbreak_core_semantic_parity",
+  "stage": "BASELINE",
+  "hypothesis": "The causal realtime break signals can traverse Core v6 while execution differences remain explicit",
+  "changes": "Same signal function; legacy next-open and ATR14x2 intraday stop are intentionally not relabeled as Core close fills",
+  "validation_plan": "Compare AAPL/NVDA signal dates and trade semantics with persisted and recomputed legacy ledgers; do not compare returns as equivalent",
+  "required_lookback_sessions": 60,
+  "parameters": {
+    "entry": {
+      "feature": "trendbreak_entry",
+      "op": "gt",
+      "value": 0.5
+    },
+    "exit": {
+      "feature": "trendbreak_exit",
+      "op": "gt",
+      "value": 0.5
+    },
+    "rank_feature": "trendbreak_entry",
+    "max_holding_sessions": 10000,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false
+  },
+  "backtest": {
+    "start_date": "2021-08-24",
+    "end_date": "2025-12-31"
+  }
+}

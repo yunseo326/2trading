@@ -1,0 +1,2 @@
+run_id,status,strategy_count,universe_count,completed_units,expected_units,run_path
+20260922T124007_07485f3249e5,COMPLETED,28,333,84,84,C:\Users\SAMSUNG\2trading\experiments\posthoc_all_universe_runs\20260922T124005_f7f0f168034c\strategy_remaining_runs\20260922T124007_07485f3249e5

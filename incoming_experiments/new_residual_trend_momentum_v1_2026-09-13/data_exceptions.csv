@@ -1,0 +1,869 @@
+﻿source_project,source_family,strategy_code,strategy_name,version,market,ticker,exception_date,category,detail,source_file
+2trading,new_residual_trend_momentum,,,,US,MMM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AOS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ABT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ABBV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ACN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ADBE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AES,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AFL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,A,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ABNB,2020-12-10,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2020-12-10,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ABNB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AKAM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ALB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ARE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ALGN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ALLE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LNT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ALL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GOOGL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GOOG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMZN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMCR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AEE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AEP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AXP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AIG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AWK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AME,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMGN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ADI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AON,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AAPL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AMAT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APP,2021-04-15,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2021-04-15,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,APTV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ACGL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ADM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ARES,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ANET,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AJG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AIZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,T,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ATO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ADSK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ADP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AZO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AVY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AXON,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BKR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BALL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BAC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BAX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BDX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BRK-B,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BBY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TECH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BIIB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BLK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,XYZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BNY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BKNG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BSX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BMY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,AVGO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BRO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BF-B,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BLDR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BXP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CHRW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CDNS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CPT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CAH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CCL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CARR,2020-03-19,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2020-03-19,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CARR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CVNA,2017-04-28,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2017-04-28,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CVNA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CASY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CAT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CBOE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CBRE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CDW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CNC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CNP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CRL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SCHW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CHTR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CVX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CMG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CHD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CIEN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CINF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CTAS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CSCO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,C,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CFG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CLX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CME,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CMS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CTSH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COHR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COIN,2021-04-14,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2021-04-14,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COIN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CMCSA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FIX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ED,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,STZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CEG,2022-01-19,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2022-01-19,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CEG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CPRT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GLW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CPAY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CTVA,2019-05-24,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-05-24,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CTVA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CSGP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,COST,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CRH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CRWD,2019-06-12,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-06-12,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CRWD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CCI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CSX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CMI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CVS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DHR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DRI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DDOG,2019-09-19,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-09-19,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DDOG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DVA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DECK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DELL,2016-08-17,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2016-08-17,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DELL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DAL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DVN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DXCM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FANG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DLR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DLTR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,D,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DPZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DASH,2020-12-09,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2020-12-09,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DASH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DOV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DOW,2019-03-20,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-03-20,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DOW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DHI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DTE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DUK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ETN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EBAY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ECHO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ECL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EIX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ELV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EME,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EMR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ETR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EOG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EQT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EFX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EQIX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ERIE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ESS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EVRG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ES,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EXC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EXE,2021-02-10,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2021-02-10,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EXE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EXPE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EXPD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,EXR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,XOM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FFIV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FDS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FICO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FAST,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FRT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FDX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FDXF,2026-05-27,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2026-05-27,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FDXF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FERG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FIS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FITB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FSLR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FISV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FLEX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,F,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FTNT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FTV,2016-07-05,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2016-07-05,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FTV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FOXA,2019-03-12,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-03-12,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FOXA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FOX,2019-03-13,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-03-13,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FOX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,BEN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,FCX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GRMN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GEHC,2022-12-15,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2022-12-15,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GEHC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GEV,2024-03-27,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2024-03-27,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GEV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GEN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GNRC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GIS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GPC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GILD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GPN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GDDY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HAL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HIG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HAS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HCA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DOC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HSIC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HSY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HPE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HLT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HONA,2026-06-15,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2026-06-15,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HONA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HON,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HRL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HST,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HWM,2016-11-01,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2016-11-01,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HWM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HPQ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HUBB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HUM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HBAN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HII,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IBM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IEX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IDXX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ITW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,INCY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IR,2017-05-12,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2017-05-12,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PODD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,INTC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IBKR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ICE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IFF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,INTU,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ISRG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IVZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,INVH,2017-02-01,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2017-02-01,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,INVH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IQV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,IRM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,JBHT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,JBL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,JKHY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,J,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,JNJ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,JCI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,JPM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KVUE,2023-05-04,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2023-05-04,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KVUE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KDP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KEY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KEYS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KMB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KIM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KMI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KKR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KLAC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KHC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,KR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LHX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LRCX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LVS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LDOS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LEN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LII,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LLY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LIN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LYV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LMT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,L,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LOW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LULU,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LITE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LYB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MTB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MPC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MAR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MRSH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MLM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MRVL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MAS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MKC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MCD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MCK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MDT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MRK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,META,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MET,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MTD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MGM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MCHP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MU,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MSFT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MAA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MRNA,2018-12-07,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2018-12-07,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MRNA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TAP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MDLZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MPWR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MNST,2026-09-01,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-09-01,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MCO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MOS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MSI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,MSCI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NDAQ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NTAP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NFLX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NEM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NWSA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NWS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NEE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NKE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NDSN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NSC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NTRS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NOC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NCLH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NRG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NUE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NVDA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NVR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NXPI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ORLY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,OXY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ODFL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,OMC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ON,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,OKE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ORCL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,OTIS,2020-03-19,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2020-03-19,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,OTIS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PCAR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PKG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PLTR,2020-09-30,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2020-09-30,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PLTR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PANW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PSKY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PAYX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PYPL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PNR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PEP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PFE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PCG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PSX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PNW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PNC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PPG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PPL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PFG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PGR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PLD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PRU,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PEG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PTC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PSA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PHM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,PWR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,QCOM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DGX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,Q,2025-10-27,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2025-10-27,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,Q,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RJF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RDDT,2024-03-21,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2024-03-21,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RDDT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RTX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,O,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,REG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,REGN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RSG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RMD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RVTY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HOOD,2021-07-29,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2021-07-29,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,HOOD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ROK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ROL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ROP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ROST,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,RCL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SPGI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,CRM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SNDK,2025-02-13,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2025-02-13,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SNDK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SBAC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SLB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,STX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SRE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,NOW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SHW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SPG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SWKS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SJM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SNA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SOLV,2024-03-26,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2024-03-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SOLV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,LUV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SWK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SBUX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,STT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,STLD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,STE,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SYK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SMCI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SYF,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SNPS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,SYY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TMUS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TROW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TTWO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TPR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TRGP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TGT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TEL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TDY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TER,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TSLA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TXN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TPL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TXT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TMO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TJX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TKO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TTD,2016-09-21,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2016-09-21,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TTD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TSCO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TDG,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TRV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TRMB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TFC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TYL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,TSN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,USB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UBER,2019-05-10,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2019-05-10,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UBER,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UDR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ULTA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UNP,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UAL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UPS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,URI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UNH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,UHS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VLO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VEEV,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VTR,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VLTO,2023-10-04,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2023-10-04,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VLTO,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VRSN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VRSK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VZ,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VRTX,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VRT,2018-08-02,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2018-08-02,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VRT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VTRS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VICI,2018-01-02,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2018-01-02,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VICI,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,V,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VST,2016-10-05,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2016-10-05,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VST,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VMRK,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,VMC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WRB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,GWW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WAB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WMT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,DIS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WBD,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WAT,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WEC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WFC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WELL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WST,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WDC,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WSM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WMB,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WTW,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WDAY,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,WYNN,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,XEL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,XYL,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,YUM,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ZBRA,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ZBH,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,ZTS,2026-08-26,HISTORY_ENDS_BEFORE_BACKTEST,requested=2026-09-11 available=2026-08-26,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,,,US,XLC,2018-06-19,HISTORY_STARTS_AFTER_BACKTEST,requested=2016-01-01 available=2018-06-19,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_MR,Sector-factor Residual Mean Reversion,OLS60,US,EXC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_MR,Sector-factor Residual Mean Reversion,OLS60,US,KHC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_MR,Sector-factor Residual Mean Reversion,OLS120,US,EOG,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_MR,Sector-factor Residual Mean Reversion,OLS120,US,EXC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_MR,Sector-factor Residual Mean Reversion,OLS120,US,HST,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_MR,Sector-factor Residual Mean Reversion,OLS120,US,SO,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,FISV,2025-11-04,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,COHR,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,TPR,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STLD,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ALGN,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,AVGO,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,JBL,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NCLH,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ANET,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,Q,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,UNH,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STLD,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NCLH,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ALGN,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NUE,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,CRWD,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,JBL,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,WMT,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,CCL,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ISRG,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,AVGO,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ALGN,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,RDDT,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STLD,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NUE,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,JBL,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,WMT,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NCLH,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STX,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,WMB,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,FLEX,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,COHR,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STX,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STLD,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,WDC,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NUE,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,FLEX,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,TER,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,JBL,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ALGN,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,CIEN,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,STLD,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,CRWD,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,PWR,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,NUE,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,WMT,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,TJX,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ISRG,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,ALGN,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,EME,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,INTC,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,MRNA,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,PWR,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,WMT,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,DOW,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,LYB,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,FSLR,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,BSX,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,TKO,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,AXON,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,CRWD,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,MNST,2026-08-27,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,MNST,2026-08-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,5D,US,MNST,2026-09-01,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,FISV,2025-11-04,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,FISV,2025-11-11,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,MNST,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,MNST,2026-08-07,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DVA,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CHRW,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APP,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TTD,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,LII,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CVS,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TPL,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NXPI,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,UNH,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APTV,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DVA,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CHRW,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APP,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TTD,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APTV,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,LII,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NXPI,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TPL,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,ON,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CVS,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DVA,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TTD,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APP,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,LII,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CHRW,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APTV,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CVS,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NXPI,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NCLH,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,ON,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DVA,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APP,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TTD,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,LII,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APTV,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,ON,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,HONA,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NCLH,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NXPI,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,RDDT,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TTD,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DVA,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APP,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APTV,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,LII,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NCLH,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,HONA,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,FICO,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,ON,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,CVS,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TTD,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DVA,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,FICO,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APP,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,APTV,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,DDOG,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,NCLH,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,HONA,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,PODD,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,TJX,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,MNST,2026-08-27,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,MNST,2026-08-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,20D,US,MNST,2026-09-01,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,FISV,2025-11-04,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,UNH,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ALGN,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,DVA,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,NCLH,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TPR,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,VRT,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,HUM,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,KLAC,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,META,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,CVS,2026-08-19,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,NCLH,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,STLD,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TTD,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ALGN,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,FLEX,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,KLAC,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TJX,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,META,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,UNH,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,INTC,2026-08-20,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,NCLH,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,CVS,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,DVA,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,RDDT,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,STLD,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TJX,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ON,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,UNH,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ALGN,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,WMB,2026-08-21,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,WDC,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,STLD,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ON,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,RDDT,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,APTV,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ALGN,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,FLEX,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,NCLH,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TJX,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,APP,2026-08-24,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TJX,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,STLD,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ALGN,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,DDOG,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ON,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,PODD,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,APTV,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,CVS,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,NUE,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,AKAM,2026-08-25,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TTD,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,PODD,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,APTV,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,NKE,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,ON,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,LHX,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,LII,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,TJX,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,F,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,FDXF,2026-08-26,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,MNST,2026-08-27,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,MNST,2026-08-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_REV,Sector Residual Reversal Ranking,Blend5D20D,US,MNST,2026-09-01,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,PCA residual families,PCA60_K3,US,,2006-12-06,PCA_UNIVERSE_TOO_SMALL,eligible=0 minimum=100,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,PCA residual families,PCA120_K3,US,,2007-03-07,PCA_UNIVERSE_TOO_SMALL,eligible=0 minimum=100,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,,PCA residual families,PCA60_K5,US,,2006-12-06,PCA_UNIVERSE_TOO_SMALL,eligible=0 minimum=100,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA60_K3,US,BAC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA60_K3,US,SPG,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA120_K3,US,D,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA120_K3,US,KHC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA120_K3,US,NKE,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA60_K5,US,EXC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA60_K5,US,KHC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA60_K5,US,SO,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_MR,PCA Residual Mean Reversion,PCA60_K5,US,WSM,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Raw,US,XYZ,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Raw,US,CASY,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Raw,US,NVR,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Raw,US,WSM,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Robust,US,XYZ,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Robust,US,CASY,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Weekly_Robust,US,WSM,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,TREND_RET,Multiple-low Trend Retouch,Trend_Monthly_Raw,US,AES,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,SNDK,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,CNC,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,FIX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,ECHO,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,ALB,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,VLO,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,CAT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,MRNA,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-1,US,VRT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,SNDK,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,MRNA,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,GEV,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,TRGP,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,CNC,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,MGM,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,FIX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,CAT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,CASY,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,9-1,US,EIX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,SNDK,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,CNC,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,ECHO,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,FIX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,ALB,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,VRT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,BG,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,EIX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,VTRS,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SN_MOM,12-1 Sector-neutral Momentum,12-2,US,ROST,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,DDOG,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,DELL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,FTNT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,PANW,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,CRWD,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,HPE,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,NTAP,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,MU,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,DVA,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM63,US,HUM,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,CTSH,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,PYPL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,ACN,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,CBOE,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,HPQ,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,GRMN,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,WDAY,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,WTW,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,REGN,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM21,US,PSX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,DELL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,MRVL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,SNDK,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,DVA,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,HPE,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,DDOG,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,FTNT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,WDC,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,STX,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,XS_MOM,Short Cross-sectional Momentum,MOM126,US,MU,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,CHTR,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,IP,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,VEEV,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,TSCO,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,DLTR,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,RCL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,AXON,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,DG,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,ARE,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM63,US,LMT,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,CTSH,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,INTU,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,ACN,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,HII,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,MPWR,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,REGN,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,CBOE,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,ZTS,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,GRMN,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM21,US,PYPL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,DELL,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,HPQ,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,NTAP,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,CDW,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,HPE,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,WDAY,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,VEEV,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,NOW,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,HUM,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,RES_MOM,Residual Momentum,RESMOM126,US,ROP,2026-07-31,MISSING_EXECUTION_BAR,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,AMAT,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,CAT,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,HST,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,KHC,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,MS,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,RL,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS60,US,LUV,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS120,US,CSCO,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS120,US,EOG,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,SR_RMSE2,Sector Residual RMSE2,OLS120,US,LRCX,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_RMSE2,PCA Residual RMSE2,PCA120_K3,US,EBAY,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_RMSE2,PCA Residual RMSE2,PCA120_K3,US,BEN,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PCA_RMSE2,PCA Residual RMSE2,PCA60_K5,US,CAT,2026-08-26,NO_NEXT_OPEN,,results/new_strategy_backtest_2026-09-13_exceptions.csv
+2trading,new_residual_trend_momentum,PEAD_REV,PEAD + Estimate Revision,PEAD_Only,US,,,DATA_BLOCKED,POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE,results/new_strategy_backtest_2026-09-13_status.csv
+2trading,new_residual_trend_momentum,PEAD_REV,PEAD + Estimate Revision,Revision_Only,US,,,DATA_BLOCKED,POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE,results/new_strategy_backtest_2026-09-13_status.csv
+2trading,new_residual_trend_momentum,PEAD_REV,PEAD + Estimate Revision,PEAD_Plus_Revision,US,,,DATA_BLOCKED,POINT_IN_TIME_ESTIMATE_DATA_UNAVAILABLE,results/new_strategy_backtest_2026-09-13_status.csv

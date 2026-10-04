@@ -1,0 +1,32 @@
+{
+  "source_project": "2trading",
+  "source_family": "Multiple-low trend retouch atoms",
+  "strategy_code": "TREND_RET_ROBUST_COMMON_CONTRACT_CORE",
+  "strategy_name": "Multiple-low trend retouch robust — 60-session Core entry contract",
+  "version": "v1_close_fee002_hold60",
+  "experiment_id": "multiple_low_retouch_robust_common_contract_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Evaluate the frozen causal entry under the active Core snapshot, execution and cost contract",
+  "changes": "Exact frozen weekly-confirmation retouch entry; maximum hold 60 sessions; trendline-cross exit unavailable as an atom; no duplicate ticker; 10 positions; same-day close; 0.2% round-trip cost",
+  "validation_plan": "Resolve exact atoms, execute the frozen 2015-2025 Core snapshot, and compare trade and holding metrics with the explicit A1 baseline",
+  "required_lookback_sessions": 220,
+  "parameters": {
+    "entry": {
+      "atom": "multiple_low_retouch_robust"
+    },
+    "max_holding_sessions": 60,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false,
+    "rank_sign": 1,
+    "rank_atom": "multiple_low_retouch_robust"
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  }
+}

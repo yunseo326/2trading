@@ -1,0 +1,31 @@
+{
+  "source_project": "2trading",
+  "source_family": "Internalized external price-strategy entries",
+  "strategy_code": "A3_CROSS_SECTIONAL_MOMENTUM_COMMON_CONTRACT_CORE",
+  "strategy_name": "A3_cross_sectional_momentum — common 20-session Core entry contract",
+  "version": "v1_close_fee002_hold20",
+  "experiment_id": "external_a3_cross_sectional_momentum_common_contract_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Evaluate the frozen causal entry under the active Core snapshot, execution and cost contract",
+  "changes": "Exact-parity component entry; deterministic Core tie-break; maximum hold 20 sessions; no duplicate ticker; 10 positions; same-day close; 0.2% round-trip cost; legacy ATR stop/target intentionally excluded",
+  "validation_plan": "Resolve exact atoms, execute the frozen 2015-2025 Core snapshot, and compare trade and holding metrics with the explicit A1 baseline",
+  "required_lookback_sessions": 220,
+  "parameters": {
+    "entry": {
+      "atom": "external_component__A3_cross_sectional_momentum__cross_sectional_return_90_rank_top5_every20"
+    },
+    "max_holding_sessions": 20,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false,
+    "rank_sign": 1
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  }
+}

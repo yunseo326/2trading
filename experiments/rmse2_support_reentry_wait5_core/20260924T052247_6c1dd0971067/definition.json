@@ -1,0 +1,47 @@
+{
+  "source_project": "2trading",
+  "source_family": "RMSE channel and causal pivot support",
+  "strategy_code": "RMSE2_SUPPORT_REENTRY_WAIT5_CORE",
+  "strategy_name": "RMSE2 lower break then frozen-support reclaim within 5 sessions",
+  "version": "v1_close_fee002_return_inside_hold20",
+  "experiment_id": "rmse2_support_reentry_wait5_core",
+  "stage": "EXPLORATION",
+  "hypothesis": "Waiting for price to breach and then reclaim the causal support known on the RMSE2 lower-break date improves trade and holding-session returns relative to entering on the RMSE2 break itself",
+  "changes": "Delay entry until the first close back above the frozen break-date support within 5 later market sessions; retain the RMSE2 return-inside exit, 20-session safety cap, 10-position capacity, no duplicate ticker, same-day close execution and 0.2% round-trip cost",
+  "validation_plan": "Generate the causal sequential entry atom on the frozen 2015-2025 snapshot and compare it with Core run 20260923T075137_8b43dfe9bfa8 under the same execution, cost and position contract",
+  "required_lookback_sessions": 250,
+  "parameters": {
+    "entry": {
+      "atom": "rmse2_support_reentry_5d"
+    },
+    "exit": {
+      "atom": "channel_rmse_2_0_below_return_inside"
+    },
+    "rank_atom": "rmse2_support_reentry_5d",
+    "rank_sign": 1,
+    "max_holding_sessions": 20,
+    "feature_max_age_sessions": 0,
+    "allow_multiple_lots_per_ticker": false
+  },
+  "backtest": {
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "max_concurrent_positions": 10,
+    "reference_capital": 20000.0,
+    "reference_position_size": 2000.0,
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  },
+  "atom_inputs": [
+    {
+      "run_path": "experiments/signal_atoms/20260924T045849_4abc52e4fc33",
+      "include_scores": true,
+      "wide": [],
+      "atoms": [
+        "channel_rmse_2_0_below_return_inside",
+        "rmse2_support_reentry_5d"
+      ]
+    }
+  ],
+  "pipeline_run_id": "20260924T052234_a49328ff64de"
+}

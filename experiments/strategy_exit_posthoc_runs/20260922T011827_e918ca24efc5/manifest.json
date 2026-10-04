@@ -1,0 +1,69 @@
+{
+  "contract": "STRATEGY_EXIT_POSTHOC_V1",
+  "run_id": "20260922T011827_e918ca24efc5",
+  "status": "COMPLETED",
+  "created_at": "2026-09-22T01:18:27.232276+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\strategy_exit_posthoc_smoke_v1.json",
+  "strategies": [
+    "A1_volatility_breakout",
+    "C1_mean_reversion",
+    "S21_rsi2_sma200_connors_exit"
+  ],
+  "r_multiples": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "universe_count": 12,
+  "input_hashes": {
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\strategy_exit_posthoc_smoke_v1.json": "32649c506b1b2d2fa2e2865521e161a06a75d1bfe5db1cb9437717d6e40420cb",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\strategy_exit_registry_v1.json": "f52b060ceedeaa5f613af631a8d9fb441dc959796018932ae37824e5311d35b1",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_universe_v1.json": "5099dc9a7d0b7a52366e9e2059f9762064789b683dd026b8647a0ca1c60f0f4a",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\prices.csv": "1bf823edfd282d616a97d8f0a1d7009295612532052ee177b2bd88e2470233a4",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\sessions.csv": "01bec1482b152747f769a97e58befd895d8aa18d6ab64ecce88ca14eb8452fad",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\signals.parquet": "588868236a2d384b90733baecd43db6f05006428e650b034bd31c5be6d907c23",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\manifest.json": "95fd127cc1072c4e33007d7463ab885be1413caf40e70eb2abe1f9a5ec0821f4",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T171424_66921a6fe530\\external_strategy_definitions.json": "642a15868c7e138ca2606266c0bad84310c55912d2c63d3e9fa0d5630e20af7a",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\strategy_exit_posthoc.py": "28f9520c7c80fb0bed4a4debe68c4bb82afa819f515a10062a60825a7c929990",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\atom_posthoc_v2_native.py": "ea5bffe5f81e925880c4a9b916ecb31f767b6b79e4e01a80ff744c1ccbf5ed4a",
+    "C:\\Users\\SAMSUNG\\2trading\\src\\trading_signals\\vendor\\external_price_strategies\\strategies.py": "0d73e70c448eccf57edb0dd12348077dcf48482d44ed7a678ec27b24ec3550f0",
+    "C:\\Users\\SAMSUNG\\2trading\\src\\trading_signals\\vendor\\external_price_strategies\\indicators.py": "48b048bb59d3022860454d7b31a799caafa35ae80ebe85bdbc2057ad1308f512",
+    "C:\\Users\\SAMSUNG\\2trading\\tools\\build_strategy_exit_registry.py": "60c341ea8f9e35a9eaee2719e8451ba4ff2cf43c397daabb8f95ce564a8daf80",
+    "C:\\Users\\SAMSUNG\\2trading\\run_strategy_exit_posthoc.ps1": "0c76cc11b6865358be2b41b0e9b251c0eb3031590b171fcfa092a421b2466dc5"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "hostname": "DESKTOP-913F3L4",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5"
+  },
+  "scope": "STORED_ENTRIES_STRATEGY_EXITS_POSTHOC_NOT_PORTFOLIO_NOT_OOS",
+  "progress": {
+    "stage": "COMPLETED",
+    "completed_units": 9,
+    "expected_units": 9,
+    "current_strategy": null,
+    "last_updated_at": "2026-09-22T01:20:45.869395+00:00"
+  },
+  "finished_at": "2026-09-22T01:20:45.869395+00:00",
+  "output_hashes": {
+    "summary.csv": "827c94fc3aaaf9a690a2acda9cbc11ef8586630fe5b7ed7d0782707563501fb6",
+    "feature_importance.csv": "7ad6515dad4f360ee3d6571156e25d11b2b3e1af3f52e6a11a0d0c42fe899ce0",
+    "model_diagnostics.csv": "d9a724e07cdd190456bccb953f0667957e652840bc2730c100b7151a0df747af",
+    "candidate_rules.csv": "4bcdc6fe64f99797508e9bfc5c238a250f5f7c969090fb978f194ac506d9a5d2",
+    "rule_search_audit.csv": "56c5e70bf820cbb672e8aad51869ab11512c53497b939edf0acce56d5ce10265",
+    "fold_assignments.csv": "b93dcb7c268b13a5dfc65d93bfbae3bf37c34caae0267eda8b3c32b2a0dca32c",
+    "feature_lineage.csv": "5bc3897d4b05e1502c24b64637f1db0c336e5359b37847957efb4c0475d72581",
+    "data_quality.csv": "fc71bab842f8fabd957ab83ab385a1770f993ceddfff1db524824d0a91050d1a",
+    "trades.parquet": "ff4e1d820c53baf66cd65716e5d9c4800daed29b34dfb7288a269f0705fc3e5b",
+    "exit_registry.csv": "a84043985cf90853ad3255b6033890c12258ed475a55a88151832b0a6669680f",
+    "exit_registry.json": "eb055500cc689709a11d8b7c430e20cbd9892ece7bdde70bc2d6b5f0dbf8dac8",
+    "selected_universe.csv": "384dcccc6773e200a6a037f567d1dff1928e54f4f39456b4af0999b99f9cacfa",
+    "entry_parity.csv": "287896c8a18147beab534b0b65d8d440a0966c654431980f583c8f5c17bb2cc7",
+    "ambiguities.csv": "a76a4e77bf78337fd6087fd528cada585656056ef3c8baa9e2a63e1098718217",
+    "candidate_definitions.json": "b363dcadf01218a6d77791e2dbb9e4904f24653d34196a6a5e0b3b263db57f52",
+    "analysis_report.html": "f1345e264ec979c5bea156e10156d5796efdc659ba2843c30c7d89e8fcfd326f"
+  }
+}

@@ -1,0 +1,16 @@
+strategy,version,status,reason
+Sector Residual Reversal Ranking,5D,COMPLETED,
+Sector Residual Reversal Ranking,20D,COMPLETED,
+Sector Residual Reversal Ranking,Blend5D20D,COMPLETED,
+Multiple-low Trend Retouch,Trend_Weekly_Raw,COMPLETED,
+Multiple-low Trend Retouch,Trend_Weekly_Robust,COMPLETED,
+Multiple-low Trend Retouch,Trend_Monthly_Raw,COMPLETED,
+Multiple-low Trend Retouch,Trend_Monthly_Robust,COMPLETED,
+Multiple-low Trend Retouch,Trend_Long_Raw,COMPLETED,
+Multiple-low Trend Retouch,Trend_Long_Robust,COMPLETED,
+Short Cross-sectional Momentum,MOM63,COMPLETED,
+Short Cross-sectional Momentum,MOM21,COMPLETED,
+Short Cross-sectional Momentum,MOM126,COMPLETED,
+PEAD + Estimate Revision,PEAD_Only,COMPLETED,NO_ELIGIBLE_TRADES
+PEAD + Estimate Revision,Revision_Only,COMPLETED,NO_ELIGIBLE_TRADES
+PEAD + Estimate Revision,PEAD_Plus_Revision,COMPLETED,NO_ELIGIBLE_TRADES

@@ -1,0 +1,62 @@
+{
+  "run_id": "20260919T145409_6da9952618ee",
+  "baseline_run_id": "20260919T030758_64f162b3b012",
+  "comparison_status": "COMPARABLE",
+  "non_comparable_reasons": [],
+  "contract": {
+    "snapshot_id": "6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f",
+    "execution_model": "SAME_DAY_CLOSE_RESEARCH_ONLY",
+    "round_trip_cost_rate": 0.002
+  },
+  "metrics": {
+    "trade_count": 386,
+    "start_date": "2015-01-02",
+    "end_date": "2025-12-31",
+    "trades_per_year": 35.10620019920319,
+    "short_backtest_warning": false,
+    "top_5pct_contribution": 0.20429025337457152,
+    "top_5pct_definition": "TOP_5PCT_POSITIVE_PROFIT_SHARE_V1",
+    "metrics_version": "core-v6-output-2",
+    "mean_trade_return": 0.013513745490748267,
+    "median_trade_return": 0.013846722490972296,
+    "mean_holding_day_return": 0.00040383042364899895,
+    "median_holding_day_return": 0.000687821995703497,
+    "mean_holding_days": 20.0,
+    "median_holding_days": 20.0,
+    "mean_gross_trade_return": 0.015542802038277185,
+    "median_gross_trade_return": 0.015876445659122163,
+    "mean_transaction_cost_return": 0.0020290565475289167,
+    "median_transaction_cost_return": 0.002029723168149866,
+    "holding_days_p25": 20.0,
+    "holding_days_p75": 20.0,
+    "holding_days_p90": 20.0,
+    "max_holding_days": 20,
+    "win_rate": 0.5595854922279793,
+    "average_win": 0.08399293491370703,
+    "average_loss": -0.07603628342312876
+  },
+  "scorecard_recalculation": {
+    "status": "MATCH",
+    "checks": {
+      "win_rate": true,
+      "mean_holding_day_return": true,
+      "holding_days_p90": true,
+      "mean_gross_trade_return": true,
+      "average_loss": true,
+      "holding_days_p75": true,
+      "mean_trade_return": true,
+      "holding_days_p25": true,
+      "median_holding_days": true,
+      "median_transaction_cost_return": true,
+      "mean_holding_days": true,
+      "median_holding_day_return": true,
+      "trade_count": true,
+      "median_gross_trade_return": true,
+      "mean_transaction_cost_return": true,
+      "median_trade_return": true,
+      "average_win": true,
+      "max_holding_days": true
+    }
+  },
+  "scope": "TRADE_AND_HOLDING_ANALYSIS_ONLY_NO_PORTFOLIO_NAV"
+}

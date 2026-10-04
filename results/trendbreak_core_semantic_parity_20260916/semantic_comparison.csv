@@ -1,0 +1,3 @@
+ticker,causal_break_up_events,legacy_recomputed_trades,legacy_persisted_trades,core_proxy_positions,legacy_stop_exits,core_stop_exits,legacy_execution,core_execution,return_comparable
+AAPL,54,10,11,11,3,0,signal close -> next session open; intraday fixed ATR stop,signal close -> same close; feature exit; no intraday stop,False
+NVDA,58,9,10,9,4,0,signal close -> next session open; intraday fixed ATR stop,signal close -> same close; feature exit; no intraday stop,False

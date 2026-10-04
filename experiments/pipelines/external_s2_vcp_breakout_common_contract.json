@@ -1,0 +1,21 @@
+{
+  "pipeline_id": "external_s2_vcp_breakout_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__S2_vcp_breakout__atr_pct_contraction20",
+        "external_component__S2_vcp_breakout__pivot10_break",
+        "external_component__S2_vcp_breakout__rvol20_1_5x",
+        "external_component__S2_vcp_breakout__sma50_gt_sma150"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_s2_vcp_breakout_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

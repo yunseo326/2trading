@@ -1,0 +1,4 @@
+atom,family,kind,storage,run_id,row_count,non_null_count,null_rate,active_or_observed_count,ticker_count,active_date_count,first_date,last_date,duplicate_ticker_date_count,unique_value_count,true_rate,top_1_ticker_share,top_10_ticker_share,ticker_hhi
+donchian20_breakout,basic,SPARSE_EVENT_OR_SELECTION,signals.parquet,20260918T171457_ba5c9a201918,105337,105337,0.0,105337,499,2677,2015-01-02,2025-12-30,0,1,,0.002980908892411973,0.028423061222552382,0.002084943921422649
+external_component__A2_timeseries_momentum__rising_edge,expanded,bool,external_atom_features.parquet,20260918T171424_66921a6fe530,1334265,1334265,0.0,42911,499,2705,2015-01-02,2025-12-30,0,2,0.03216077765661244,0.0030761343245321714,0.029199972035142505,0.0020988767862188725
+rsi_14,expanded,double,atom_features.parquet,20260918T171424_66921a6fe530,1334265,1333677,0.00044069206641859,1333677,500,2766,2015-01-02,2025-12-31,0,1324629,,0.002073965435409023,0.02073965435409023,0.0020426448809231436

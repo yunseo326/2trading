@@ -1,0 +1,1555 @@
+{
+  "contract": "ATOM_POSTHOC_V2",
+  "candidates": [
+    {
+      "atom": "bollinger_upper_break",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "prior_range",
+          "op": ">=",
+          "value": 0.05821791497054175,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct",
+        "atr14_pct",
+        "prior_range",
+        "volume_multiple_20",
+        "sma200_distance",
+        "spy_volatility_20"
+      ],
+      "original_count": 38020,
+      "candidate_count": 3802,
+      "improvement": 0.0016481861893450508,
+      "risk_change": {
+        "p10": -0.015549352222608968,
+        "cvar10": -0.023972070106692042,
+        "mae": -0.008335131984054554
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "bollinger_upper_break",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 0.0006721676187645187,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "native_reference_value",
+          "op": "<=",
+          "value": 26.367998128069058,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct",
+        "atr14_pct",
+        "high252_distance",
+        "sma200_distance",
+        "intraday_return",
+        "prior_range"
+      ],
+      "original_count": 38013,
+      "candidate_count": 3499,
+      "improvement": 0.0023549124426995196,
+      "risk_change": {
+        "p10": -0.009054970800066474,
+        "cvar10": -0.02138643042916398,
+        "mae": -0.006630121162437514
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "bollinger_upper_break",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct",
+          "op": ">",
+          "value": 0.03448660373196702,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct",
+        "atr14_pct",
+        "spy_return_60",
+        "sma200_distance",
+        "high252_distance",
+        "return_5"
+      ],
+      "original_count": 37786,
+      "candidate_count": 3779,
+      "improvement": 0.015995122688224898,
+      "risk_change": {
+        "p10": -0.053218875360813794,
+        "cvar10": -0.07143605899537633,
+        "mae": -0.03905191925029599
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "channel_rmse_2_0_below_break",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct_change_5",
+          "op": ">",
+          "value": 0.36397869960753765,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct",
+        "sma20_distance",
+        "volume_multiple_20",
+        "sma200_distance",
+        "atr14_pct",
+        "atr14_pct_change_5"
+      ],
+      "original_count": 18052,
+      "candidate_count": 1806,
+      "improvement": 0.0066515390290367285,
+      "risk_change": {
+        "p10": -0.011719435160972968,
+        "cvar10": -0.024840294594173515,
+        "mae": -0.009144639175044343
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "channel_rmse_2_0_below_break",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 0.0013693791239491437,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_20",
+          "op": ">=",
+          "value": 0.04798110747305985,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct",
+        "spy_return_20",
+        "spy_return_60",
+        "return_5",
+        "return_20",
+        "market_regime"
+      ],
+      "original_count": 18045,
+      "candidate_count": 1613,
+      "improvement": 0.008780633774671275,
+      "risk_change": {
+        "p10": 0.008563323487051556,
+        "cvar10": 0.027789963885732932,
+        "mae": 0.005447103634668965
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "channel_rmse_2_0_below_break",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 0.0013662419377506343,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.10321222392780405,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct",
+        "spy_return_60",
+        "market_regime",
+        "spy_return_20",
+        "atr14_pct",
+        "high20_distance"
+      ],
+      "original_count": 17965,
+      "candidate_count": 1718,
+      "improvement": 0.06799406335708717,
+      "risk_change": {
+        "p10": 0.0431451679876407,
+        "cvar10": 0.052578950123967946,
+        "mae": -0.01503080065613871
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "rsi_bucket",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.11735817599473469,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "30_50",
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__rsi_14"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__rsi_14",
+        "atr14_pct_change_5",
+        "dollar_liquidity_20",
+        "high20_distance",
+        "sma20_distance",
+        "sma50_distance",
+        "atom_value"
+      ],
+      "original_count": 1333176,
+      "candidate_count": 95708,
+      "improvement": 0.0009949048566298942,
+      "risk_change": {
+        "p10": -0.014808132322151564,
+        "cvar10": -0.0251592274561082,
+        "mae": -0.007435063481139835
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "rsi_bucket",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.11739273251873844,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "30_50",
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__rsi_14"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__rsi_14",
+        "return_20",
+        "high20_distance",
+        "sma20_distance",
+        "dollar_liquidity_20",
+        "atr14_pct_change_5",
+        "atom_value"
+      ],
+      "original_count": 1331176,
+      "candidate_count": 95545,
+      "improvement": 0.005265667675529842,
+      "risk_change": {
+        "p10": -0.025506903722728555,
+        "cvar10": -0.04708788791948486,
+        "mae": -0.01701180587485349
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "rsi_bucket",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.11753862115904301,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "30_50",
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__rsi_14"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__rsi_14",
+        "return_20",
+        "high20_distance",
+        "sma20_distance",
+        "dollar_liquidity_20",
+        "atr14_pct_change_5",
+        "atom_value"
+      ],
+      "original_count": 1323676,
+      "candidate_count": 94959,
+      "improvement": 0.02201125758719618,
+      "risk_change": {
+        "p10": -0.030929097302614242,
+        "cvar10": -0.054955887759494365,
+        "mae": -0.02753173980553307
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "support_level",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__resistance_level",
+          "op": ">=",
+          "value": 0.222242317870464,
+          "quantile": 0.9,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 72.87999725341797,
+          "quantile": 0.5,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__resistance_level",
+        "native__dist_to_support_pct",
+        "native__dist_to_resistance_pct"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__resistance_level",
+        "native__dist_to_support_pct",
+        "native__dist_to_resistance_pct",
+        "sma50_distance",
+        "spy_return_60",
+        "high252_distance",
+        "atr14_pct",
+        "return_60",
+        "atom_value"
+      ],
+      "original_count": 1328269,
+      "candidate_count": 75608,
+      "improvement": 0.0013539982344689242,
+      "risk_change": {
+        "p10": -0.015744533164103215,
+        "cvar10": -0.02884815499240164,
+        "mae": -0.008030180583877722
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "support_level",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__resistance_level",
+          "op": ">=",
+          "value": 0.22225093977164562,
+          "quantile": 0.9,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 72.8499984741211,
+          "quantile": 0.5,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__resistance_level",
+        "native__dist_to_support_pct",
+        "native__dist_to_resistance_pct"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__resistance_level",
+        "native__dist_to_support_pct",
+        "native__dist_to_resistance_pct",
+        "spy_return_60",
+        "atr14_pct",
+        "return_60",
+        "high252_distance",
+        "sma50_distance",
+        "atom_value"
+      ],
+      "original_count": 1326275,
+      "candidate_count": 75466,
+      "improvement": 0.006621199544548025,
+      "risk_change": {
+        "p10": -0.028681615399802914,
+        "cvar10": -0.054934319146416596,
+        "mae": -0.01918592021372306
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "support_level",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__resistance_level",
+          "op": ">=",
+          "value": 0.2221896107273884,
+          "quantile": 0.9,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 72.6242904663086,
+          "quantile": 0.5,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__resistance_level",
+        "native__dist_to_support_pct",
+        "native__dist_to_resistance_pct"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__resistance_level",
+        "native__dist_to_support_pct",
+        "native__dist_to_resistance_pct",
+        "spy_return_60",
+        "atr14_pct",
+        "return_60",
+        "high252_distance",
+        "atom_value"
+      ],
+      "original_count": 1318805,
+      "candidate_count": 75146,
+      "improvement": 0.028835994143687357,
+      "risk_change": {
+        "p10": -0.03141496619142686,
+        "cvar10": -0.060532747144979165,
+        "mae": -0.028951929651628405
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "quarter",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.02911834570719841,
+          "quantile": 0.75,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "2",
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__month",
+        "native__day_of_week"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__month",
+        "native__day_of_week",
+        "return_5",
+        "spy_return_60",
+        "sma50_distance",
+        "atr14_pct",
+        "high252_distance",
+        "atom_value"
+      ],
+      "original_count": 1333764,
+      "candidate_count": 95203,
+      "improvement": 0.001553674079208924,
+      "risk_change": {
+        "p10": -0.012827913246472644,
+        "cvar10": -0.01708941476419637,
+        "mae": -0.005393263775965452
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "quarter",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "prior_range",
+          "op": ">=",
+          "value": 0.028155335580856627,
+          "quantile": 0.75,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "2",
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__month",
+        "native__day_of_week"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__month",
+        "native__day_of_week",
+        "gap",
+        "prior_range",
+        "return_5",
+        "spy_return_60",
+        "sma50_distance",
+        "atom_value"
+      ],
+      "original_count": 1331764,
+      "candidate_count": 83897,
+      "improvement": 0.007002371935336631,
+      "risk_change": {
+        "p10": -0.01735955848234004,
+        "cvar10": -0.02324576800557017,
+        "mae": -0.011315726664880166
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "quarter",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.02912032975378412,
+          "quantile": 0.75,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "==",
+          "value": "2",
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__month",
+        "native__day_of_week"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__month",
+        "native__day_of_week",
+        "spy_return_60",
+        "atr14_pct",
+        "return_20",
+        "high20_distance",
+        "dollar_liquidity_20",
+        "atom_value"
+      ],
+      "original_count": 1324264,
+      "candidate_count": 95181,
+      "improvement": 0.02480349024270956,
+      "risk_change": {
+        "p10": -0.016452194624514208,
+        "cvar10": -0.020282728041029957,
+        "mae": -0.015183137378775836
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "trendbreak_up@signals.parquet",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": "<=",
+          "value": 1.0,
+          "quantile": 0.25,
+          "role": "include"
+        },
+        {
+          "feature": "prior_range",
+          "op": ">=",
+          "value": 0.04934082587246922,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "atr14_pct",
+        "prior_range",
+        "volume_multiple_20",
+        "spy_return_60",
+        "intraday_return"
+      ],
+      "original_count": 24777,
+      "candidate_count": 2478,
+      "improvement": 0.0016850795124713647,
+      "risk_change": {
+        "p10": -0.014327322539359356,
+        "cvar10": -0.020538401218140157,
+        "mae": -0.006994298984800716
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "trendbreak_up@signals.parquet",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 1.0,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03581213748721654,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "atr14_pct",
+        "volume_multiple_20",
+        "spy_volatility_20",
+        "atr14_pct_change_5",
+        "return_5"
+      ],
+      "original_count": 24762,
+      "candidate_count": 2473,
+      "improvement": 0.008227303995992273,
+      "risk_change": {
+        "p10": -0.029004882926214073,
+        "cvar10": -0.041754899734557135,
+        "mae": -0.018880149936919555
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "trendbreak_up@signals.parquet",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": "<=",
+          "value": 1.0,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.035810945503073545,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "spy_return_60",
+        "atr14_pct",
+        "high252_distance",
+        "sma200_distance",
+        "spy_volatility_20"
+      ],
+      "original_count": 24605,
+      "candidate_count": 2457,
+      "improvement": 0.029144513817442784,
+      "risk_change": {
+        "p10": -0.038117855414214835,
+        "cvar10": -0.0515648955374195,
+        "mae": -0.028039763365085776
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "trendbreak_up@atom_features.parquet",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "prior_range",
+          "op": ">",
+          "value": 0.04934082587246922,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__trendbreak_down"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__trendbreak_down",
+        "atr14_pct",
+        "prior_range",
+        "volume_multiple_20",
+        "spy_return_60",
+        "intraday_return"
+      ],
+      "original_count": 24777,
+      "candidate_count": 2478,
+      "improvement": 0.0016850795124713643,
+      "risk_change": {
+        "p10": -0.014327322539359356,
+        "cvar10": -0.020538401218140163,
+        "mae": -0.006994298984800713
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "trendbreak_up@atom_features.parquet",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_value",
+          "op": "==",
+          "value": "True",
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.03581213748721654,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__trendbreak_down"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__trendbreak_down",
+        "atr14_pct",
+        "volume_multiple_20",
+        "spy_volatility_20",
+        "sma200_distance",
+        "return_5"
+      ],
+      "original_count": 24762,
+      "candidate_count": 2473,
+      "improvement": 0.008227303995992273,
+      "risk_change": {
+        "p10": -0.029004882926214073,
+        "cvar10": -0.04175489973455715,
+        "mae": -0.01888014993691955
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "trendbreak_up@atom_features.parquet",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.04694037447669641,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.02777790299206727,
+          "quantile": 0.75,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__trendbreak_down"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__trendbreak_down",
+        "spy_return_60",
+        "high252_distance",
+        "atr14_pct",
+        "sma200_distance",
+        "spy_volatility_20"
+      ],
+      "original_count": 24605,
+      "candidate_count": 1450,
+      "improvement": 0.03838300961483443,
+      "risk_change": {
+        "p10": 0.015978490381879304,
+        "cvar10": 0.007499257196415532,
+        "mae": -0.005447286123270459
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__S1_gap_and_go__rvol20_2x",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__external_component__S1_gap_and_go__gap_up_4pct",
+          "op": "==",
+          "value": "False",
+          "role": "include"
+        },
+        {
+          "feature": "high20_distance",
+          "op": "<=",
+          "value": -0.15659927738202029,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__close_position_75pct"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__close_position_75pct",
+        "atr14_pct",
+        "high252_distance",
+        "high20_distance",
+        "spy_return_5",
+        "sma200_distance"
+      ],
+      "original_count": 52993,
+      "candidate_count": 5058,
+      "improvement": 0.002188321232259675,
+      "risk_change": {
+        "p10": -0.021494240049304475,
+        "cvar10": -0.0416709057789539,
+        "mae": -0.013522132288380825
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__S1_gap_and_go__rvol20_2x",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__external_component__S1_gap_and_go__gap_up_4pct",
+          "op": "==",
+          "value": "False",
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05851404672924798,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__close_position_75pct"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__close_position_75pct",
+        "atr14_pct",
+        "return_20",
+        "high252_distance",
+        "spy_return_60",
+        "sma20_distance"
+      ],
+      "original_count": 52992,
+      "candidate_count": 4838,
+      "improvement": 0.009376988866078038,
+      "risk_change": {
+        "p10": -0.01997918507197685,
+        "cvar10": -0.056720593125439464,
+        "mae": -0.02062959967251258
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__S1_gap_and_go__rvol20_2x",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__external_component__S1_gap_and_go__close_position_75pct",
+          "op": "==",
+          "value": "False",
+          "role": "include"
+        },
+        {
+          "feature": "spy_return_60",
+          "op": "<=",
+          "value": -0.05926793411531406,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__close_position_75pct"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__external_component__S1_gap_and_go__gap_up_4pct",
+        "native__external_component__S1_gap_and_go__close_position_75pct",
+        "spy_return_60",
+        "atr14_pct",
+        "high252_distance",
+        "market_regime",
+        "high20_distance"
+      ],
+      "original_count": 52575,
+      "candidate_count": 4107,
+      "improvement": 0.04750756955705625,
+      "risk_change": {
+        "p10": 0.021859876591468375,
+        "cvar10": 0.02177283414823708,
+        "mae": -0.017441458921281516
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__S22_rsi_adx_ibs__rising_edge",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": ">",
+          "value": 0.09501318828052319,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "atr14_pct_change_5",
+        "prior_range",
+        "spy_return_60",
+        "spy_return_5",
+        "return_60"
+      ],
+      "original_count": 23399,
+      "candidate_count": 2338,
+      "improvement": 0.00298901043318376,
+      "risk_change": {
+        "p10": 0.002445793533383943,
+        "cvar10": 0.003161600803000965,
+        "mae": 0.00108941703409118
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__S22_rsi_adx_ibs__rising_edge",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+          "op": "==",
+          "value": "True",
+          "role": "include"
+        },
+        {
+          "feature": "atr14_pct",
+          "op": ">=",
+          "value": 0.04015466497457772,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "atr14_pct",
+        "spy_return_20",
+        "market_regime",
+        "sma200_distance",
+        "sma20_distance"
+      ],
+      "original_count": 23380,
+      "candidate_count": 2338,
+      "improvement": 0.007354901835781056,
+      "risk_change": {
+        "p10": -0.03353782988866089,
+        "cvar10": -0.049376948905953635,
+        "mae": -0.021141660358144194
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "external_component__S22_rsi_adx_ibs__rising_edge",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.06385206260131604,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__external_component__S22_rsi_adx_ibs__rsi2_below10",
+        "native__external_component__S22_rsi_adx_ibs__adx14_below20",
+        "native__external_component__S22_rsi_adx_ibs__ibs_below0_2",
+        "spy_return_60",
+        "atr14_pct",
+        "sma20_distance",
+        "spy_volatility_20",
+        "market_regime"
+      ],
+      "original_count": 23206,
+      "candidate_count": 2320,
+      "improvement": 0.041163731519563866,
+      "risk_change": {
+        "p10": 0.02097342164912419,
+        "cvar10": 0.03664348547103968,
+        "mae": -0.008158494014986466
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_ols60_z60",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__sector_ols60_level",
+          "op": "<=",
+          "value": -0.23555064742443835,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 1.700885079681297,
+          "quantile": 0.9,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__sector_ols60_residual",
+        "native__sector_ols60_level",
+        "native__sector_ols60_trend",
+        "native__sector_ols60_rmse",
+        "native__sector_ols60_below_rmse2"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__sector_ols60_residual",
+        "native__sector_ols60_level",
+        "native__sector_ols60_trend",
+        "native__sector_ols60_rmse",
+        "native__sector_ols60_below_rmse2",
+        "spy_return_60",
+        "sma200_distance",
+        "high252_distance",
+        "atr14_pct",
+        "spy_return_5",
+        "atom_value"
+      ],
+      "original_count": 1300603,
+      "candidate_count": 123419,
+      "improvement": 0.0005108708147630961,
+      "risk_change": {
+        "p10": -0.005643954956151977,
+        "cvar10": -0.011202210701491001,
+        "mae": -0.0032451401938266705
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_ols60_z60",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__sector_ols60_level",
+          "op": "<=",
+          "value": -0.23535768661360626,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": -0.03754660397303904,
+          "quantile": 0.5,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__sector_ols60_residual",
+        "native__sector_ols60_level",
+        "native__sector_ols60_trend",
+        "native__sector_ols60_rmse",
+        "native__sector_ols60_below_rmse2"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__sector_ols60_residual",
+        "native__sector_ols60_level",
+        "native__sector_ols60_trend",
+        "native__sector_ols60_rmse",
+        "native__sector_ols60_below_rmse2",
+        "spy_return_60",
+        "sma200_distance",
+        "atr14_pct",
+        "return_60",
+        "high252_distance",
+        "atom_value"
+      ],
+      "original_count": 1298611,
+      "candidate_count": 86281,
+      "improvement": 0.0028238782770144094,
+      "risk_change": {
+        "p10": -0.011808565716686203,
+        "cvar10": -0.023493602695719887,
+        "mae": -0.008543122526298807
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_ols60_z60",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native__sector_ols60_level",
+          "op": "<=",
+          "value": -0.23459781694765108,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "atom_value",
+          "op": "<=",
+          "value": 0.992904550254888,
+          "quantile": 0.75,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_value",
+        "native__sector_ols60_residual",
+        "native__sector_ols60_level",
+        "native__sector_ols60_trend",
+        "native__sector_ols60_rmse",
+        "native__sector_ols60_below_rmse2"
+      ],
+      "evidence_features": [
+        "native_value",
+        "native__sector_ols60_residual",
+        "native__sector_ols60_level",
+        "native__sector_ols60_trend",
+        "native__sector_ols60_rmse",
+        "native__sector_ols60_below_rmse2",
+        "spy_return_60",
+        "sma200_distance",
+        "atr14_pct",
+        "return_60",
+        "high252_distance",
+        "atom_value"
+      ],
+      "original_count": 1291141,
+      "candidate_count": 110757,
+      "improvement": 0.009050679119414503,
+      "risk_change": {
+        "p10": -0.02033800964399042,
+        "cvar10": -0.031227556418676944,
+        "mae": -0.014150344392506162
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_ols60_z60_below_neg2",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 2.0297203466406395,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "sma200_distance",
+          "op": "<=",
+          "value": -0.15909369543832771,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "sma20_distance",
+        "sma200_distance",
+        "high20_distance",
+        "return_60",
+        "return_5"
+      ],
+      "original_count": 24315,
+      "candidate_count": 2223,
+      "improvement": 0.0019335109550092104,
+      "risk_change": {
+        "p10": -0.026462990128951328,
+        "cvar10": -0.05997996309441662,
+        "mae": -0.014798249718326929
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_ols60_z60_below_neg2",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "high252_distance",
+          "op": "<=",
+          "value": -0.32321991850971504,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "sma20_distance",
+        "high20_distance",
+        "return_20",
+        "high252_distance",
+        "market_regime"
+      ],
+      "original_count": 24310,
+      "candidate_count": 2421,
+      "improvement": 0.009424332202468952,
+      "risk_change": {
+        "p10": -0.03611919249137113,
+        "cvar10": -0.08217583366509318,
+        "mae": -0.02891064645110044
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_ols60_z60_below_neg2",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": "<",
+          "value": -0.07196991672248387,
+          "quantile": 0.1,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "spy_return_60",
+        "high20_distance",
+        "sma50_distance",
+        "return_20",
+        "atr14_pct"
+      ],
+      "original_count": 24190,
+      "candidate_count": 2408,
+      "improvement": 0.0602084876712843,
+      "risk_change": {
+        "p10": 0.017799894547126716,
+        "cvar10": 0.018523291072267717,
+        "mae": -0.021915952007494077
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_neutral_momentum_top10_12_1",
+      "horizon_sessions": 1,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "native_signal_score",
+          "op": ">=",
+          "value": 2.4088660536349207,
+          "quantile": 0.1,
+          "role": "include"
+        },
+        {
+          "feature": "return_5",
+          "op": "<=",
+          "value": -0.06412795550829901,
+          "quantile": 0.1,
+          "role": "include"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "spy_volatility_20",
+        "spy_return_60",
+        "sma200_distance",
+        "sma50_distance",
+        "return_5"
+      ],
+      "original_count": 1310,
+      "candidate_count": 125,
+      "improvement": 0.006546267485541536,
+      "risk_change": {
+        "p10": -0.004569235866685978,
+        "cvar10": -0.011550252561684841,
+        "mae": -0.005226039471590581
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_neutral_momentum_top10_12_1",
+      "horizon_sessions": 5,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": ">",
+          "value": 0.09632285411907637,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "high252_distance",
+        "spy_return_60",
+        "return_60",
+        "return_5",
+        "atr14_pct"
+      ],
+      "original_count": 1310,
+      "candidate_count": 130,
+      "improvement": 0.04682010134821199,
+      "risk_change": {
+        "p10": 0.03954149384628583,
+        "cvar10": 0.06450954811099788,
+        "mae": 0.014583558571619998
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    },
+    {
+      "atom": "sector_neutral_momentum_top10_12_1",
+      "horizon_sessions": 20,
+      "status": "POSTHOC_CANDIDATE",
+      "predicate": [
+        {
+          "feature": "spy_return_60",
+          "op": ">",
+          "value": 0.09632285411907637,
+          "quantile": 0.9,
+          "role": "exclude"
+        }
+      ],
+      "native_features": [
+        "native_signal_score",
+        "native_reference_value",
+        "native_distance_pct"
+      ],
+      "evidence_features": [
+        "native_signal_score",
+        "spy_return_60",
+        "spy_return_20",
+        "high252_distance",
+        "return_20",
+        "sma20_distance"
+      ],
+      "original_count": 1310,
+      "candidate_count": 130,
+      "improvement": 0.0771720197901182,
+      "risk_change": {
+        "p10": 0.03181541553670113,
+        "cvar10": 0.05007855421551821,
+        "mae": 0.02088700278318495
+      },
+      "warning": "POSTHOC_INTERNAL_DIAGNOSTIC_NOT_OOS"
+    }
+  ]
+}

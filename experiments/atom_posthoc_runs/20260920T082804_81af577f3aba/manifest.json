@@ -1,0 +1,77 @@
+{
+  "posthoc_contract": "ATOM_POSTHOC_V1",
+  "run_id": "20260920T082804_81af577f3aba",
+  "status": "COMPLETED",
+  "created_at": "2026-09-20T08:28:04.102521+00:00",
+  "definition_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_posthoc_smoke_v1.json",
+  "definition_sha256": "38598d044e509d5ff8a707f95e64d34a5a43b7490723d2b8da32c9d745e6a482",
+  "requested_atoms": [
+    "s8_volatility_breakout",
+    "external_component__A2_timeseries_momentum__rising_edge",
+    "rsi_14",
+    "cloud_state",
+    "month",
+    "sector_reversal_bottom10_5d"
+  ],
+  "horizons_sessions": [
+    1,
+    5,
+    20
+  ],
+  "input_hashes": {
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_posthoc_smoke_v1.json": "38598d044e509d5ff8a707f95e64d34a5a43b7490723d2b8da32c9d745e6a482",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\signal_atoms\\20260918T174625_core_universe_bundle\\atom_catalog.json": "cf1104786dcf0a3a74b287139b3a5206072f681dc4b05b59e0dd6e766d19a5a2",
+    "C:\\Users\\SAMSUNG\\2trading\\experiments\\profiles\\atom_universe_v1.json": "5099dc9a7d0b7a52366e9e2059f9762064789b683dd026b8647a0ca1c60f0f4a",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\manifest.json": "e2be552efaf09bf7b6e9c85e6b4c43e282ea50fa59728d1f255e9b6e1047ae26",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\prices.csv": "1bf823edfd282d616a97d8f0a1d7009295612532052ee177b2bd88e2470233a4",
+    "C:\\Users\\SAMSUNG\\2trading\\data\\snapshots\\6e377cefccd89dab345409d9210cd3060198554250d04ccc21455039fdeeb22f\\sessions.csv": "01bec1482b152747f769a97e58befd895d8aa18d6ab64ecce88ca14eb8452fad",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\atom_posthoc.py": "22ebfb0071b8b912e75ba6ccec46b5694dccfbc01993007a62f23a0c2e978082",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\__main__.py": "fff98486bbd2795f4d72eff7c787623a2f9856d582c48674fb112338984fe065",
+    "C:\\Users\\SAMSUNG\\2trading\\strategy_evaluation\\regime.py": "88effca837f0263e265754efee1fc7609555bdae6c96888dd1a2031dcccc2ae0"
+  },
+  "price_basis": "SPLIT_ADJUSTED_CLOSE_NO_DIVIDENDS_NO_COSTS",
+  "scope": "FULL_PERIOD_POSTHOC_NOT_OOS_NOT_BACKTEST",
+  "seed": 20260920,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "hostname": "DESKTOP-913F3L4",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.0"
+  },
+  "progress": {
+    "stage": "COMPLETED",
+    "completed_units": 18,
+    "expected_units": 18,
+    "success": 18,
+    "insufficient_sample": 0,
+    "data_blocked": 0,
+    "errors": 0,
+    "last_updated_at": "2026-09-20T08:36:38.061702+00:00",
+    "current_unit": null
+  },
+  "finished_at": "2026-09-20T08:36:38.061702+00:00",
+  "runtime": {
+    "elapsed_seconds": 516.3944437999744,
+    "peak_memory_note": "measure process externally; pandas tables are processed one atom at a time"
+  },
+  "output_hashes": {
+    "summary.csv": "7f1cae7b6a74854e109d74657f7dfa5576d5349b59924afa874a0f062f5b9f42",
+    "regime_metrics.csv": "a3caff3709309e8a42d4a4c1920f609aa868b9ef2f5e432fa02ae4e1870c3fc2",
+    "time_metrics.csv": "1a71920c82d21e77b51f206b216e288b7c71bb956a4f4d823b5a75d2c94f2f00",
+    "feature_bins.csv": "6c147d754c179acb0347275e0e96763c929ff3a4e5ba30ccd8f966062355f8c2",
+    "feature_importance.csv": "1c75730901df4699b87fde7451e24a26e2fee8d8c358f55755da2922127d9c05",
+    "candidate_rules.csv": "8f6a4329ce5db94015502805dd5bd3c9be5a2d191d759539efa6cf01a5fb9b13",
+    "candidate_stability.csv": "8f3c22a3fc362999f506ed32df753af02a14cb19a29e3dd527a7cd4b12f5b006",
+    "top_bottom_examples.csv": "75d3779828efb0ac8b3617e862359eb10f5038e078114c761d03766578f23379",
+    "concentration.csv": "3c0747682355cd659ffdf49e25376039bf021b7c988e403f6e47d87514e06f32",
+    "data_quality.csv": "9d9e823a5f1bd8d037f0dd20b838a4139328c956c9efb26faefe7a606a94c9c7",
+    "model_diagnostics.csv": "0e5b407a44846c58ae1b247c2005a67662cea92d99b9bfc1cb764ec0d3348231",
+    "fold_assignments.csv": "d972184017b461baec9920d5ae0db3cfbd047bb62cfc1e73dd40c49da513ee1d",
+    "rule_search_audit.csv": "ddc5aec5d2b413ab6de879a3b935658a2fcd84a2bb6840e22fcf8356705e69f8",
+    "feature_specifications.csv": "f511ddd23c889337914c6c083f08d9631e1ddfb631bd344a24fbd0d742f89d01",
+    "candidate_definitions.json": "4e0079e0f6c5a2b25bbcf62719a840d25b89e91784b1086db6a2d4a47f501bb4",
+    "analysis_report.html": "cd786513eeee369f79f2679f036a1735ea1d39a03bd351bbec958fc3f6590ad6"
+  }
+}

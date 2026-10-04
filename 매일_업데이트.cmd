@@ -1,7 +1,27 @@
 @echo off
 chcp 65001 >nul
-cd /d C:\Users\SAMSUNG\2trading
-C:\Users\SAMSUNG\miniconda3\envs\trading\python.exe daily_one_click.py
+setlocal
+cd /d "%~dp0"
+set "TRADING_PYTHON=C:\Users\SAMSUNG\miniconda3\envs\trading\python.exe"
+
+if not exist "%TRADING_PYTHON%" (
+  echo Python executable not found: %TRADING_PYTHON%
+  goto :failed
+)
+
+echo Starting the ATR-based Best5 daily dashboard update.
+"%TRADING_PYTHON%" daily_one_click.py
+set "UPDATE_EXIT=%ERRORLEVEL%"
 echo.
-if errorlevel 1 (echo 업데이트 실패 - 위 오류를 확인하세요.) else (echo 업데이트와 GitHub Pages 발행 완료. & start "" "https://yunseo326.github.io/breakout-report/reports/best5-daily-dashboard.html")
+if not "%UPDATE_EXIT%"=="0" goto :failed
+
+echo Update and GitHub Pages publishing completed successfully.
+start "" "https://yunseo326.github.io/breakout-report/reports/best5-daily-dashboard.html"
+goto :end
+
+:failed
+echo Update failed. Review the error output above.
+
+:end
 pause
+endlocal

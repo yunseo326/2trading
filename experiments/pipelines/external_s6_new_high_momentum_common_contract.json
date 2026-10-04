@@ -1,0 +1,19 @@
+{
+  "pipeline_id": "external_s6_new_high_momentum_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__S6_new_high_momentum__prior_high_252_break",
+        "external_component__S6_new_high_momentum__rvol20_1_5x"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_s6_new_high_momentum_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

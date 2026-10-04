@@ -1,0 +1,2238 @@
+{
+  "contract": "POSTHOC_ALL_UNIVERSE_V1",
+  "scope": "SHARD_LOCAL_NOT_REFIT_ON_500",
+  "base_167": {
+    "contract": "ATOM_EXIT_POSTHOC_V1",
+    "candidates": [
+      {
+        "atom": "bollinger_lower_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.000922835475627215,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "high252_distance",
+            "op": "<=",
+            "value": -0.35311334862319227,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_lower_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0009255422973521555,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "high252_distance",
+            "op": "<=",
+            "value": -0.3527980512902579,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_lower_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0009255535650192437,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04504947249552853,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_upper_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_distance_pct",
+            "op": ">=",
+            "value": 1.7916876420636996,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_upper_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0006466036426922006,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.033650602541138885,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_upper_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03364960651548683,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "donchian20_breakout",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.03290092472361128,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "donchian20_breakout",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03301879448566638,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "donchian20_breakout",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.013520492672356554,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03300938057512682,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse2_lower_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0013891045481385644,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.045568272024982266,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse2_lower_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.001383719064068334,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04561354834196052,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse2_lower_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04564598405971834,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s13_nr7_breakout",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.058583515904144345,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s13_nr7_breakout",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.058583515904144345,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s13_nr7_breakout",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03845522823719198,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s8_volatility_breakout",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.055264555890310985,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native__score",
+          "native__reference_value",
+          "native__distance_pct"
+        ]
+      },
+      {
+        "atom": "s8_volatility_breakout",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.055264555890310985,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native__score",
+          "native__reference_value",
+          "native__distance_pct"
+        ]
+      },
+      {
+        "atom": "s8_volatility_breakout",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native__score",
+            "op": ">=",
+            "value": 0.014333027326896723,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03758294739368526,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native__score",
+          "native__reference_value",
+          "native__distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0010452912373738689,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_distance_pct",
+            "op": ">=",
+            "value": 2.590555997385172,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_distance_pct",
+            "op": ">",
+            "value": 2.5863032132003583,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.001040715192735675,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "prior_range",
+            "op": ">=",
+            "value": 0.047691038313659555,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "sma20_distance",
+            "op": "<=",
+            "value": -0.0662303674409973,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">",
+            "value": 0.030476973526150298,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">",
+            "value": 0.030476973526150298,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0010944524276183642,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_reference_value",
+            "op": "<=",
+            "value": 28.07793402189902,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0010945198703128157,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_distance_pct",
+            "op": ">=",
+            "value": 2.8144440620749127,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_distance_pct",
+            "op": ">",
+            "value": 2.808646723823895,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "sma20_distance",
+            "op": "<",
+            "value": -0.07177683480579229,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0013090983764800113,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "sma200_distance",
+            "op": ">=",
+            "value": 0.17538275319311078,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0013090983764800113,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "sma20_distance",
+            "op": "<=",
+            "value": -0.07178123602360217,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011811310977202006,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03464799015064864,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011802794508909199,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.034612241233552124,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011801563143247317,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03459221249938428,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.043083376808443916,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "return_5",
+            "op": "<=",
+            "value": -0.08599414202693782,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "return_5",
+            "op": "<=",
+            "value": -0.08599414202693782,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0010944923904148585,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_reference_value",
+            "op": "<=",
+            "value": 28.911031966667135,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.001096925473405275,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03440206621681971,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.001096925473405275,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_reference_value",
+            "op": "<=",
+            "value": 28.931786000880205,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04550571911561693,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0013840896639026213,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.045509866463561074,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0013840896639026213,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.045509866463561074,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_ols@signals.parquet",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.0328878008613503,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_ols@signals.parquet",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.032808056316838155,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_ols@signals.parquet",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03286723398495263,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_robust@signals.parquet",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03398565434894199,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_robust@signals.parquet",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03397183356841416,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_robust@signals.parquet",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03398730135254927,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse_1_5_below_touch",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.08778550953208097,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse_1_5_below_touch",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.08778550953208097,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse_1_5_below_touch",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04243912524525427,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "trendbreak_up@signals.parquet",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03551365582872066,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "trendbreak_up@signals.parquet",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03546216864755572,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "trendbreak_up@signals.parquet",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.035469304174494024,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      }
+    ]
+  },
+  "remaining_333": {
+    "contract": "ATOM_EXIT_POSTHOC_V1",
+    "candidates": [
+      {
+        "atom": "bollinger_lower_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.045164417615362995,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_lower_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0009225782828515164,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04513788733786737,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_lower_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0009219757743651691,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04511483256987658,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_upper_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03483258999845894,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_upper_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.034823083603203284,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "bollinger_upper_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03482307638541049,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "donchian20_breakout",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.03606179279099009,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "donchian20_breakout",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03437957767648976,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "donchian20_breakout",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.034368543771759394,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse2_lower_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.001358543087033981,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.10539380932887532,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse2_lower_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0013574745724535208,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04756227002550875,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse2_lower_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.10559027495057216,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s13_nr7_breakout",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.05966884601839528,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s13_nr7_breakout",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.05966884601839528,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s13_nr7_breakout",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.05966884601839528,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "s8_volatility_breakout",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.055502845724500705,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native__score",
+          "native__reference_value",
+          "native__distance_pct"
+        ]
+      },
+      {
+        "atom": "s8_volatility_breakout",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.055502845724500705,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native__score",
+          "native__reference_value",
+          "native__distance_pct"
+        ]
+      },
+      {
+        "atom": "s8_volatility_breakout",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.038601682146489194,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native__score",
+          "native__reference_value",
+          "native__distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">",
+            "value": 0.028134483204468767,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011731282327215988,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.0352948680895403,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.001171619449261785,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.0352963299948954,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.06519880443171677,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0012672581798810034,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.06519880443171677,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_1_5_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.06519880443171677,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011136081805406487,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.035374627447793926,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011134744430144395,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03538075691794224,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03538112920506435,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.07010858083225513,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.07010858083225513,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_atr_2_0_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.07010858083225513,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.035490176030069355,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.035508458851398035,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.03550222027963647,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0014212669066067441,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04434771156992331,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.04435255522166866,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_1_5_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.04435416977225044,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_above_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011931478233244699,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_distance_pct",
+            "op": ">=",
+            "value": 3.0111387026762957,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_above_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011911834228274468,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "native_reference_value",
+            "op": "<=",
+            "value": 24.845528525491382,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_above_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "native_signal_score",
+            "op": ">=",
+            "value": 0.0011901298963531205,
+            "quantile": 0.1,
+            "role": "include"
+          },
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.0358424757188688,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_below_break",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.10539380932887532,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_below_break",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.10539380932887532,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "channel_rmse_2_0_below_break",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.10539380932887532,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_ols@signals.parquet",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": ">",
+            "value": 0.11384620752746955,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_ols@signals.parquet",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.015981567209902223,
+            "quantile": 0.25,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": ">=",
+            "value": 0.11384620752746955,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_ols@signals.parquet",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.015972955895135962,
+            "quantile": 0.25,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": ">=",
+            "value": 0.11384620752746955,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_robust@signals.parquet",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.01615591800743429,
+            "quantile": 0.25,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": ">=",
+            "value": 0.11384620752746955,
+            "quantile": 0.9,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_robust@signals.parquet",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03392295602158182,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "multiple_low_retouch_robust@signals.parquet",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03387819810706214,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse_1_5_below_touch",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.0899683792733692,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse_1_5_below_touch",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "spy_return_60",
+            "op": "<",
+            "value": -0.0899683792733692,
+            "quantile": 0.1,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "rmse_1_5_below_touch",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.04318932676909856,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "trendbreak_up@signals.parquet",
+        "r_multiple": 1.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.022059396836390913,
+            "quantile": 0.5,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.04693484677998605,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "trendbreak_up@signals.parquet",
+        "r_multiple": 2.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">",
+            "value": 0.03601153886827636,
+            "quantile": 0.9,
+            "role": "exclude"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      },
+      {
+        "atom": "trendbreak_up@signals.parquet",
+        "r_multiple": 3.0,
+        "predicates": [
+          {
+            "feature": "atr14_pct",
+            "op": ">=",
+            "value": 0.022034200324733997,
+            "quantile": 0.5,
+            "role": "include"
+          },
+          {
+            "feature": "spy_return_60",
+            "op": "<=",
+            "value": -0.04693484677998605,
+            "quantile": 0.1,
+            "role": "include"
+          }
+        ],
+        "native_features": [
+          "native_signal_score",
+          "native_reference_value",
+          "native_distance_pct"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "feature_seconds": 0.15561290000187,
+  "run_and_export_seconds": 1.1462313999945763,
+  "synthetic_tickers": 3,
+  "sessions": 250,
+  "run_path": "C:\\Users\\SAMSUNG\\2trading\\experiments\\sma20_pipeline_pilot\\20260915T111453_f2a4110f8a0a",
+  "completed": 50,
+  "held_sessions": 5,
+  "result": "PASS",
+  "note": "Not a real-data or relative RMSE benchmark"
+}

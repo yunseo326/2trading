@@ -1,0 +1,20 @@
+{
+  "pipeline_id": "external_s12_episodic_pivot_common_contract",
+  "snapshot_profile": "experiments/profiles/atom_universe_v1.json",
+  "atom_requirements": [
+    {
+      "family": "expanded",
+      "atoms": [
+        "external_component__S12_episodic_pivot__gap10pct",
+        "external_component__S12_episodic_pivot__prior_roc60_abs_le15pct",
+        "external_component__S12_episodic_pivot__rvol20_2_5x"
+      ]
+    }
+  ],
+  "strategy_definition": "experiments/strategies/external_s12_episodic_pivot_common_contract_core_2015_2025.json",
+  "analysis": {
+    "mode": "compare",
+    "baseline_run_id": "20260919T030758_64f162b3b012"
+  },
+  "output_root": "experiments/pipeline_runs"
+}

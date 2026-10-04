@@ -1,0 +1,14 @@
+{
+  "provider": "Yahoo Finance via yfinance 1.7.0",
+  "calendar_source": "NYSE",
+  "universe_name": "Current S&P 500",
+  "universe_as_of_date": "2026-09-15",
+  "universe_symbols": [
+    "AAPL",
+    "TSLA"
+  ],
+  "price_basis": "RAW_AND_SPLIT_ONLY",
+  "synthetic": false,
+  "exceptions_file": "exceptions.csv",
+  "audit_file": "audit.json"
+}

@@ -1,0 +1,6 @@
+{
+  "contract": "POSTHOC_ALL_UNIVERSE_V1",
+  "strategy_base_run": "experiments/strategy_exit_posthoc_runs/20260922T012441_f649f7c5df91",
+  "atom_base_run": "experiments/atom_exit_posthoc_runs/20260922T065123_48fe6ae5b6d1",
+  "output_root": "experiments/posthoc_all_universe_runs"
+}
