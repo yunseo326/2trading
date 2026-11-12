@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import backtest_top5_channel_combinations as top5
 from universe import load_daily_usable_universe
-from report_design import CSS, FONTS
+from report_design import CSS, FONTS, TRADE_STATUS_CSS
 
 ROOT=Path(__file__).parent;R=ROOT/"results";CACHE=ROOT/"cache"/"prices";OUT=ROOT/"reports"/"best5_recommendation_manager.html"
 TODAY=date.today();CUTOFF=pd.Timestamp(TODAY-timedelta(days=7))
@@ -77,7 +77,7 @@ def main():
    sector='',signal_date=str(x['event_date'])[:10],entry_date=str(x['entry_date'])[:10],entry_ref=x['entry_price'],
    current=x['current'],stop=x.get('stop'),target=x.get('target'),strength=x.get('strength') or 0,
    selection='natural_strength',cap=5 if x['strategy']=='RMSE2' else 10,state='백테스트 수락 · '+x['state'],
-   rule='공통 백테스트 원장'))
+   rule='공통 백테스트 원장',exit_result=x.get('exit_result'),open_at_end=x['open_at_end']))
  for x in dashboard['pending']:
   recs.append(dict(strategy=x['strategy'],strategy_label=x['strategy_label'],ticker=x['ticker'],name='',sector='',
    signal_date=str(x['event_date'])[:10],entry_date='',entry_ref=None,current=x['current'],stop=x.get('stop'),target=None,
@@ -103,7 +103,7 @@ input[type=search]{min-width:240px}
 .danger{color:#fff;background:var(--neg)}
 """
  t = (r'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best5 최근 7일 추천·보유 관리</title>'''
-      + FONTS + '<style>' + CSS + page_css + r'''</style></head><body><div class="page narrow"><main>
+      + FONTS + '<style>' + CSS + TRADE_STATUS_CSS + page_css + r'''</style></head><body><div class="page narrow"><main>
 <nav class="top"><a href="current-best5-dashboard.html">최대 CAGR Best5</a><a href="fair-strategy-ranking.html">전체 순위</a></nav>
 <span class="eyebrow">Best5 · Recommendation Manager</span>
 <h1>Best5 최근 7일 추천·보유 관리</h1>
@@ -134,5 +134,12 @@ input[type=search]{min-width:240px}
  t=t.replace("let px=b.status==='sold'&&b.sellPrice?+b.sellPrice:r.current,p=(px-(+b.buyPrice||0))*(+b.qty||0);total+=p;cost+=(+b.buyPrice||0)*(+b.qty||0);", "let px=b.status==='sold'&&b.sellPrice!=null?+b.sellPrice:r.current,p=px==null||b.buyPrice==null?null:(+px-(+b.buyPrice))*(+b.qty||0);if(p!=null){total+=p;cost+=(+b.buyPrice||0)*(+b.qty||0);}")
  t=t.replace('${p.toFixed(2)}','${M(p)}')
  t=t.replace('<h2>체크한 종목 관리</h2>','<h2>체크한 종목 관리</h2><p class="note">추천 기간이 지나도 저장된 매수 기록을 유지합니다. 현재 추천·수락 목록에 없는 종목의 최신 평가가는 미확정(–)으로 표시합니다.</p>')
+ t=t.replace("function get(r)","function tradeBadge(value,closed=false){const kind=value==='익절'?'exit-profit':value==='손절'?'exit-loss':closed?'exit-flat':'holding';return `<span class=\"trade-state ${kind}\">${closed?'청산 · ':''}${E(value)}</span>`}function signalBadge(r){return r.open_at_end===false&&r.exit_result?tradeBadge(r.exit_result,true):tradeBadge(r.state||'미확정')}function bookBadge(b,p){return b.status!=='sold'?tradeBadge('보유'):p==null?tradeBadge('매도 · 가격 미확정'):tradeBadge(p>1e-8?'익절':p < -1e-8?'손절':'본전',true)}function get(r)")
+ t=t.replace("<td>${r.state}</td>","<td>${signalBadge(r)}</td>")
+ t=t.replace("<option value=sold>매도완료</option></select></td>","<option value=sold>매도완료</option></select> ${bookBadge(b,p)}</td>")
+ t=t.replace("let px=b.status==='sold'&&b.sellPrice!=null?+b.sellPrice:r.current,p=px==null||b.buyPrice==null?null:(+px-(+b.buyPrice))*(+b.qty||0);","let px=b.status==='sold'?(b.sellPrice!=null&&String(b.sellPrice).trim()!==''&&Number.isFinite(+b.sellPrice)&&+b.sellPrice>0?+b.sellPrice:null):r.current,p=px==null||b.buyPrice==null||!(+b.buyPrice>0)||!(+b.qty>0)?null:(+px-(+b.buyPrice))*(+b.qty);")
+ t=t.replace("${p>=0?'pos':'neg'}","${p==null?'':p>=0?'pos':'neg'}")
+ t=t.replace("<a href=\"best5-trade-journal.html\">실제 체결 매매일지·6개월 보유</a>","<a href=\"best5-daily-trades.html\">모의 매매 내역·최근 6개월</a>")
+ t=t.replace("<h2>체크한 종목 관리</h2>","<h2>체크한 종목 관리 · 익절/손절</h2><p class=\"small\"><span class=\"trade-state exit-profit\">익절</span> 손익 양수 · <span class=\"trade-state exit-loss\">손절</span> 손익 음수 · <span class=\"trade-state exit-flat\">본전·보유</span> · 청산 사유는 결과 옆에서 확인할 수 있습니다.</p><p class=\"small\">개인 장부는 입력한 실제 매수가·매도가·수량으로 결과를 구분합니다. 매도가 미입력 시 손익을 확정하지 않습니다.</p>")
  html=t.replace('__TODAY__',str(TODAY)).replace('__CUTOFF__',str(CUTOFF.date())).replace('__LATEST__',latest).replace('__DATA__',data);OUT.write_text(html,encoding='utf-8');pd.DataFrame(recs).to_csv(R/"best5_recommendations_last7d.csv",index=False,encoding='utf-8-sig');print(f"recommendations={len(recs)} latest={latest} size={OUT.stat().st_size:,}")
 if __name__=='__main__':main()

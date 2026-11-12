@@ -80,6 +80,26 @@ for(const x of journalPayload.journal){
  assert.equal(x.exit_result,x.open_at_end?'보유':x.pnl>1e-8?'익절':x.pnl < -1e-8?'손절':'본전');
 }
 t.d.querySelector('#reset').click();
+
+const activeRec=r.w.eval('R')[0];
+const activeKey=[activeRec.strategy,activeRec.ticker,activeRec.signal_date].join('|');
+const outcomeBook={
+ 'S8|ZZPROFIT|2020-01-01':{decision:'bought',qty:2,buyPrice:10,status:'sold',sellPrice:20},
+ 'S8|ZZLOSS|2020-01-01':{decision:'bought',qty:2,buyPrice:20,status:'sold',sellPrice:10},
+ 'S8|ZZFLAT|2020-01-01':{decision:'bought',qty:2,buyPrice:10,status:'sold',sellPrice:10},
+ [activeKey]:{decision:'bought',qty:2,buyPrice:10,status:'sold',sellPrice:null}
+};
+const outcomes=page(rec,outcomeBook);
+assert.deepEqual(outcomes.errors,[]);
+assert.equal(outcomes.d.querySelectorAll('#hb .exit-profit').length,1);
+assert.equal(outcomes.d.querySelectorAll('#hb .exit-loss').length,1);
+assert.equal(outcomes.d.querySelectorAll('#hb .exit-flat').length,1);
+const unknown=[...outcomes.d.querySelectorAll('#hb tr')].find(row=>row.cells[0].textContent===activeRec.ticker);
+assert.match(unknown.cells[8].textContent,/매도 · 가격 미확정/);
+assert.equal(unknown.cells[10].textContent,'–','Missing exit price must not use the current quote as a realised exit');
+assert.equal(outcomes.d.querySelector('#pnl').textContent,'+0.00 (0.00%)');
+outcomes.w.close();
+
 fs.writeFileSync('results/best5_frontend_qa.json',JSON.stringify({status:'PASS',checks:['tabs','ticker and strategy filters','CSV content','comparison periods','holding sort','older book persistence','unknown quote handling','empty recommendation book']},null,2));
 console.log('PASS: dashboard filters, CSV content, comparison tabs, strategy sort and persisted personal book.');
 p.w.close();r.w.close();empty.w.close();t.w.close();
