@@ -1293,10 +1293,11 @@
   목표가를 제공한다. 2026-08-31 시험 결과는 보유 40, 매수 1, 청산 1, 주의 5건이다.
 
 
-## 2026-11-12 Best5 청산 결과와 GitHub Actions 실행 전환
+## 2026-11-12 Best5 운용 연속성·청산 결과·기존 Actions 통합
 
-- 모의 거래 손익으로 익절·손절·본전을 구분하고 목표 도달/채널 복귀/60거래일 만기 사유를 함께 표시. 별도 페이지 결과 필터·CSV 열 추가. 매매 엔진은 그대로 유지.
-- Codex 예약 삭제. GitHub-hosted 일일 09:10 KST 워크플로와 수동 검증 모드 준비. 소스 PR을 임의 병합하지 않고 기본 브랜치 실행 워크플로에서 검증한 소스 커밋을 고정해 사용.
-- 비공개 릴리스에 시세 캐시와 모의 운용 상태를 지속 보관. 원장·NAV·엔진 지문·아카이브 경로·체크섬 검증. 쿠키/실제 계좌 장부 제외.
-- 로컬 회귀 11개와 화면 필터·CSV 검사 통과. 2026-11-11 187건(보유29, 청산158) 유지.
-- 공개 저장소 한 곳에 쓰는 전용 deploy key와 private Actions secret 등록은 자동 승인 검토가 거절하여 별도 사용자 승인을 대기. 권한 없이 가능한 클라우드 계산·검증을 먼저 실행.
+- 일일 대시보드와 비교 백테스트를 고정 시작일 누적 재생의 공통 엔진으로 통합. 6개월 조회 창 때문에 과거 보유가 재선정되는 문제와 데이터 종료/실제 만기 혼동을 수정.
+- 별도 HTML best5-daily-trades.html에 187건(보유29, 청산158), 검색·전략/기간/상태·청산 결과 필터와 CSV. 익절69·손절89를 청산 사유와 함께 표시. 가격/성과 계산 변경 없이 결과 레이블만 추가.
+- 로컬 회귀 11개와 브라우저 검사 통과. GitHub-hosted 검증 실행에서도 전체 상태 복원·회귀·DOM/CSV·공개 페이지 대조 통과: https://github.com/yunseo326/2trading/actions/runs/43139014649
+- 운영은 원래 yunseo326/daily-automation의 기존 BREAKOUT_REPORT_DEPLOY_KEY와 일정(07시, 08~12시 재확인)을 그대로 사용. 새 키/시크릿 불필요. Codex 예약 삭제, 중복 2trading 예약 워크플로 제거. 수동 검증에는 skip_mail=true로 이메일 발송 생략.
+- 기존/신규 상태 모두 2026-11-11을 확인. daily-automation의 private best5-runtime-v1 릴리스로 체크섬/엔진 지문을 검증하는 지속 상태 저장 적용. 기존 automation-state 아카이브 보존. 쿠키/실제 계좌 장부/메일 데이터 제외.
+- 공개 주소 유지: https://yunseo326.github.io/breakout-report/reports/best5-daily-dashboard.html 및 reports/best5-daily-trades.html
