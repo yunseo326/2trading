@@ -70,6 +70,16 @@ t.d.querySelector('#q').value='NO_SUCH_TICKER_123';t.d.querySelector('#q').dispa
 assert.equal(t.d.querySelectorAll('#journal tr[data-trade-id]').length,0);
 t.d.querySelector('#reset').click();
 assert.equal(t.d.querySelectorAll('#journal tr[data-trade-id]').length,journalPayload.journal.length);
+for(const result of ['익절','손절','본전']){
+ t.d.querySelector('#result').value=result;t.d.querySelector('#result').dispatchEvent(new t.w.Event('change'));
+ const expected=journalPayload.journal.filter(x=>!x.open_at_end&&x.exit_result===result);
+ assert.equal(t.d.querySelectorAll('#journal tr[data-trade-id]').length,expected.length);
+ assert.ok([...t.d.querySelectorAll('#journal tr[data-trade-id]')].every(r=>r.cells[12].textContent.startsWith(result+' · ')));
+}
+for(const x of journalPayload.journal){
+ assert.equal(x.exit_result,x.open_at_end?'보유':x.pnl>1e-8?'익절':x.pnl < -1e-8?'손절':'본전');
+}
+t.d.querySelector('#reset').click();
 fs.writeFileSync('results/best5_frontend_qa.json',JSON.stringify({status:'PASS',checks:['tabs','ticker and strategy filters','CSV content','comparison periods','holding sort','older book persistence','unknown quote handling','empty recommendation book']},null,2));
 console.log('PASS: dashboard filters, CSV content, comparison tabs, strategy sort and persisted personal book.');
 p.w.close();r.w.close();empty.w.close();t.w.close();

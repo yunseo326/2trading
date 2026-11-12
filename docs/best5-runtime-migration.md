@@ -57,6 +57,12 @@
 
 `daily_one_click.py`가 대시보드를 검증한 뒤 `build_best5_daily_trades.py`로 별도 화면을 생성한다. 두 HTML의 기준일과 거래 목록이 완전히 일치해야 발행한다. 별도 매매 내역, 개인 추천 관리, 대시보드 순서로 게시하며 기존 대시보드에도 별도 화면 링크를 제공한다. 새 거래일이 없어도 생성기 변경 또는 별도 파일 누락을 감지하면 화면을 다시 만든다.
 
-2026-11-12 Codex 앱의 이 대화에 매일 오전 9시(Asia/Seoul) 로컬 갱신 예약을 등록했다. 작업 폴더는 `C:/projects/etc/daily_top5_bundle`, 실행 명령은 `.venv/Scripts/python.exe daily_one_click.py --mode incremental`이다. PC와 Codex 앱이 실행 중이고 기존 Git 인증이 사용 가능해야 한다. 기존 비활성 Windows 작업을 중복으로 활성화하지 않았다. 소스 PR 병합 전에도 이 수정된 로컬 폴더가 운영 기준이다.
+2026-11-12 사용자 요청에 따라 Codex 갱신 예약을 삭제하고 GitHub-hosted Actions 실행으로 전환한다. `.github/workflows/best5-daily.yml`은 매일 00:10 UTC(09:10 Asia/Seoul)와 수동 실행을 제공한다. 기본 브랜치에는 실행 워크플로를 배치하고, 기존 검토용 소스 PR을 임의로 병합하지 않도록 검증한 소스 커밋을 checkout ref로 고정한다. PC와 Codex 앱은 필요하지 않다. GitHub 예약 실행은 대기열에 따라 시작 시각이 늦어질 수 있다.
+
+비공개 `2trading`의 `best5-runtime-v1` 릴리스에 시세·유니버스·실적일 캐시와 검증된 모의 운용 상태를 보관한다. 성공한 실행만 새 상태 스냅샷을 추가한다. 캐시 미스 때 빈 계좌로 초기화하지 않으며, 전체 파일 체크섬과 엔진 지문을 검증한 뒤 복원한다. yfinance 쿠키 DB, 개인 브라우저 장부와 인증정보는 포함하지 않는다. `.gitattributes`와 원본 바이트 업로드로 Windows/Linux 간 줄바꿈 때문에 엔진 지문이 달라지는 것을 방지한다.
+
+일일 명령은 `daily_one_click.py --mode incremental --no-publish`로 계산·화면 생성을 먼저 완료한다. 회귀·DOM 검사를 통과한 뒤 세 HTML만 공개 저장소에 게시하고 다음 운용 상태를 저장한다. `workflow_dispatch`의 `publish=false`는 배포 권한 없이 클라우드 계산과 검증을 확인하는 경로다. 실제 예약 발행에는 공개 `breakout-report` 저장소 한 곳에만 쓰기 가능한 전용 deploy key와, 그 개인키를 암호화해 보관할 비공개 `2trading` Actions 시크릿 `BEST5_REPORTS_DEPLOY_KEY`가 필요하다. 이 지속적 접근 권한 생성은 자동 승인 검토에서 거절되어 사용자 승인을 받은 뒤 설정해야 한다. 개인 계정 토큰을 Actions에 저장하지 않는다. 기존 다른 deploy key와 비활성 Windows 작업은 변경하지 않는다.
+
+청산 결과(`exit_result`)는 비용 전 거래 손익이 양수면 익절, 음수면 손절, 0이면 본전이며 청산 사유(`exit_reason`)와 별도다. 채널 복귀와 만기도 손익에 따라 익절/손절을 함께 표시한다. 보유는 청산 결과를 갖지 않으며 보유로 표시한다. 별도 매매 내역에는 결과 필터와 CSV 열을 제공한다. 청산 규칙·가격·수량·성과 계산은 바꾸지 않는다.
 
 2026-11-11 기준 공개 기록 187건(보유 29건, 청산 158건)이 대시보드와 일치했다. 별도 페이지의 검색·전략/상태 필터·CSV·초기화와 미청산 청산일/청산가 공란을 검증했고 기존 런타임 회귀 테스트 8개도 통과했다.

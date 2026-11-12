@@ -222,10 +222,15 @@ def write_state(market_session,mode):
   'events_rows':events_rows,'features_rows':features_rows,'last_mode':mode,
   'updated_at':datetime.now().astimezone().isoformat()})
 
-def publish_dashboard(expected_date=None):
+def publish_dashboard(expected_date=None,publish=True):
  run('build_daily_best5_dashboard.py');validate_dashboard(expected_date)
  run('build_best5_daily_trades.py');validate_trade_report(expected_date)
  run('build_best5_recommendation_manager.py');validate_recommendations()
+ if publish:publish_reports()
+
+
+def publish_reports():
+ validate_dashboard();validate_trade_report();validate_recommendations()
  status=subprocess.run(['git','-c',f'safe.directory={PUBLIC.as_posix()}','-C',str(PUBLIC),'status','--porcelain'],capture_output=True,text=True,check=True).stdout.strip()
  if status:raise SystemExit('Publishing stopped: the public repository has unrelated uncommitted changes.')
  run('publish_report.py','--html','reports/best5-daily-trades.html','--slug','best5-daily-trades','--title','Best5 최근 6개월 매매 내역','--description','일일 스크리닝과 같은 검증 원장의 진입·청산·보유 내역, 종목·전략 검색과 CSV 다운로드')
@@ -242,7 +247,7 @@ def run_full_pipeline(out_suffix='daily',publish=True,market_date=None):
  if out_suffix=='daily':
   run('backtest_channel_events.py','--events-path','results/events_1d_daily.parquet','--out-prefix','channel_daily')
   validate_channel_snapshot()
-  if publish:publish_dashboard(market)
+  publish_dashboard(market,publish=publish)
 
 def compare_parquet_by_ticker(left,right,sort_cols):
  left=Path(left);right=Path(right)
@@ -259,11 +264,11 @@ def compare_parquet_by_ticker(left,right,sort_cols):
   except AssertionError:return False
  return True
 
-def run_incremental():
+def run_incremental(publish=True):
  market=pd.Timestamp(latest_market_date()).normalize();state=read_or_bootstrap_state()
  if state is None:
   print('[incremental] 기준 산출물이 없어 전체 재계산으로 전환합니다.',flush=True)
-  run_full_pipeline(market_date=market);write_state(market,'full-bootstrap');return
+  run_full_pipeline(market_date=market,publish=publish);write_state(market,'full-bootstrap');return
  baseline=pd.Timestamp(state['last_market_session']).normalize()
  cache_date=latest_complete_cache_date()
  if cache_date is not None and baseline>cache_date:
@@ -282,20 +287,20 @@ def run_incremental():
  if market<=baseline:
   if state.get('dashboard_fingerprint')!=dashboard_fingerprint() or not TRADE_REPORT.exists():
    print('[dashboard] 운용 화면 코드 변경 — 동일 거래일까지 재검증·발행합니다.',flush=True)
-   publish_dashboard(baseline);write_state(baseline,'dashboard-refresh');return
+   publish_dashboard(baseline,publish=publish);write_state(baseline,'dashboard-refresh');return
   print(f'[NOOP] 신규 거래 봉 없음: market={market.date()} state={baseline.date()}',flush=True)
   if not STATE_PATH.exists():write_state(baseline,'bootstrap-noop')
   return
  if state.get('pipeline_fingerprint')!=pipeline_fingerprint() or state.get('universe_fingerprint')!=universe_fingerprint():
   print('[incremental] 코드/설정/유니버스 변경 감지 — 전체 재계산합니다.',flush=True)
-  run_full_pipeline();write_state(market,'full-fallback');return
+  run_full_pipeline(publish=publish,market_date=market);write_state(market,'full-fallback');return
  base=baseline.date().isoformat()
  run('fetch_daily_prices.py','--period','10y','--max-age-hours','0')
  validate_price_completeness(market)
  run('build_events.py','--timeframe','1d','--fit-modes','rolling','--skip-trendline','--workers','3','--out-suffix','daily','--incremental-from',base,'--overlap-bars','61')
  run('build_features.py','--timeframe','1d','--out-suffix','daily','--workers','3','--skip-mcap','--incremental-from',base,'--overlap-bars','5','--earnings-max-age-days','36500')
  run('backtest_channel_events.py','--events-path','results/events_1d_daily.parquet','--out-prefix','channel_daily','--incremental-from',base,'--overlap-bars','61')
- validate_channel_snapshot();publish_dashboard(market);write_state(market,'incremental')
+ validate_channel_snapshot();publish_dashboard(market,publish=publish);write_state(market,'incremental')
 
 def run_parity():
  parity_events=ROOT/'results'/'events_1d_parity.parquet';parity_features=ROOT/'results'/'features_1d_parity.parquet'
@@ -321,9 +326,9 @@ def refresh_earnings():
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--mode',choices=('incremental','full','parity','earnings-refresh'),default='incremental')
- p.add_argument('--no-publish',action='store_true',help='full 모드 검증 시 외부 발행 생략')
+ p.add_argument('--no-publish',action='store_true',help='검증·화면 생성만 수행하고 외부 발행 생략')
  args=p.parse_args()
- if args.mode=='incremental':run_incremental()
+ if args.mode=='incremental':run_incremental(publish=not args.no_publish)
  elif args.mode=='full':
   market=pd.Timestamp(latest_market_date()).normalize();run_full_pipeline(publish=not args.no_publish,market_date=market);write_state(market,'full')
  elif args.mode=='parity':run_parity()
