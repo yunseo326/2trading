@@ -1,0 +1,94 @@
+name: Best5 daily screening and trade journal
+
+on:
+  schedule:
+    # 09:10 Asia/Seoul, after the US session closes in either DST season.
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish reports and save the next canonical state (requires publisher key)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: best5-daily-production
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+      BEST5_STATE_REPO: ${{ github.repository }}
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: source
+          ref: 739bddac32a93bf259a293a2db6b1e9624ff4ef1
+          persist-credentials: false
+      - name: Check publisher secret
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          PUBLISH_KEY: ${{ secrets.BEST5_REPORTS_DEPLOY_KEY }}
+        run: test -n "$PUBLISH_KEY" || { echo 'Missing BEST5_REPORTS_DEPLOY_KEY'; exit 1; }
+      - uses: actions/checkout@v5
+        with:
+          repository: yunseo326/breakout-report
+          ref: main
+          path: breakout-report
+          ssh-key: ${{ secrets.BEST5_REPORTS_DEPLOY_KEY }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: source/requirements-lock.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements-lock.txt
+          npm install --prefix results/qa_node --no-save --package-lock=false jsdom@26.1.0
+      - name: Restore validated private runtime (never cold-start)
+        run: python ci/best5_cloud.py restore
+      - name: Check backtest execution rules
+        run: python -m unittest test_best5_runtime test_best5_cloud -v
+      - name: Update data and build reports without publishing
+        run: python -u daily_one_click.py --mode incremental --no-publish 2>&1 | tee results/best5_actions.log
+      - name: Verify filters, exit outcomes, CSV and personal-book persistence
+        run: node qa_best5_dashboard.cjs
+      - name: Publish the three validated pages
+        if: github.event_name == 'schedule' || inputs.publish
+        run: |
+          git -C ../breakout-report config user.name 'github-actions[bot]'
+          git -C ../breakout-report config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python ci/best5_cloud.py publish
+      - name: Save successful state in the private repository
+        if: github.event_name == 'schedule' || inputs.publish
+        run: python ci/best5_cloud.py save
+      - name: Verify live Pages deployment
+        run: python ci/best5_cloud.py verify-public
+      - name: Retain run diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: best5-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            source/results/best5_actions.log
+            source/results/*validation.json
+            source/results/best5_frontend_qa.json
+            source/results/daily_price_quality.json
+            source/results/daily_update_state.json
+            source/results/best5_history_revision.json
