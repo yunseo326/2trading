@@ -128,6 +128,14 @@ details.guide p{font-size:13px}
 """
 
 
+TRADE_STATUS_CSS = '''
+.trade-state{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:750;line-height:1.4;white-space:nowrap}
+.trade-state.exit-profit{color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--surface));border-color:color-mix(in srgb,var(--pos) 45%,var(--line))}
+.trade-state.exit-loss{color:var(--neg);background:color-mix(in srgb,var(--neg) 14%,var(--surface));border-color:color-mix(in srgb,var(--neg) 45%,var(--line))}
+.trade-state.exit-flat,.trade-state.holding{color:var(--muted);background:color-mix(in srgb,var(--muted) 10%,var(--surface))}
+'''
+
+
 def esc(x) -> str:
     return str(x).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 

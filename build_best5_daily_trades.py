@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 from best5_dashboard import atomic_text
-from report_design import CSS,FONTS
+from report_design import CSS,FONTS,TRADE_STATUS_CSS
 
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT/'reports/best5-daily-dashboard.html'
@@ -28,7 +28,7 @@ def load_snapshot():
 
 def render(snapshot):
     data=json.dumps(snapshot,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('</','<\\/')
-    css=CSS+'''
+    css=CSS+TRADE_STATUS_CSS+'''
 .tools{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}input,select,button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}button{cursor:pointer}input[type=search]{min-width:220px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:22px 0}.metrics>div{padding:16px;border:1px solid var(--line);border-radius:8px}.metrics b{display:block;font-size:23px}.metrics span,.small{font-size:12px;color:var(--muted)}.scroll{overflow:auto;border:1px solid var(--line);border-radius:9px}.scroll table{min-width:1390px;font-size:12px}th,td{white-space:nowrap;padding:10px}td:nth-child(-n+5),th:nth-child(-n+5){text-align:left}.note{padding:15px;border:1px solid var(--line);border-radius:8px;margin:18px 0}.pos{color:var(--pos)}.neg{color:var(--neg)}
 '''
     return '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best5 최근 6개월 매매 내역</title>'''+FONTS+'<style>'+css+'''</style></head><body><div class="page narrow"><main>
@@ -40,14 +40,15 @@ def render(snapshot):
 <p id="count"></p><div class="scroll"><table><thead><tr><th>전략</th><th>종목</th><th>신호일</th><th>진입일</th><th>청산일</th><th>상태</th><th>모의 수량</th><th>진입가</th><th>청산가</th><th>보유 평가가</th><th>수익률</th><th>손익($)</th><th>청산 결과 · 사유</th></tr></thead><tbody id="journal"></tbody></table></div>
 <p class="small">선택한 기간에 진입·청산했거나 현재 보유 중인 거래를 표시합니다. 청산 결과는 비용 전 거래 손익이 양수면 익절, 음수면 손절, 0이면 본전으로 구분합니다. 목표 도달·채널 복귀·만기 등 청산 사유는 함께 표시합니다. 거래별 손익은 전체 보유기간 기준이며 계좌의 해당 기간 수익률과 다릅니다. 계좌 성과는 대시보드의 성과 비교를 확인하세요. 가격·손익은 달러 기준, 수수료·슬리피지·세금 미반영입니다.</p>
 <footer>일일 스크리닝과 함께 갱신 · 같은 기준일과 원장 사용</footer></main></div><script id="payload" type="application/json">'''+data+r'''</script><script>
-const D=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),dt=x=>x?String(x).slice(0,10):'',N=x=>x==null?'–':Number(x).toFixed(2),P=x=>x==null?'–':`${Number(x)>=0?'+':''}${Number(x).toFixed(2)}%`,reason=x=>({stop:'손절',target:'목표 도달',horizon:'60거래일 만기',horizon_forced:'60거래일 만기',reversion:'채널 복귀',open:'보유'}[x]||x);
+const D=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),dt=x=>x?String(x).slice(0,10):'',N=x=>x==null?'–':Number(x).toFixed(2),P=x=>x==null?'–':`${Number(x)>=0?'+':''}${Number(x).toFixed(2)}%`,reason=x=>({stop:'손절가 도달',target:'목표 도달',horizon:'60거래일 만기',horizon_forced:'60거래일 만기',reversion:'채널 복귀',open:'보유'}[x]||x);
 $('asof').textContent=`완료 데이터 기준일 ${D.as_of} · 조회 가능 ${D.six_month_start} ~ ${D.as_of} · 누적 운용 시작 ${D.fixed_start} · 원장 검증 통과`;
 [...new Map(D.journal.map(x=>[x.strategy,x.strategy_label]))].forEach(([v,t])=>$('strategy').add(new Option(t,v)));
 $('from').min=D.six_month_start;$('from').max=D.as_of;$('to').min=D.six_month_start;$('to').max=D.as_of;
 let shown=[];
+function stateBadge(x,full=true){const result=x.open_at_end?'보유':x.exit_result,kind=x.open_at_end?'holding':result==='익절'?'exit-profit':result==='손절'?'exit-loss':'exit-flat';return `<span class="trade-state ${kind}">${!x.open_at_end&&full?'청산 · ':''}${E(result)}</span>`}
 function draw(){const begin=$('from').value,end=$('to').value,q=$('q').value.toLowerCase();shown=D.journal.filter(x=>(!$('strategy').value||x.strategy===$('strategy').value)&&(!$('status').value||x.state===$('status').value)&&(!$('result').value||x.exit_result===$('result').value)&&(`${x.ticker} ${x.name}`.toLowerCase().includes(q))&&((dt(x.entry_date)>=begin&&dt(x.entry_date)<=end)||(x.exit_date&&dt(x.exit_date)>=begin&&dt(x.exit_date)<=end)||(x.open_at_end&&dt(x.entry_date)<=end)));
  const key=x=>dt(x.exit_date)||dt(x.entry_date);shown.sort((a,b)=>$('sort').value==='ticker'?a.ticker.localeCompare(b.ticker)||key(b).localeCompare(key(a)):$('sort').value==='return'?b.return_pct-a.return_pct:$('sort').value==='entry'?dt(b.entry_date).localeCompare(dt(a.entry_date)):key(b).localeCompare(key(a)));
- $('journal').innerHTML=shown.map(x=>`<tr data-trade-id="${E(x.id)}"><td>${E(x.strategy_label)}</td><td><b>${E(x.ticker)}</b> ${E(x.name)}</td><td>${dt(x.event_date)}</td><td>${dt(x.entry_date)}</td><td>${dt(x.exit_date)||'–'}</td><td>${E(x.state)}</td><td>${x.quantity==null?'–':Number(x.quantity).toFixed(4)}</td><td>${N(x.entry_price)}</td><td>${N(x.exit_price)}</td><td>${x.open_at_end?N(x.valuation_price):'–'}</td><td class="${x.return_pct>=0?'pos':'neg'}">${P(x.return_pct)}</td><td class="${x.pnl>=0?'pos':'neg'}">${N(x.pnl)}</td><td>${x.open_at_end?'보유':`<b class="${x.exit_result==='익절'?'pos':x.exit_result==='손절'?'neg':''}">${E(x.exit_result)}</b> · ${E(reason(x.exit_reason))}`}</td></tr>`).join('')||'<tr><td colspan="13">해당 거래 없음</td></tr>';
+ $('journal').innerHTML=shown.map(x=>`<tr data-trade-id="${E(x.id)}"><td>${E(x.strategy_label)}</td><td><b>${E(x.ticker)}</b> ${E(x.name)}</td><td>${dt(x.event_date)}</td><td>${dt(x.entry_date)}</td><td>${dt(x.exit_date)||'–'}</td><td>${stateBadge(x)}</td><td>${x.quantity==null?'–':Number(x.quantity).toFixed(4)}</td><td>${N(x.entry_price)}</td><td>${N(x.exit_price)}</td><td>${x.open_at_end?N(x.valuation_price):'–'}</td><td class="${x.return_pct>=0?'pos':'neg'}">${P(x.return_pct)}</td><td class="${x.pnl>=0?'pos':'neg'}">${N(x.pnl)}</td><td>${x.open_at_end?'보유':`${stateBadge(x,false)} · ${E(reason(x.exit_reason))}`}</td></tr>`).join('')||'<tr><td colspan="13">해당 거래 없음</td></tr>';
  const closed=shown.filter(x=>!x.open_at_end),holds=shown.filter(x=>x.open_at_end),sum=a=>a.reduce((n,x)=>n+(x.pnl||0),0);$('metrics').innerHTML=[[shown.length,'표시 거래'],[holds.length,'현재 보유'],[closed.length,'청산 거래'],[N(sum(closed)),'표시 청산 거래 손익($)'],[N(sum(holds)),'보유 평가손익($)']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');$('count').textContent=`전체 ${D.journal.length}건 중 ${shown.length}건 · ${begin} ~ ${end}`;
 }
 function reset(){$('q').value='';$('strategy').value='';$('status').value='';$('result').value='';$('sort').value='activity';$('from').value=D.six_month_start;$('to').value=D.as_of;draw()}
