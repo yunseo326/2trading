@@ -14,6 +14,7 @@ features/fundamentals.py
 from __future__ import annotations
 
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -53,16 +54,22 @@ def load_earnings_dates(
     """캐시가 신선하고(`max_age_days` 이내) 요청 티커를 전부 포함하면 그대로 쓴다.
     아니면 전체를 새로 받아 새 스냅샷으로 저장한다 (`rest_every`로 페이싱 가능)."""
     snap = _latest_cache_snapshot()
+    previous_cache: dict[str, list[str]] | None = None
+    reuse_partial = False
     if snap is not None:
         day = snap.stem.replace("earnings_", "")
         age_days = (date.today() - date.fromisoformat(day)).days
         cached = json.loads(snap.read_text(encoding="utf-8"))
+        previous_cache = cached
         if age_days <= max_age_days and set(tickers).issubset(cached.keys()):
             print(f"[earnings] 캐시 사용 ({snap.name}, {age_days}일 전)")
             return cached
+        reuse_partial = age_days <= max_age_days
 
-    result: dict[str, list[str]] = {}
+    result: dict[str, list[str]] = {t:previous_cache[t] for t in tickers if t in previous_cache} if reuse_partial else {}
     for i, t in enumerate(tickers):
+        if t in result:
+            continue
         result[t] = fetch_earnings_dates(t)
         if (i + 1) % 50 == 0 or (i + 1) == len(tickers):
             print(f"  [실적발표일] {i+1}/{len(tickers)}")
@@ -72,9 +79,18 @@ def load_earnings_dates(
             time.sleep(rest_seconds)
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    _cache_path_for(date.today().isoformat()).write_text(
-        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    valid_count = sum(bool(result.get(t)) for t in tickers)
+    previous_valid = sum(bool(previous_cache.get(t)) for t in tickers) if previous_cache else 0
+    minimum_valid = max(len(tickers) // 2, int(previous_valid * 0.8))
+    if valid_count < minimum_valid:
+        raise RuntimeError(
+            f"earnings snapshot rejected: valid={valid_count}/{len(tickers)}, "
+            f"previous_valid={previous_valid}, required={minimum_valid}"
+        )
+    target = _cache_path_for(date.today().isoformat())
+    tmp = target.with_name(target.name + ".tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, target)
     return result
 
 

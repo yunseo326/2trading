@@ -50,6 +50,19 @@ BACKTEST_DATA_CONFIG = replace(
 )
 
 
+def _read_csv_allow_empty(path: Path) -> pd.DataFrame:
+    try:
+        return pd.read_csv(path)
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame()
+
+
+def _atomic_write_csv(frame: pd.DataFrame, path: Path) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    frame.to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
 # ─────────────────────────────────────────────────────────────
 # 이벤트 로딩 / 가격 데이터
 # ─────────────────────────────────────────────────────────────
@@ -367,32 +380,78 @@ def main() -> None:
     p.add_argument("--above-tp-mult", type=float, default=None,
                    help="above에 고정 ATR 익절 추가 (진입가 + mult*ATR(14), 신호 시점 고정, "
                         "트레일링 스톱과 별개). 기본 None이면 기존처럼 트레일링 스톱만 적용")
+    p.add_argument("--incremental-from", default=None,
+                   help="기존 거래 결과를 보존하고 마지막 성공 거래일 주변만 재실행")
+    p.add_argument("--overlap-bars", type=int, default=61,
+                   help="증분 모드에서 다시 시뮬레이션할 기존 거래 봉 수")
     args = p.parse_args()
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     events = load_channel_events(args.events_path, args.source)
+    incremental_cutoff = None
+    if args.incremental_from:
+        reference_ticker = str(events["ticker"].iloc[0]) if not events.empty else None
+        reference = get_price_history(reference_ticker) if reference_ticker else None
+        if reference is None or reference.empty:
+            raise SystemExit("Cannot resolve incremental cutoff from cached event price history")
+        dates = pd.DatetimeIndex(reference.index).tz_localize(None).normalize()
+        prior = dates.get_indexer([pd.Timestamp(args.incremental_from).normalize()], method="pad")[0]
+        if prior < 0:
+            raise SystemExit("Incremental baseline is older than SPY price history")
+        cutoff_idx = max(0, int(prior) - args.overlap_bars + 1)
+        incremental_cutoff = pd.Timestamp(dates[cutoff_idx])
+        print(f"[incremental] trades from {incremental_cutoff.date()} are refreshed", flush=True)
 
     for side in ("below", "above"):
-        n_candidates = int((events["side"] == side).sum())
+        side_events = events[events["side"] == side]
+        events_to_run = side_events
+        if incremental_cutoff is not None:
+            events_to_run = side_events[pd.to_datetime(side_events["date"]) >= incremental_cutoff]
+        n_candidates = len(events_to_run)
         print(f"\n{'=' * 70}")
         print(f"[{args.out_prefix}] {side} 트레이드 시뮬레이션 시작 ({n_candidates}건 후보)")
         print(f"{'=' * 70}")
 
         trades, skipped = run_side(
-            events, side,
+            events_to_run, side,
             below_stop_mult=args.below_stop_mult, above_tp_mult=args.above_tp_mult,
         )
 
         trades_path = RESULTS_DIR / f"{args.out_prefix}_backtest_{side}.csv"
         skipped_path = RESULTS_DIR / f"{args.out_prefix}_backtest_{side}_skipped.csv"
-        trades.to_csv(trades_path, index=False)
-        skipped.to_csv(skipped_path, index=False)
+        if incremental_cutoff is not None:
+            if not trades_path.exists() or not skipped_path.exists():
+                raise SystemExit(f"Incremental backtest output is missing for {side}")
+            old_trades = _read_csv_allow_empty(trades_path)
+            old_skipped = _read_csv_allow_empty(skipped_path)
+            if not old_trades.empty:
+                old_trades = old_trades[
+                    pd.to_datetime(old_trades["event_date"]) < incremental_cutoff
+                ]
+                trades = pd.concat([old_trades, trades], ignore_index=True)
+            if not old_skipped.empty:
+                old_skipped = old_skipped[
+                    pd.to_datetime(old_skipped["event_date"]) < incremental_cutoff
+                ]
+                skipped = pd.concat([old_skipped, skipped], ignore_index=True)
+
+        key = ["ticker", "event_date", "side", "channel", "mult", "bar_idx"]
+        for label, frame in (("trades", trades), ("skipped", skipped)):
+            for date_col in ("event_date", "entry_date", "exit_date"):
+                if not frame.empty and date_col in frame:
+                    parsed = pd.to_datetime(frame[date_col], errors="coerce")
+                    frame[date_col] = parsed.dt.strftime("%Y-%m-%d").where(parsed.notna(), frame[date_col])
+            if not frame.empty and frame.duplicated(key).any():
+                raise SystemExit(f"Incremental {label} merge produced duplicate event keys ({side})")
+
+        _atomic_write_csv(trades, trades_path)
+        _atomic_write_csv(skipped, skipped_path)
         print(f"트레이드 {len(trades)}건 저장: {trades_path}")
         print(f"스킵 {len(skipped)}건 저장: {skipped_path}")
 
         summary = summarize_trades(trades)
         summary_path = RESULTS_DIR / f"{args.out_prefix}_backtest_{side}_summary.csv"
-        summary.to_csv(summary_path, index=False)
+        _atomic_write_csv(summary, summary_path)
         if not summary.empty:
             print(summary.to_string(index=False))
 

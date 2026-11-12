@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "strategy_version": "atr_v2",
+  "engine_version": "daily_mtm_asof_v1",
+  "replay_start": "2017-01-03",
+  "display_months": 6,
+  "starting_capital_per_strategy": 100000.0
+}
