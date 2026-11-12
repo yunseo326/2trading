@@ -61,6 +61,7 @@ REPORT_GROUPS = (
         {
             "current-best5-dashboard",
             "best5-recommendation-manager",
+            "best5-daily-trades",
             "current-signals",
             "best5-six-month-holdings-2026-08-31",
         },

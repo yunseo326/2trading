@@ -18,6 +18,7 @@ ROOT=Path(__file__).parent;PY=Path(sys.executable);PUBLIC=ROOT.parent / 'breakou
 REPORT=ROOT/'reports'/'best5-daily-dashboard.html';HOLDINGS=ROOT/'results'/'best5_daily_holdings.csv'
 RECOMMENDATION_REPORT=ROOT/'reports'/'best5_recommendation_manager.html'
 RECOMMENDATIONS=ROOT/'results'/'best5_recommendations_last7d.csv'
+TRADE_REPORT=ROOT/'reports'/'best5-daily-trades.html'
 DAILY_EVENTS=ROOT/'results'/'events_1d_daily.parquet'
 DAILY_FEATURES=ROOT/'results'/'features_1d_daily.parquet'
 STATE_PATH=ROOT/'results'/'daily_update_state.json'
@@ -32,7 +33,8 @@ PIPELINE_FILES=(
 )
 DASHBOARD_FILES=(ROOT/'best5_runtime.py',ROOT/'best5_runtime.json',ROOT/'portfolio_backtest.py',
  ROOT/'backtest_top5_channel_combinations.py',ROOT/'best5_dashboard.py',ROOT/'compare_best5_reset.py',
- ROOT/'build_daily_best5_dashboard.py',ROOT/'build_best5_recommendation_manager.py')
+ ROOT/'build_daily_best5_dashboard.py',ROOT/'build_best5_recommendation_manager.py',
+ ROOT/'build_best5_daily_trades.py',ROOT/'publish_report.py')
 
 def dashboard_fingerprint():
  h=hashlib.sha256()
@@ -60,6 +62,18 @@ def validate_dashboard(expected_date=None):
  check=json.loads((ROOT/'results/best5_dashboard_validation.json').read_text(encoding='utf-8'))
  if check['nav_error']>1e-5:raise SystemExit('Dashboard validation failed: NAV mismatch.')
  print(f'[CHECK] Dashboard validated | {len(codes)} holdings | strategy order: {" > ".join(seen)}',flush=True)
+
+def validate_trade_report(expected_date=None):
+ def payload(path):
+  m=re.search(r'<script id="payload" type="application/json">(.*?)</script>',path.read_text(encoding='utf-8'),re.S)
+  if not m:raise SystemExit(f'Journal validation failed: missing payload in {path.name}.')
+  return json.loads(m.group(1))
+ dashboard=payload(REPORT);journal=payload(TRADE_REPORT)
+ if journal['as_of']!=dashboard['as_of'] or journal['journal']!=dashboard['journal']:
+  raise SystemExit('Journal validation failed: snapshot differs from the daily dashboard.')
+ if expected_date is not None and journal['as_of']!=pd.Timestamp(expected_date).date().isoformat():
+  raise SystemExit('Journal validation failed: wrong market date.')
+ print(f"[CHECK] Standalone journal validated | {len(journal['journal'])} trades | {journal['as_of']}",flush=True)
 
 def validate_price_completeness(market_date,tickers=None,cache_dir=None,report_path=None,max_incomplete_ratio=.05):
  """가격 누락을 기록하고, 소수는 제외 허용하되 광범위한 장애만 중단한다."""
@@ -210,9 +224,11 @@ def write_state(market_session,mode):
 
 def publish_dashboard(expected_date=None):
  run('build_daily_best5_dashboard.py');validate_dashboard(expected_date)
+ run('build_best5_daily_trades.py');validate_trade_report(expected_date)
  run('build_best5_recommendation_manager.py');validate_recommendations()
  status=subprocess.run(['git','-c',f'safe.directory={PUBLIC.as_posix()}','-C',str(PUBLIC),'status','--porcelain'],capture_output=True,text=True,check=True).stdout.strip()
  if status:raise SystemExit('Publishing stopped: the public repository has unrelated uncommitted changes.')
+ run('publish_report.py','--html','reports/best5-daily-trades.html','--slug','best5-daily-trades','--title','Best5 최근 6개월 매매 내역','--description','일일 스크리닝과 같은 검증 원장의 진입·청산·보유 내역, 종목·전략 검색과 CSV 다운로드')
  run('publish_report.py','--html','reports/best5_recommendation_manager.html','--slug','best5-recommendation-manager','--title','Best5 최근 7일 추천·보유 관리','--description','최신 완료 거래일 신호와 다음 거래일 시가 대기 후보를 진입가 미확정 상태로 표시하는 추천 관리 화면')
  run('publish_report.py','--html','reports/best5-daily-dashboard.html','--slug','best5-daily-dashboard','--title','Best5 일일 매매 대시보드','--description','공통 백테스트 엔진의 누적 보유·6개월 매매 내역과 초기화·원본·ATR 성과 비교')
  print('\nComplete: https://yunseo326.github.io/breakout-report/reports/best5-daily-dashboard.html')
@@ -264,7 +280,7 @@ def run_incremental():
   else:
    raise SystemExit('시장 조회와 저장 기준일이 일치하지 않아 발행을 중단합니다. 원장을 과거 날짜로 되돌리지 않습니다.')
  if market<=baseline:
-  if state.get('dashboard_fingerprint')!=dashboard_fingerprint():
+  if state.get('dashboard_fingerprint')!=dashboard_fingerprint() or not TRADE_REPORT.exists():
    print('[dashboard] 운용 화면 코드 변경 — 동일 거래일까지 재검증·발행합니다.',flush=True)
    publish_dashboard(baseline);write_state(baseline,'dashboard-refresh');return
   print(f'[NOOP] 신규 거래 봉 없음: market={market.date()} state={baseline.date()}',flush=True)

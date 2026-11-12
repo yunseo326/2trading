@@ -60,7 +60,7 @@ def render(payload):
 '''
     css+=' .tabs{position:sticky;top:0;z-index:10;background:var(--surface);padding:8px 0}.panel{scroll-margin-top:75px}'
     return '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best5 일일 매매 대시보드</title>'''+FONTS+'<style>'+css+'''</style></head><body><div class="page narrow"><main>
-<nav class="top"><a href="../index.html">보고서 목록</a><a href="best5-recommendation-manager.html">개인 매수 기록</a><a href="best5-journal-analysis.html">과거 전략 연구</a></nav>
+<nav class="top"><a href="../index.html">보고서 목록</a><a href="best5-daily-trades.html">매매 내역 별도 보기</a><a href="best5-recommendation-manager.html">개인 매수 기록</a><a href="best5-journal-analysis.html">과거 전략 연구</a></nav>
 <span class="eyebrow">Best5 · Shared Backtest & Daily</span><h1>Best5 일일 매매 대시보드</h1>
 <p class="dek">ATR 개선판 · 고정 시작일부터 포지션을 이어가는 일별 평가자산 백테스트와 동일한 매매 원장입니다.</p>
 <div class="badge">누적 운용 · 6개월은 조회 범위</div><p id="asof"></p><div id="metrics" class="metric-grid"></div>
