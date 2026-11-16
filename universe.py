@@ -10,6 +10,7 @@ cache/universe/에 스냅샷 저장 -> 실패하면(네트워크 오류 등) 가
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from io import StringIO
 from pathlib import Path
@@ -19,6 +20,7 @@ import requests
 
 WIKI_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 CACHE_DIR = Path(__file__).parent / "cache" / "universe"
+DAILY_PRICE_QUALITY = Path(__file__).parent / "results" / "daily_price_quality.json"
 # Wikipedia는 User-Agent 없는 요청(예: urllib 기본값)을 403으로 거부합니다.
 _REQUEST_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; trend-tools/1.0)"}
 
@@ -118,6 +120,25 @@ def load_sp500_universe(prefer_cache: bool = False, max_age_days: int = 1) -> pd
             ) from e
         print(f"[경고] {e} -> 최근 캐시({latest.name})로 폴백합니다.")
         return pd.read_csv(latest)
+
+
+def load_daily_usable_universe(
+    prefer_cache: bool = True,
+    quality_path: Path = DAILY_PRICE_QUALITY,
+) -> tuple[pd.DataFrame, dict | None]:
+    """일일 가격 품질 보고서에서 누락·지연 티커를 제외한 유니버스를 반환한다."""
+    universe = load_sp500_universe(prefer_cache=prefer_cache)
+    if not quality_path.is_file():
+        return universe, None
+    try:
+        quality = json.loads(quality_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"가격 품질 보고서를 읽을 수 없습니다: {quality_path}: {exc}") from exc
+    excluded = {str(item.get("ticker")) for item in quality.get("issues", [])}
+    usable = universe[~universe["ticker"].astype(str).isin(excluded)].copy()
+    if usable.empty:
+        raise RuntimeError("가격이 완성된 일일 유니버스가 없습니다.")
+    return usable, quality
 
 
 if __name__ == "__main__":

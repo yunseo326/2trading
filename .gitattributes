@@ -1,0 +1,4 @@
+# Replay fingerprints cover source bytes, including existing mixed line endings.
+# Preserve those exact bytes on both Windows and GitHub's Linux runners.
+*.py -text
+best5_runtime.json -text

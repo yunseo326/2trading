@@ -33,6 +33,7 @@ API가 없음). 그래서 이 피처는 "그 이벤트 시점에 실제로 그 �
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -140,7 +141,15 @@ def main() -> None:
                    help="기존 피처를 보존할 결과 접미사")
     p.add_argument("--skip-mcap", action="store_true",
                    help="시가총액을 쓰지 않는 실험에서 외부 조회를 생략")
+    p.add_argument("--incremental-from", default=None,
+                   help="기존 결과를 보존하고 마지막 성공 거래일 주변만 갱신 (YYYY-MM-DD)")
+    p.add_argument("--overlap-bars", type=int, default=5,
+                   help="증분 모드에서 가격 수정에 대비해 다시 쓸 기존 봉 수")
+    p.add_argument("--earnings-max-age-days", type=int, default=EARNINGS_CONFIG.max_age_days,
+                   help="실적발표 캐시 허용 일수. 일일 작업은 큰 값으로 외부 조회를 분리")
     args = p.parse_args()
+
+    incremental_from = pd.Timestamp(args.incremental_from).normalize() if args.incremental_from else None
 
     uni = load_sp500_universe(prefer_cache=True)
     tickers = uni["ticker"].tolist()
@@ -152,7 +161,7 @@ def main() -> None:
 
     print("\n[1/3] 실적발표일 조회")
     earnings_map = load_earnings_dates(
-        tickers, max_age_days=EARNINGS_CONFIG.max_age_days,
+        tickers, max_age_days=args.earnings_max_age_days,
         rest_every=args.earnings_rest_every, rest_seconds=args.earnings_rest_seconds,
     )
 
@@ -164,6 +173,7 @@ def main() -> None:
     print("\n[3/3] 종목별 피처 계산")
     t0 = time.time()
     all_frames: list[pd.DataFrame] = []
+    refresh_cutoffs: dict[str, pd.Timestamp] = {}
     failures: list[tuple[str, str]] = []
     period = args.price_period or TF_SETTINGS[args.timeframe]["period"]
     payload = [
@@ -182,6 +192,17 @@ def main() -> None:
             for fut in as_completed(futures):
                 ticker, frame, err = fut.result()
                 if frame is not None:
+                    if incremental_from is not None:
+                        dates = pd.DatetimeIndex(frame["date"]).tz_localize(None).normalize()
+                        prior = dates.get_indexer([incremental_from], method="pad")[0]
+                        if prior < 0:
+                            refresh_idx = 0  # 기준일 뒤에 상장된 신규 종목
+                        else:
+                            refresh_idx = max(0, int(prior) - args.overlap_bars + 1)
+                        cutoff = pd.Timestamp(dates[refresh_idx])
+                        refresh_cutoffs[ticker] = cutoff
+                        frame = frame.loc[dates >= cutoff].copy()
+                if frame is not None:
                     all_frames.append(frame)
                 if err:
                     failures.append((ticker, err))
@@ -196,17 +217,36 @@ def main() -> None:
                 print(f"  … {args.rest_seconds:.0f}초 휴식", flush=True)
                 time.sleep(args.rest_seconds)
 
+    if failures and incremental_from is not None:
+        preview = "; ".join(f"{t}: {reason}" for t, reason in failures[:5])
+        raise SystemExit(f"Incremental feature build failed; existing output preserved. {preview}")
+
     if not all_frames:
         print("피처가 하나도 없습니다. 설정을 확인하세요.")
         return
 
-    df = pd.concat(all_frames, ignore_index=True)
-    df = df.sort_values(["ticker", "bar_idx"]).reset_index(drop=True)
-
     RESULTS_DIR.mkdir(exist_ok=True)
     suffix = f"_{args.out_suffix}" if args.out_suffix else ""
     out = RESULTS_DIR / f"features_{args.timeframe}{suffix}.parquet"
-    df.to_parquet(out, index=False)
+    fresh_df = pd.concat(all_frames, ignore_index=True)
+    if incremental_from is not None:
+        if not out.exists():
+            raise SystemExit(f"Incremental output does not exist: {out}")
+        existing = pd.read_parquet(out)
+        keep = pd.Series(True, index=existing.index)
+        existing_dates = pd.to_datetime(existing["date"]).dt.tz_localize(None)
+        for ticker, cutoff in refresh_cutoffs.items():
+            keep &= ~((existing["ticker"] == ticker) & (existing_dates >= cutoff))
+        df = pd.concat([existing.loc[keep], fresh_df], ignore_index=True)
+    else:
+        df = fresh_df
+    df = df.sort_values(["ticker", "bar_idx"]).reset_index(drop=True)
+    if df.duplicated(["ticker", "date"]).any():
+        raise SystemExit("Feature merge produced duplicate (ticker, date) rows")
+
+    tmp_out = out.with_name(out.name + ".tmp")
+    df.to_parquet(tmp_out, index=False)
+    os.replace(tmp_out, out)
 
     print(f"\n완료 ({(time.time()-t0)/60:.1f}분): {len(df):,}행 → {out}")
     print(f"실패 {len(failures)}건")

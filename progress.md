@@ -1291,3 +1291,13 @@
   거래→Best5 6개월 자연강도 재생→GitHub Pages 발행→브라우저 열기를 순서대로 수행한다.
   일일 대시보드는 오늘 매수·청산·주의, 목표가 근접 TOP20, 전체 보유의 현재가·손절가·
   목표가를 제공한다. 2026-08-31 시험 결과는 보유 40, 매수 1, 청산 1, 주의 5건이다.
+
+
+## 2026-11-12 Best5 운용 연속성·청산 결과·기존 Actions 통합
+
+- 일일 대시보드와 비교 백테스트를 고정 시작일 누적 재생의 공통 엔진으로 통합. 6개월 조회 창 때문에 과거 보유가 재선정되는 문제와 데이터 종료/실제 만기 혼동을 수정.
+- 별도 HTML best5-daily-trades.html에 187건(보유29, 청산158), 검색·전략/기간/상태·청산 결과 필터와 CSV. 익절69·손절89를 청산 사유와 함께 표시. 가격/성과 계산 변경 없이 결과 레이블만 추가.
+- 로컬 회귀 11개와 브라우저 검사 통과. GitHub-hosted 검증 실행에서도 전체 상태 복원·회귀·DOM/CSV·공개 페이지 대조 통과: https://github.com/yunseo326/2trading/actions/runs/43139014649
+- 운영은 원래 yunseo326/daily-automation의 기존 BREAKOUT_REPORT_DEPLOY_KEY와 일정(07시, 08~12시 재확인)을 그대로 사용. 새 키/시크릿 불필요. Codex 예약 삭제, 중복 2trading 예약 워크플로 제거. 수동 검증에는 skip_mail=true로 이메일 발송 생략.
+- 기존/신규 상태 모두 2026-11-11을 확인. daily-automation의 private best5-runtime-v1 릴리스로 체크섬/엔진 지문을 검증하는 지속 상태 저장 적용. 기존 automation-state 아카이브 보존. 쿠키/실제 계좌 장부/메일 데이터 제외.
+- 공개 주소 유지: https://yunseo326.github.io/breakout-report/reports/best5-daily-dashboard.html 및 reports/best5-daily-trades.html

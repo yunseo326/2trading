@@ -92,8 +92,11 @@ def standalone_trades(ticker: str, df: pd.DataFrame, sig: pd.DataFrame, strategy
                 break
         out.append({
             "ticker": ticker, "event_date": signal_date, "entry_date": dates[entry_pos],
-            "exit_date": dates[exit_pos], "return_pct": (exit_price / entry - 1) * 100,
+            "entry_price": entry, "exit_date": dates[exit_pos], "exit_price": exit_price,
+            "return_pct": (exit_price / entry - 1) * 100,
             "dev_pct": 0.0, "exit_reason": reason,
+            "exit_timing": "close" if reason == "horizon" else "intraday",
+            "data_truncated": reason == "horizon" and pos + HORIZON >= len(df),
         })
     return out
 

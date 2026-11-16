@@ -20,6 +20,7 @@ build_events.py
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -118,9 +119,9 @@ def _clear_checkpoint(out: Path) -> None:
     meta_path.unlink(missing_ok=True)
 
 
-def build_one(args: tuple) -> tuple[str, list[dict], str | None]:
+def build_one(args: tuple) -> tuple[str, list[dict], pd.Timestamp | None, str | None]:
     """종목 하나의 이벤트를 만든다. ProcessPoolExecutor에 넘기려고 최상위 함수로 둠."""
-    ticker, timeframe, fit_modes, overrides = args
+    ticker, timeframe, fit_modes, overrides, incremental_from, overlap_bars = args
     cfg = dict(TF_SETTINGS[timeframe])
     cfg.update(overrides)
     rows: list[dict] = []
@@ -130,7 +131,18 @@ def build_one(args: tuple) -> tuple[str, list[dict], str | None]:
                            interval=timeframe, period=cfg["period"])
         df = fetch_price_data_cached(data_cfg, max_age_hours=CACHE_MAX_AGE_HOURS)
     except Exception as e:
-        return ticker, [], f"data_fetch: {type(e).__name__}: {e}"
+        return ticker, [], None, f"data_fetch: {type(e).__name__}: {e}"
+
+    refresh_idx = 0
+    cutoff_date: pd.Timestamp | None = None
+    if incremental_from is not None:
+        normalized = pd.DatetimeIndex(df.index).tz_localize(None).normalize()
+        prior = normalized.get_indexer([pd.Timestamp(incremental_from)], method="pad")[0]
+        if prior < 0:
+            refresh_idx = 0  # 기준일 뒤에 상장된 신규 종목은 해당 종목만 전체 계산
+        else:
+            refresh_idx = max(1, int(prior) - int(overlap_bars) + 1)
+        cutoff_date = pd.Timestamp(normalized[refresh_idx])
 
     for mode in fit_modes:
         try:
@@ -138,14 +150,16 @@ def build_one(args: tuple) -> tuple[str, list[dict], str | None]:
                 ticker, df, timeframe, fit_mode=mode,
                 ml_cfg=ML_REGRESSION_CONFIG,
                 window=cfg["window"], refit_every=cfg["refit_every"],
+                start_idx=max(0, refresh_idx - 1) if incremental_from is not None else None,
             )
             if s is None:
                 continue
             rows.extend(scan_channel_events(
-                s, cfg["horizon"], cfg["ext_pct"], cfg["fwd_bars"]
+                s, cfg["horizon"], cfg["ext_pct"], cfg["fwd_bars"],
+                start_idx=refresh_idx if incremental_from is not None else None,
             ))
         except Exception as e:
-            return ticker, rows, f"channel[{mode}]: {type(e).__name__}: {e}"
+            return ticker, rows, cutoff_date, f"channel[{mode}]: {type(e).__name__}: {e}"
 
     if cfg["with_trendline"]:
         try:
@@ -153,10 +167,12 @@ def build_one(args: tuple) -> tuple[str, list[dict], str | None]:
                 ticker, df, timeframe,
                 cfg["horizon"], cfg["ext_pct"], cfg["fwd_bars"],
             ))
+            if cutoff_date is not None:
+                rows = [r for r in rows if pd.Timestamp(r["date"]) >= cutoff_date]
         except Exception as e:
-            return ticker, rows, f"trendline: {type(e).__name__}: {e}"
+            return ticker, rows, cutoff_date, f"trendline: {type(e).__name__}: {e}"
 
-    return ticker, rows, None
+    return ticker, rows, cutoff_date, None
 
 
 def main() -> None:
@@ -190,6 +206,10 @@ def main() -> None:
     p.add_argument("--skip-trendline", action="store_true",
                    help="추세선 이벤트는 window/refit_every와 무관하게 항상 같은 결과라 "
                         "그리드 실험에서 중복 계산을 피하려면 켠다")
+    p.add_argument("--incremental-from", default=None,
+                   help="기존 결과를 보존하고 이 마지막 성공 거래일 주변만 갱신 (YYYY-MM-DD)")
+    p.add_argument("--overlap-bars", type=int, default=61,
+                   help="증분 모드에서 다시 계산할 기존 거래 봉 수 (기본 61)")
     args = p.parse_args()
 
     fit_modes = tuple(m.strip() for m in args.fit_modes.split(",") if m.strip())
@@ -216,7 +236,15 @@ def main() -> None:
     suffix = f"_{args.out_suffix}" if args.out_suffix else ""
     out = RESULTS_DIR / f"events_{args.timeframe}{suffix}.parquet"
 
-    all_rows, failures, done_tickers = _load_checkpoint(out)
+    incremental_from = pd.Timestamp(args.incremental_from).normalize() if args.incremental_from else None
+    existing = None
+    if incremental_from is not None:
+        if not out.exists():
+            raise SystemExit(f"Incremental output does not exist: {out}")
+        existing = pd.read_parquet(out)
+        all_rows, failures, done_tickers = [], [], set()
+    else:
+        all_rows, failures, done_tickers = _load_checkpoint(out)
     remaining = [t for t in tickers if t not in done_tickers]
     if done_tickers:
         print(f"[체크포인트] 이전 실행에서 {len(done_tickers)}종목 처리됨 — "
@@ -231,7 +259,11 @@ def main() -> None:
 
     t0 = time.time()
     done = len(done_tickers)
-    payload = [(t, args.timeframe, fit_modes, overrides) for t in remaining]
+    payload = [
+        (t, args.timeframe, fit_modes, overrides, incremental_from, args.overlap_bars)
+        for t in remaining
+    ]
+    refresh_cutoffs: dict[str, pd.Timestamp] = {}
 
     # 휴식을 실제로 효과 있게 하려면 작업을 한 번에 다 제출하면 안 된다.
     # 전부 제출해두고 소비 루프만 재우면 워커는 계속 큐를 비우며 돌아간다.
@@ -246,8 +278,10 @@ def main() -> None:
                 futures = [ex.submit(build_one, a) for a in batch]
 
                 for fut in as_completed(futures):
-                    ticker, rows, err = fut.result()
+                    ticker, rows, cutoff_date, err = fut.result()
                     all_rows.extend(rows)
+                    if cutoff_date is not None:
+                        refresh_cutoffs[ticker] = cutoff_date
                     done_tickers.add(ticker)
                     if err:
                         failures.append((ticker, err))
@@ -257,26 +291,46 @@ def main() -> None:
                         eta = (len(tickers) - done) / (done / el) if done else 0
                         print(f"  [{done}/{len(tickers)}] 이벤트 {len(all_rows):,}건  "
                               f"경과 {el/60:.1f}분  ETA {eta/60:.1f}분", flush=True)
-                        _save_checkpoint(out, all_rows, failures, done_tickers)
+                        if incremental_from is None:
+                            _save_checkpoint(out, all_rows, failures, done_tickers)
 
                 if args.rest_every > 0 and start + chunk < len(payload):
-                    _save_checkpoint(out, all_rows, failures, done_tickers)
+                    if incremental_from is None:
+                        _save_checkpoint(out, all_rows, failures, done_tickers)
                     print(f"  … {args.rest_seconds:.0f}초 휴식", flush=True)
                     time.sleep(args.rest_seconds)
 
-    if not all_rows:
+    if not all_rows and existing is None:
         print("이벤트가 하나도 없습니다. 설정을 확인하세요.")
         return
 
-    df = pd.DataFrame(all_rows)
+    if failures and incremental_from is not None:
+        preview = "; ".join(f"{t}: {reason}" for t, reason in failures[:5])
+        raise SystemExit(f"Incremental event build failed; existing output preserved. {preview}")
+
+    fresh_df = pd.DataFrame(all_rows)
+    if existing is not None:
+        keep = pd.Series(True, index=existing.index)
+        existing_dates = pd.to_datetime(existing["date"]).dt.tz_localize(None)
+        for ticker, cutoff in refresh_cutoffs.items():
+            keep &= ~((existing["ticker"] == ticker) & (existing_dates >= cutoff))
+        df = pd.concat([existing.loc[keep], fresh_df], ignore_index=True)
+    else:
+        df = fresh_df
     df["name"] = df["ticker"].map(lambda t: meta.get(t, {}).get("name", ""))
     df["sector"] = df["ticker"].map(lambda t: meta.get(t, {}).get("sector", ""))
     fwd_cols = [f"fwd_ret_{h}" for h in cfg["fwd_bars"]]
     df = df[EVENT_COLUMNS + fwd_cols + ["name", "sector"]]
     df = df.sort_values(["ticker", "date", "channel", "mult"]).reset_index(drop=True)
+    event_key = ["ticker", "date", "timeframe", "source", "channel", "mult", "fit_mode", "side"]
+    if df.duplicated(event_key).any():
+        raise SystemExit("Event merge produced duplicate stable event keys")
 
-    df.to_parquet(out, index=False)
-    _clear_checkpoint(out)
+    tmp_out = out.with_name(out.name + ".tmp")
+    df.to_parquet(tmp_out, index=False)
+    os.replace(tmp_out, out)
+    if incremental_from is None:
+        _clear_checkpoint(out)
 
     print(f"\n완료 ({(time.time()-t0)/60:.1f}분): {len(df):,}건 → {out}")
     print(f"실패 {len(failures)}건")

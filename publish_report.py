@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -39,11 +40,63 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+from report_design import CSS, FONTS
+
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, 'reconfigure'):
+        stream.reconfigure(encoding='utf-8', errors='replace')
+
 REPO_ROOT = Path(__file__).parent
-PUBLIC_REPO = Path.home() / "breakout-report"
+PUBLIC_REPO = Path(__file__).resolve().parent.parent / "breakout-report"
 
 SITE_TITLE = "추세 이탈 이벤트 분석"
 SITE_SUBTITLE = "SP500 추세 채널 이탈 이벤트와 선행 지표에 대한 연구 리포트"
+DAILY_SLUG = "best5-daily-dashboard"
+
+REPORT_GROUPS = (
+    (
+        "연구 안내",
+        "파일 구조, 기록 형식과 과거 전략 찾기",
+        {"research-structure"},
+    ),
+    (
+        "운영 대시보드",
+        "매일 확인하는 종목 선별과 보유 관리",
+        {
+            "current-best5-dashboard",
+            "best5-recommendation-manager",
+            "best5-daily-trades",
+            "current-signals",
+            "best5-six-month-holdings-2026-08-31",
+        },
+    ),
+    (
+        "전략 검증",
+        "Best5 선정 근거와 사후 검증",
+        {
+            "best5-catalog-analysis",
+            "best5-journal-analysis",
+            "best5-trade-journal",
+            "fair-strategy-ranking",
+            "s8-probability-model",
+            "s8-return-model",
+        },
+    ),
+    (
+        "추세 채널 연구",
+        "스크리닝, 백테스트와 강건성 분석",
+        {
+            "backtest-returns",
+            "combination-backtest",
+            "comprehensive-report",
+            "feature-combinations",
+            "p1-p2-leading-indicators",
+            "sp500-screener",
+            "window-grid-robustness",
+        },
+    ),
+    ("아카이브", "이전 연구 결과와 전체 진행 기록", {"research-archive", "progress"}),
+)
 
 # GitHub의 개별 파일 하드 리밋은 100MB지만, 브라우저에서 실제로 열리는지가
 # 더 현실적인 제약이라 훨씬 낮게 잡는다.
@@ -61,6 +114,7 @@ def run_smoke_test(smoke_test: Path, html_path: Path) -> None:
         cwd=smoke_test.parent,
         capture_output=True,
         text=True, encoding="utf-8", errors="replace",
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never"},
     )
     sys.stdout.write(proc.stdout)
     if proc.returncode != 0:
@@ -111,18 +165,62 @@ def upsert_manifest(
 
 
 def render_index(entries: list[dict]) -> str:
-    cards = "\n".join(
-        f"""      <li class="card">
-        <a href="reports/{escape(e['slug'])}.html">
-          <h2>{escape(e['title'])}</h2>
-          <p>{escape(e['description'])}</p>
-          <span class="meta">갱신 {escape(e['updated'])}</span>
-        </a>
-      </li>"""
-        for e in entries
-    )
-    if not cards:
-        cards = '      <li class="empty">아직 발행된 리포트가 없습니다.</li>'
+    daily = next((entry for entry in entries if entry["slug"] == DAILY_SLUG), None)
+    remaining = [entry for entry in entries if entry["slug"] != DAILY_SLUG]
+
+    def render_cards(group_entries: list[dict]) -> str:
+        return "\n".join(
+            f"""      <a class="card" href="reports/{escape(e['slug'])}.html">
+        <h3>{escape(e['title'])}</h3>
+        <p>{escape(e['description'])}</p>
+        <span class="meta">갱신 {escape(e['updated'])}</span>
+      </a>"""
+            for e in group_entries
+        )
+
+    sections = []
+    grouped_slugs: set[str] = set()
+    for title, description, slugs in REPORT_GROUPS:
+        group_entries = [entry for entry in remaining if entry["slug"] in slugs]
+        if not group_entries:
+            continue
+        grouped_slugs.update(entry["slug"] for entry in group_entries)
+        sections.append(
+            f"""    <h2>{escape(title)} <small>{len(group_entries)}개</small></h2>
+    <p class="mut">{escape(description)}</p>
+    <div class="card-grid">
+{render_cards(group_entries)}
+    </div>"""
+        )
+
+    ungrouped = [entry for entry in remaining if entry["slug"] not in grouped_slugs]
+    if ungrouped:
+        sections.append(
+            f"""    <h2>새 연구 <small>{len(ungrouped)}개</small></h2>
+    <p class="mut">최근 추가된 분석 보고서</p>
+    <div class="card-grid">
+{render_cards(ungrouped)}
+    </div>"""
+        )
+
+    if daily:
+        daily_panel = f"""    <div class="hero-card">
+      <span class="eyebrow"><i class="pulse" aria-hidden="true"></i>매일 자동 갱신</span>
+      <h2 style="margin:8px 0 6px;border:0;padding:0">{escape(daily['title'])}</h2>
+      <p class="mut" style="margin-bottom:14px">{escape(daily['description'])}<br>
+      최근 데이터 갱신 <b style="color:var(--ink)">{escape(daily['updated'])}</b></p>
+      <a class="btn" href="reports/{escape(daily['slug'])}.html">오늘의 대시보드 열기 →</a>
+    </div>"""
+    else:
+        daily_panel = """    <div class="hero-card">
+      <span class="eyebrow">준비 중</span>
+      <h2 style="margin:8px 0 6px;border:0;padding:0">일일 대시보드</h2>
+      <p class="mut">첫 일일 보고서가 발행되면 이곳에 자동으로 표시됩니다.</p>
+    </div>"""
+
+    sections_html = "\n".join(sections)
+    if not sections_html:
+        sections_html = '<p class="mut">아직 발행된 연구 보고서가 없습니다.</p>'
 
     return f"""<!doctype html>
 <html lang="ko">
@@ -130,55 +228,22 @@ def render_index(entries: list[dict]) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(SITE_TITLE)}</title>
+{FONTS}
 <style>
-  :root {{
-    --bg: #ffffff; --surface: #f6f7f9; --border: #d8dce2;
-    --text: #16191d; --muted: #5b636e; --accent: #1f6feb;
-  }}
-  @media (prefers-color-scheme: dark) {{
-    :root {{
-      --bg: #0f1216; --surface: #171b21; --border: #2b3138;
-      --text: #e6e9ee; --muted: #9aa4b1; --accent: #58a6ff;
-    }}
-  }}
-  * {{ box-sizing: border-box; }}
-  body {{
-    margin: 0; padding: 3rem 1.25rem 5rem;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
-                 Roboto, sans-serif;
-    line-height: 1.6;
-  }}
-  .wrap {{ max-width: 780px; margin: 0 auto; }}
-  header h1 {{ margin: 0 0 .35rem; font-size: 1.75rem; letter-spacing: -.01em; }}
-  header p {{ margin: 0 0 2.5rem; color: var(--muted); }}
-  ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }}
-  .card a {{
-    display: block; padding: 1.15rem 1.3rem; text-decoration: none;
-    color: inherit; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 10px;
-    transition: border-color .15s ease, transform .15s ease;
-  }}
-  .card a:hover {{ border-color: var(--accent); transform: translateY(-1px); }}
-  .card h2 {{ margin: 0 0 .3rem; font-size: 1.05rem; color: var(--accent); }}
-  .card p {{ margin: 0 0 .5rem; color: var(--text); font-size: .93rem; }}
-  .meta {{ font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }}
-  .empty {{ color: var(--muted); padding: 2rem 0; }}
-  footer {{ margin-top: 3rem; font-size: .82rem; color: var(--muted); }}
+{CSS}
+.page.narrow h2:first-of-type{{margin-top:36px}}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <div class="page narrow">
+    <main>
+      <span class="eyebrow">Breakout Report · Research Index</span>
       <h1>{escape(SITE_TITLE)}</h1>
-      <p>{escape(SITE_SUBTITLE)}</p>
-    </header>
-    <ul>
-{cards}
-    </ul>
-    <footer>
-      연구용 자료입니다. 투자 조언이 아닙니다. 과거 성과가 미래 수익을 보장하지 않습니다.
-    </footer>
+      <p class="dek">{escape(SITE_SUBTITLE)}</p>
+{daily_panel}
+{sections_html}
+      <footer>연구용 자료입니다. 투자 조언이 아닙니다. 과거 성과가 미래 수익을 보장하지 않습니다.</footer>
+    </main>
   </div>
 </body>
 </html>
@@ -206,6 +271,12 @@ def publish(
     public_repo: Path,
     dry_run: bool,
 ) -> None:
+    if not dry_run:
+        if git(public_repo, 'status', '--porcelain').strip():
+            raise SystemExit('발행 중단: 게시 저장소의 미완료 변경을 먼저 확인하세요.')
+        if git(public_repo, 'branch', '--show-current').strip() != 'main':
+            raise SystemExit('발행 중단: 게시 저장소가 main 브랜치가 아닙니다.')
+        git(public_repo, 'pull', '--ff-only', 'origin', 'main')
     reports_dir = public_repo / "reports"
     reports_dir.mkdir(exist_ok=True)
 
@@ -224,7 +295,7 @@ def publish(
         print("[dry-run] 커밋/푸시 생략. 로컬 파일만 갱신했습니다.")
         return
 
-    git(public_repo, "add", "-A")
+    git(public_repo, "add", f"reports/{slug}.html", "reports.json", "index.html")
     if not git(public_repo, "status", "--porcelain").strip():
         print("[git] 변경 없음 — 커밋 생략")
         return

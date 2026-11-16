@@ -153,6 +153,7 @@ def _fit_rolling(
     window: int,
     refit_every: int,
     atr_length: int,
+    start_idx: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """시점 t의 채널을 t까지의 데이터로만 적합한다.
 
@@ -180,9 +181,32 @@ def _fit_rolling(
     # 어느 시점에서 잘라 계산해도 그 이전 구간의 값이 완전히 같다(접두사 일관성).
     anchors = list(range(window - 1, n, refit_every))
 
+    # 증분 갱신에서는 start_idx를 포함하는 마지막 고정 격자 anchor부터만
+    # 계산한다. 슬라이스의 0을 기준으로 격자를 다시 만들면 과거 전체 계산과
+    # 다른 채널이 되므로 반드시 원본 시계열의 전역 bar_idx를 유지한다.
+    first_anchor_pos = 0
+    if start_idx is not None and anchors:
+        target = max(window - 1, min(int(start_idx), n - 1))
+        first_anchor_pos = max(
+            0, min(len(anchors) - 1, (target - (window - 1)) // refit_every)
+        )
+
+        # 시작 anchor 적합이 실패하면 전체 계산은 그보다 앞선 마지막 성공
+        # 계수를 이어 쓴다. 같은 동작을 재현하기 위해 성공 anchor까지 역탐색한다.
+        seed_pos = first_anchor_pos
+        while seed_pos > 0:
+            t = anchors[seed_pos]
+            try:
+                _fit_window(df.iloc[t - window + 1 : t + 1], ml_cfg)
+                break
+            except (RuntimeError, ValueError):
+                seed_pos -= 1
+        first_anchor_pos = seed_pos
+
     last: tuple[float, float, float] | None = None
 
-    for a_i, t in enumerate(anchors):
+    for a_i in range(first_anchor_pos, len(anchors)):
+        t = anchors[a_i]
         win_start = t - window + 1
         try:
             slope, intercept, rmse = _fit_window(df.iloc[win_start : t + 1], ml_cfg)
@@ -211,6 +235,7 @@ def build_series_from_ohlcv(
     window: int = 250,
     refit_every: int = 21,
     atr_length: int = FULL_ATR_LENGTH,
+    start_idx: int | None = None,
 ) -> ChannelSeries | None:
     """OHLCV DataFrame(대문자 컬럼) → 스캐너가 먹는 ChannelSeries.
 
@@ -224,7 +249,7 @@ def build_series_from_ohlcv(
         trend_log, rmse_arr, atr_arr = _fit_static(df, ml_cfg, atr_length)
     elif fit_mode == "rolling":
         trend_log, rmse_arr, atr_arr = _fit_rolling(
-            df, ml_cfg, window, refit_every, atr_length
+            df, ml_cfg, window, refit_every, atr_length, start_idx=start_idx
         )
     else:
         raise ValueError(f"알 수 없는 fit_mode: {fit_mode!r} (static | rolling)")
@@ -253,6 +278,7 @@ def scan_channel_events(
     ext_pct: float,
     fwd_bars: tuple[int, ...],
     configs: tuple[EventConfig, ...] = EVENT_CONFIGS,
+    start_idx: int | None = None,
 ) -> list[dict]:
     """채널을 벗어나는 '순간'만 이벤트로 모은다.
 
@@ -275,6 +301,8 @@ def scan_channel_events(
 
         # 안(0) → 밖(±1) 전이 지점
         transitions = np.flatnonzero((outside[1:] != 0) & (outside[:-1] == 0)) + 1
+        if start_idx is not None:
+            transitions = transitions[transitions >= int(start_idx)]
 
         for i in transitions:
             i = int(i)
